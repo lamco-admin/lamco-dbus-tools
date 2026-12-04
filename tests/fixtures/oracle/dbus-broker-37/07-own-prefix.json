@@ -1,0 +1,28 @@
+{
+  "answers": [
+    {
+      "observed": "allowed",
+      "probe": "own com.example"
+    },
+    {
+      "observed": "allowed",
+      "probe": "own com.example.A"
+    },
+    {
+      "observed": "allowed",
+      "probe": "own com.example.A.B"
+    },
+    {
+      "observed": "denied",
+      "probe": "own com.exampleX"
+    },
+    {
+      "observed": "denied",
+      "probe": "own com.example.Kept"
+    }
+  ],
+  "base": "open",
+  "implementation": "broker",
+  "started": true,
+  "version": "dbus-broker 37"
+}

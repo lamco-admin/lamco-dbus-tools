@@ -1,0 +1,50 @@
+$ dbussee --quiet audit collect --root /var/tmp/package.8dhlKa/before --no-bus --out before.json
+(exit 0)
+$ dbussee --quiet audit collect --root /var/tmp/package.8dhlKa/after --no-bus --out after.json
+(exit 0)
+$ dbustell audit after.json --baseline before.json --sarif audit.sarif
+The system bus under /var/tmp/package.8dhlKa/after: 3 names, 1 service files, 0 units scored by systemd 257 (257.13-1~deb13u1), 0 polkit actions, 0 AppArmor profiles with D-Bus rules.
+
+NAME                                         RUNS AS   UNIT                           SCORE EVERY USER MAY           ACTIONS
+com.example.Backup                           root      -                                  - call all                 0
+com.example.Printer                          -         -                                  - call all                 0
+org.freedesktop.DBus                         -         -                                  - call all                 0
+
+3 findings:
+POL-002 Every user may send to every name on the system bus [new]: /var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Backup.conf:5: <allow send_destination="*"/> lets every user send to every name on the system bus.
+POL-004 A policy file reads differently on the two bus implementations [new]: /var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Backup.conf: line 3: <allow own="com.example.Backup"/> also grants the names below it on dbus-broker.
+POL-004 A policy file reads differently on the two bus implementations [unchanged]: /var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Printer.conf: line 3: <allow own="com.example.Printer"/> also grants the names below it on dbus-broker.
+
+Changed since the baseline:
+  new name com.example.Backup
+  com.example.Printer on dbus-daemon: every user may now call every method, where before call com.example.Printer
+  com.example.Printer on dbus-broker: every user may now call every method, where before call com.example.Printer
+  org.freedesktop.DBus on dbus-daemon: every user may now call every method, where before call org.freedesktop.DBus, org.freedesktop.DBus.Containers1, org.freedesktop.DBus.Introspectable, org.freedesktop.DBus.Properties
+  org.freedesktop.DBus on dbus-broker: every user may now call every method, where before call org.freedesktop.DBus, org.freedesktop.DBus.Containers1, org.freedesktop.DBus.Introspectable, org.freedesktop.DBus.Properties
+(exit 0)
+$ jq -r .runs[0].results[] | [.ruleId, .baselineState] | @tsv audit.sarif
+POL-002	new
+POL-004	new
+POL-004	unchanged
+(exit 0)
+$ dbustell policy after.json --user alice --call com.example.Backup com.example.Backup Erase
+dbus-daemon: allowed, by /var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Backup.conf:5 <allow send_destination="*"/>
+dbus-broker: allowed, by /var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Backup.conf:5 <allow send_destination="*"/>
+(exit 0)
+$ dbustell policy before.json --user alice --call com.example.Backup com.example.Backup Erase
+dbus-daemon: denied, by /var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf:51 <deny send_type="method_call"/>
+dbus-broker: denied, by /var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf:51 <deny send_type="method_call"/>
+(exit 0)
+$ dbustell policy after.json --user alice --own com.example.Backup
+dbus-daemon: denied, by /var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.conf:50 <deny own="*"/>
+dbus-broker: denied, by /var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.conf:50 <deny own="*"/>
+(exit 0)
+$ dbusdo policy probe --base system --implementation daemon --probe call com.example.Backup com.example.Backup Erase --probe own com.example.Backup com.example.Backup.conf
+com.example.Backup.conf on a base of System, probed as user:
+  dbus-daemon D-Bus Message Bus Daemon 1.16.2: started
+  dbus-daemon  call com.example.Backup com.example.Backup Erase /   allowed  
+      by com.example.Backup.conf:5 <allow send_destination="*"/>
+  dbus-daemon  own com.example.Backup                               denied   
+      by the base, line 8 <deny own="*"/>
+The evaluator agrees with every daemon on every probe.
+(exit 0)

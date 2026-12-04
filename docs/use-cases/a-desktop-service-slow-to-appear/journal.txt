@@ -1,0 +1,23 @@
+   33.469 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Reloaded configuration
+   33.294 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Reloaded configuration
+   32.174 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Connection :1.166 (uid=1000 pid=6012 comm="dbussee --quiet record --all --duration 10 --out /") became a monitor.
+   30.206 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Activating via systemd: service name='com.example.Previewer' unit='com-example-previewer.service' requested by ':1.167' (uid=1000 pid=6019 comm="busctl --user call com.example.Previewer /preview")
+   30.203 s ago  the service manager         Starting com-example-previewer.service - Example previewer...
+   27.603 s ago  a service the bus started   cache loaded
+   27.600 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Successfully activated service 'com.example.Previewer'
+   27.599 s ago  the service manager         Started com-example-previewer.service - Example previewer.
+   22.171 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Monitoring connection :1.166 closed.
+   21.690 s ago  the service manager         Stopping com-example-previewer.service - Example previewer...
+   21.687 s ago  the service manager         Stopped com-example-previewer.service - Example previewer.
+   21.680 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Reloaded configuration
+   21.496 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Reloaded configuration
+   11.752 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Reloaded configuration
+   11.568 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Reloaded configuration
+   10.438 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Connection :1.177 (uid=1000 pid=6102 comm="dbussee --quiet record --all --duration 10 --out /") became a monitor.
+    8.478 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Activating via systemd: service name='com.example.Previewer' unit='com-example-previewer.service' requested by ':1.178' (uid=1000 pid=6109 comm="busctl --user call com.example.Previewer /preview")
+    8.475 s ago  the service manager         Starting com-example-previewer.service - Example previewer...
+    5.867 s ago  a service the bus started   cache loaded
+    5.862 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Successfully activated service 'com.example.Previewer'
+    5.862 s ago  the service manager         Started com-example-previewer.service - Example previewer.
+    0.434 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Monitoring connection :1.177 closed.
+22 of the 45 lines this user may read from the span bear on the bus. Each stamp is journald's receipt, after the line was written.

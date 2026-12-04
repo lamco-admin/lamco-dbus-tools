@@ -1,0 +1,1 @@
+0 changes, 0 breaking. Interfaces were compared by name; --objects compares the objects of two live trees too.

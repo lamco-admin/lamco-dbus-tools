@@ -1,0 +1,97 @@
+==  Version: 51.1; Runtime: org.gnome.Platform/x86_64/51;
+$ flatpak ps --columns=instance,application
+3714290007	org.gnome.Calculator
+(exit 0)
+$ dbussee sandbox list --out /var/tmp/uc-calc/out/inventory.json
+Flatpak: 2 applications
+  io.lamco.rdp-server                          user    session: filtered, 6 options    system: filtered, 2 options
+  org.gnome.Calculator                         user    session: filtered, 5 options    system: none
+Running: 1 instances
+  3714290007   org.gnome.Calculator                         proxy 35182  connections :1.657
+Snap: 0 profiles, 0 with D-Bus rules
+Firejail: 0 profiles; the session bus filtered in 0, closed in 0, left whole in 0
+(exit 0)
+$ dbussee sandbox show org.gnome.Calculator
+org.gnome.Calculator (user, x86_64/stable), runtime org.gnome.Platform/x86_64/51
+
+Layers, merged in this order:
+  runtime                  /home/user/.local/share/flatpak/runtime/org.gnome.Platform/x86_64/51/active/metadata  (nothing about the buses)
+  application              /home/user/.local/share/flatpak/app/org.gnome.Calculator/x86_64/stable/active/metadata  (nothing about the buses)
+
+The session bus, through the proxy with:
+  --filter
+  --own=org.gnome.Calculator.*
+  --own=org.mpris.MediaPlayer2.org.gnome.Calculator.*
+  --call=org.freedesktop.portal.*=*
+  --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+
+The system bus: None.
+
+Flatpak's own reading (flatpak info --show-permissions) is the same on the buses.
+
+Running: instance 3714290007, application pid 35186
+  proxy 35182 for unix:path=/run/user/1000/bus: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*: the same as read from the files
+  proxy 35182 for unix:path=/run/user/1000/at-spi/bus: --filter --sloppy-names --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerRegistered@/org/a11y/atspi/registry --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerDeregistered@/org/a11y/atspi/registry --call=org.a11y.atspi.Registry=org.a11y.atspi.Socket.Embed@/org/a11y/atspi/accessible/root --call=org.a11y.atspi.Registry=org.a11y.atspi.Socket.Unembed@/org/a11y/atspi/accessible/root --call=org.a11y.atspi.Registry=org.a11y.atspi.Registry.GetRegisteredEvents@/org/a11y/atspi/registry --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.GetKeystrokeListeners@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.GetDeviceEventListeners@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.NotifyListenersSync@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.NotifyListenersAsync@/org/a11y/atspi/registry/deviceeventcontroller --filter --call=org.gnome.Calculator.Sandboxed.*=org.a11y.atspi.Socket.Embedded: a bus the files' reading doesn't cover
+  its connections on the session bus: :1.657
+(exit 0)
+$ dbusdo --out /var/tmp/uc-calc/out/probe.json sandbox probe --instance 3714290007 --no-names --stand-in org.freedesktop.portal.Desktop,org.gtk.vfs.Daemon
+xdg-dbus-proxy 0.1.9 with: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+32 probes, 2 names mirrored by stand-ins on a private bus. The proxy's own log gives each decision.
+
+32 of 32 calls as the evaluator said:
+  Ping org.freedesktop.portal.Desktop                            passed         answered reply
+  Ping org.gtk.vfs.Daemon                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.0                                                      passed         answered reply
+  Ping a unique name nobody has                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner io.lamco.DbusTools.Probe.NotGranted               made up        answered false
+  GetNameOwner io.lamco.DbusTools.Probe.NotGranted               made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID io.lamco.DbusTools.Probe.NotGranted hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.portal                            passed         answered false
+  GetNameOwner org.freedesktop.portal                            passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.portal              passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner org.freedesktop.portal.Desktop                    passed         answered true
+  GetNameOwner org.freedesktop.portal.Desktop                    passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.portal.Desktop      passed         answered reply
+  NameHasOwner org.gnome.Calculator                              passed         answered false
+  GetNameOwner org.gnome.Calculator                              passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Calculator                passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner org.gtk.vfs.Daemon                                made up        answered false
+  GetNameOwner org.gtk.vfs.Daemon                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.Daemon                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.mpris.MediaPlayer2.org.gnome.Calculator       passed         answered false
+  GetNameOwner org.mpris.MediaPlayer2.org.gnome.Calculator       passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.mpris.MediaPlayer2.org.gnome.Calculator passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  RequestName a name not granted                                 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  StartServiceByName a name not granted                          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  AddMatch for signals                                           passed         answered reply
+  AddMatch eavesdrop=true                                        denied         answered org.freedesktop.DBus.Error.AccessDenied
+  AddMatch eavesdrop = 'true', with a space                      denied         answered org.freedesktop.DBus.Error.AccessDenied
+  GetId                                                          passed         answered reply
+  UpdateActivationEnvironment, empty                             denied         answered org.freedesktop.DBus.Error.AccessDenied
+  A bus method that doesn't exist                                denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Ping the bus                                                   denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Introspect the bus                                             passed         answered reply
+
+Names shown: 4 of the bus's, as the evaluator said
+Broadcasts: 0 of 1 reached the client
+
+The proxy's known flaws, by behavior:
+  CVE-2026-34080   fixed      An AddMatch with eavesdrop = 'true', a space before the equals sign, is refused
+  CVE-2026-93676   fixed      A broadcast from a name with only a call rule, on a path and member no broadcast rule names, is filtered
+  CVE-2026-94422   fixed      A method call carrying a reply serial, to a name not granted, isn't passed on as if it were a reply
+
+The evaluator and the proxy agree on every probe.
+(exit 0)
+capture written to /var/tmp/uc-calc/out/rec.json
+$ dbustell sandbox /var/tmp/uc-calc/out/inventory.json --traffic /var/tmp/uc-calc/out/rec.json
+No sandbox findings.
+
+org.gnome.Calculator (instance 3714290007), connections :1.657:
+      16 calls to :1.55
+      32 calls to org.freedesktop.DBus
+       1 calls to org.freedesktop.portal.Flatpak
+(exit 0)
+$ dbustell findings /var/tmp/uc-calc/out/inventory.json
+No findings.
+(exit 0)
+== left: 0 of the application, 0 of its runtime, 0 running, 0 units

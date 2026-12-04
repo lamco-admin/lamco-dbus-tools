@@ -1,0 +1,48 @@
+.\" Generated from the help registry. Do not edit: Change the registry and regenerate.
+.TH LAMCO\-DBUS\-TOOLS 7 "" "lamco\-dbus\-tools 0.4.0" "lamco\-dbus\-tools"
+.SH NAME
+lamco\-dbus\-tools \- a toolkit that records, measures, diagnoses and audits D\-Bus
+.SH PROGRAMS
+.TP
+\fBdbussee\fR(1)
+Watches a D\-Bus bus and reads what describes it. It can't start or change anything. It may hold commands of these layers: files, ask the bus, listen, ask a service.
+.TP
+\fBdbusdo\fR(1)
+Drives a D\-Bus bus, and records everything it does. It may hold commands of these layers: wake, drive, interpose.
+.TP
+\fBdbustell\fR(1)
+Reads a stored capture and says what happened. It needs no bus. It holds commands of no layer: It touches no bus.
+.TP
+\fBdbuskeep\fR(1)
+The optional service that keeps a rolling record. No other program requires it. It may hold commands of these layers: ask the bus, listen, kernel.
+.TP
+\fBdbussee\-monitor\fR(1)
+The helper that becomes a monitor, reads and guards in a process of its own, and passes each message on to the recorder. It does nothing else. It may hold commands of these layers: listen.
+.SH LAYERS
+Every command belongs to one layer, by how much it intrudes on the bus it looks at. A program holds only commands of its layers.
+.PP
+From least to most:
+.TP
+0
+files
+.TP
+1
+ask the bus
+.TP
+2
+listen
+.TP
+3
+ask a service
+.TP
+4
+wake
+.TP
+5
+drive
+.TP
+6
+interpose
+.TP
+7
+kernel

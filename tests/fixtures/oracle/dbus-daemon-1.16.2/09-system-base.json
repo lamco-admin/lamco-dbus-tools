@@ -1,0 +1,28 @@
+{
+  "answers": [
+    {
+      "observed": "allowed",
+      "probe": "call com.example.Svc com.example.Svc Echo /"
+    },
+    {
+      "observed": "denied",
+      "probe": "call com.example.Svc com.example.Other Echo /"
+    },
+    {
+      "observed": "denied",
+      "probe": "call com.example.Svc - Echo /"
+    },
+    {
+      "observed": "denied",
+      "probe": "call com.example.Elsewhere com.example.Svc Echo /"
+    },
+    {
+      "observed": "denied",
+      "probe": "own com.example.Svc"
+    }
+  ],
+  "base": "system",
+  "implementation": "daemon",
+  "started": true,
+  "version": "D-Bus Message Bus Daemon 1.16.2"
+}

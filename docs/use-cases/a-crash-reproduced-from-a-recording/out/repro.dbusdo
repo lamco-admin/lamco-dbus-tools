@@ -1,0 +1,4 @@
+# dbusdo recording, version 1
+@0.000 soft retry 2 set com.example.Settings /settings com.example.Settings.Theme s dark
+@0.042 pause 0.2
+@0.242 soft call com.example.Settings /settings com.example.Settings.Apply

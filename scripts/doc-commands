@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Holds every command line the documentation quotes to the build: Each
+program's command must exist, and each flag given to it must be one that
+command, or the program itself, takes.
+
+Reads the fenced blocks of every page under docs/ and the README: In a
+console block the lines that start with `$ `, in a bash or sh block every
+line, a line ending in a backslash joined to the next. Scripts aren't read:
+They're run, which checks them better. The help comes from the programs
+built in target/release, or the directory LAMCO_DBUS_TOOLS_BIN names.
+
+Prints each command line that names a flag or command the build doesn't
+have, with its page and line, and exits 1 if there is one.
+"""
+
+import os
+import pathlib
+import re
+import shlex
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PROGRAMS = ["dbussee-monitor", "dbussee", "dbusdo", "dbustell", "dbuskeep"]
+BIN = pathlib.Path(
+    os.environ.get("LAMCO_DBUS_TOOLS_BIN")
+    or pathlib.Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target")) / "release"
+)
+# What may stand before the program on a line: Each skipped.
+PREFIXES = {"sudo", "env", "exec", "time", "nohup", "setpriv"}
+# Commands whose arguments after their own flags are another program's:
+# relay runs a program, and sandbox probe passes the proxy's options on.
+PASS_ON = {("dbusdo", "relay"), ("dbusdo", "sandbox")}
+PROXY_OPTION = re.compile(r"^--(filter|talk|own|see|call|broadcast|log|sloppy-names)\b")
+# The program's own flags that take a value.
+VALUED = {"--out", "--bus", "--address", "--record", "--timeout", "--junit"}
+
+
+def run(prog, *args):
+    return subprocess.run([str(BIN / prog), *args], capture_output=True, text=True).stdout
+
+
+def program_flags(prog):
+    text = run(prog, "--help")
+    section = text.split("Options:", 1)[1] if "Options:" in text else ""
+    return set(re.findall(r"(?m)^\s+(?:-\w, )?(--[a-z][a-z0-9-]*)", section))
+
+
+def command_flags(prog):
+    """{command: {flag, ...}} from `prog help`: Each Syntax line's first word
+    is the command, and a command with subcommands has a line for each."""
+    out = {}
+    for line in run(prog, "help").splitlines():
+        s = re.match(r"^    Syntax: ([a-z][a-z0-9-]*)(.*)$", line)
+        if s:
+            out.setdefault(s.group(1), set()).update(re.findall(r"--[a-z0-9][a-z0-9-]*", s.group(2)))
+        a = re.match(r"^  ([a-z][a-z0-9-]*) \(aliases?: (.*)\)$", line)
+        if a:
+            for alias in a.group(2).split(", "):
+                out.setdefault(alias, set())
+    return out
+
+
+def quoted_lines():
+    """(path, line number, text) of each command line in a fenced block."""
+    pages = sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md"]
+    for p in pages:
+        if p.name == "coverage.md":
+            continue
+        lines = p.read_text().splitlines()
+        fence = None
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            m = re.match(r"^\s*```(\w*)", line)
+            if m:
+                fence = None if fence is not None else m.group(1)
+                i += 1
+                continue
+            if fence is None or fence not in ("console", "bash", "sh", "shell", ""):
+                i += 1
+                continue
+            start = i
+            text = line
+            # A block with no language is a command only where it's prompted.
+            if fence in ("console", ""):
+                if not line.startswith("$ "):
+                    i += 1
+                    continue
+                text = line[2:]
+            while text.endswith("\\") and i + 1 < len(lines):
+                i += 1
+                text = text[:-1] + " " + lines[i].strip()
+            yield p.relative_to(ROOT), start + 1, text
+            i += 1
+
+
+def segments(text):
+    """Each simple command of a line: Split at pipes, ;, && and ||."""
+    try:
+        lexer = shlex.shlex(text, posix=True, punctuation_chars="|&;")
+        lexer.whitespace_split = True
+        tokens = list(lexer)
+    except ValueError:
+        return []
+    seg = []
+    for t in tokens:
+        if t and set(t) <= set("|&;"):
+            if seg:
+                yield seg
+            seg = []
+        else:
+            seg.append(t)
+    if seg:
+        yield seg
+
+
+def main():
+    if not (BIN / "dbussee").exists():
+        print(f"NOT RUN: no programs built in {BIN}")
+        sys.exit(1)
+    globals_ = {p: program_flags(p) for p in PROGRAMS}
+    commands = {p: command_flags(p) for p in PROGRAMS}
+    every_dbusdo_flag = set().union(*commands["dbusdo"].values())
+    problems = []
+    checked = 0
+    for path, number, text in quoted_lines():
+        for seg in segments(text):
+            # The program is the line's first word, past sudo and the like,
+            # assignments and a timeout's duration.
+            at = 0
+            while at < len(seg) and (
+                seg[at] in PREFIXES or "=" in seg[at] or seg[at].startswith("-") or seg[at] == "timeout"
+                or (at > 0 and seg[at - 1] == "timeout")
+            ):
+                at += 1
+            if at >= len(seg) or os.path.basename(seg[at]) not in PROGRAMS:
+                continue
+            prog = os.path.basename(seg[at])
+            rest = seg[at + 1 :]
+            j = 0
+            while j < len(rest) and rest[j].startswith("-"):
+                flag = rest[j].split("=", 1)[0]
+                if flag not in globals_[prog] and flag not in ("-", "-v", "-q"):
+                    problems.append(f"{path}:{number}: {prog} takes no flag {flag}: {text}")
+                j += 2 if flag in VALUED and "=" not in rest[j] else 1
+            if j >= len(rest):
+                continue
+            cmd = rest[j]
+            if cmd.startswith("<") or cmd in ("help", "--help", "--version"):
+                continue
+            if cmd not in commands[prog]:
+                problems.append(f"{path}:{number}: {prog} has no command {cmd}: {text}")
+                continue
+            # The flags of a dbusdo chain may belong to any of its commands.
+            allowed = (every_dbusdo_flag if prog == "dbusdo" else commands[prog][cmd]) | globals_[prog]
+            for t in rest[j + 1 :]:
+                if t == "--":
+                    break
+                if (prog, cmd) == ("dbusdo", "relay") and not t.startswith("-"):
+                    break
+                if re.match(r"^--[a-z]", t):
+                    flag = t.split("=", 1)[0]
+                    if (prog, cmd) in PASS_ON and PROXY_OPTION.match(t):
+                        continue
+                    if flag not in allowed:
+                        problems.append(f"{path}:{number}: {prog} {cmd} takes no flag {flag}: {text}")
+            checked += 1
+    for p in problems:
+        print(p)
+    print(f"{checked} quoted command lines checked against the build; {len(problems)} that don't match it")
+    sys.exit(1 if problems else 0)
+
+
+main()

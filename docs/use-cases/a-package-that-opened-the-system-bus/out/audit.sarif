@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "baselineState": "new",
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Backup.conf"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Backup.conf:5: <allow send_destination=\"*\"/> lets every user send to every name on the system bus."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-002|/usr/share/dbus-1/system.d/com.example.Backup.conf|<allow send_destination=\"*\"/>"
+          },
+          "ruleId": "POL-002"
+        },
+        {
+          "baselineState": "new",
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Backup.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Backup.conf: line 3: <allow own=\"com.example.Backup\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/com.example.Backup.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "baselineState": "unchanged",
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Printer.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/var/tmp/package.8dhlKa/after/usr/share/dbus-1/system.d/com.example.Printer.conf: line 3: <allow own=\"com.example.Printer\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/com.example.Printer.conf|1"
+          },
+          "ruleId": "POL-004"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "dbustell",
+          "rules": [
+            {
+              "id": "POL-001",
+              "shortDescription": {
+                "text": "An allow with no destination opens an interface to every service"
+              }
+            },
+            {
+              "id": "POL-002",
+              "shortDescription": {
+                "text": "Every user may send to every name on the system bus"
+              }
+            },
+            {
+              "id": "POL-003",
+              "shortDescription": {
+                "text": "Every user may own a name on the system bus"
+              }
+            },
+            {
+              "id": "POL-004",
+              "shortDescription": {
+                "text": "A policy file reads differently on the two bus implementations"
+              }
+            },
+            {
+              "id": "POL-005",
+              "shortDescription": {
+                "text": "A policy block for a user or group this machine lacks is dropped whole"
+              }
+            },
+            {
+              "id": "POL-006",
+              "shortDescription": {
+                "text": "An at_console block, decided only at run time"
+              }
+            },
+            {
+              "id": "POL-007",
+              "shortDescription": {
+                "text": "A bus refuses its configuration, or a file isn't well-formed"
+              }
+            },
+            {
+              "id": "AUD-001",
+              "shortDescription": {
+                "text": "A root service every user may call, with little hardening"
+              }
+            },
+            {
+              "id": "AUD-002",
+              "shortDescription": {
+                "text": "Permission actions any client is granted without a prompt"
+              }
+            },
+            {
+              "id": "AUD-003",
+              "shortDescription": {
+                "text": "A root service's actions granted to active local users without a prompt"
+              }
+            },
+            {
+              "id": "AUD-004",
+              "shortDescription": {
+                "text": "A system service file whose name isn't its bus name"
+              }
+            },
+            {
+              "id": "AUD-005",
+              "shortDescription": {
+                "text": "Permission files the audit couldn't read"
+              }
+            },
+            {
+              "id": "AUD-006",
+              "shortDescription": {
+                "text": "Session bus names that amount to running code or reading files as the user"
+              }
+            },
+            {
+              "id": "AUD-007",
+              "shortDescription": {
+                "text": "A name owned by another unit than the files give"
+              }
+            }
+          ],
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

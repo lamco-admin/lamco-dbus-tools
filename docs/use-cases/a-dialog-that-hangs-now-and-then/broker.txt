@@ -1,0 +1,16 @@
+$ dbussee record --service com.example.Dialogs --no-keep --no-host --duration 3 --out /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/broker-bus.json
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='com.example.Dialogs'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+capture written to /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/broker-bus.json
+31 messages recorded. Stopped: the duration ran out.
+(exit 0)
+$ dbussee record --service com.example.Dialogs --rules-as-specified --no-host --duration 3 --out /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/broker-specified.json
+capture written to /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/broker-specified.json
+10 messages recorded. Stopped: the duration ran out.
+(exit 0)
+$ dbustell signals broker-bus.json
+20 signals in 3.0 s, 6 kinds by sender, member and path. A storm is 100 or more of one kind in one second.
+:1.5                  com.example.Clock.Tick                       1      0.33       1  /clock
+:1.6                  com.example.Clock.Tick                       1      0.33       1  /clock
+:1.7                  com.example.Clock.Tick                       1      0.33       1  /clock
+$ dbustell signals broker-specified.json
+8 signals in 3.0 s, 1 kinds by sender, member and path. A storm is 100 or more of one kind in one second.

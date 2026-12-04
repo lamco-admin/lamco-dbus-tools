@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dbustell timing" tests="1" failures="1">
+  <testcase name="com.example.Catalog.Lookup">
+    <failure message="99th percentile 30.28 ms over the limit of 10.00 ms (500 answered calls)">99th percentile 30.28 ms over the limit of 10.00 ms (500 answered calls)</failure>
+  </testcase>
+</testsuite>

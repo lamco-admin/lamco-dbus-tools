@@ -1,0 +1,20 @@
+Transcribed from the session's own read of /var/tmp/relaytest/*.txt on deb13-gnome, 2026-11-30, before the
+directory was removed; each line cut at 400 characters by that read. The files and the four relay captures
+(*.json) were lost: The copy back failed and the directory was removed after it.
+
+== polkit-cancel
+as :1.110: authorized=False challenge=False details={'polkit.retains_authorization_after_challenge': 'true', 'polkit.dismissed': 'true'}
+Relayed 2 messages to the bus and 3 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 1896, where the program is process 1899. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user an
+relay python3 polkit_check.py: python3 ended with exit status: 3
+== polkit-allow
+as :1.111: authorized=True challenge=False details={'polkit.retains_authorization_after_challenge': 'true', 'polkit.temporary_authorization_id': 'tmpauthz0'}
+Relayed 2 messages to the bus and 3 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 1913, where the program is process 1916. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user an
+== portal-chosen
+as :1.128: response 0 (chosen), uris=['file:///home/user/cell-rdpdo-default.toml']
+Relayed 5 messages to the bus and 7 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 1943, where the program is process 1946. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user an
+== portal-cancel
+as :1.144: response 1 (cancelled), uris=[]
+Relayed 5 messages to the bus and 7 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 2061, where the program is process 2064. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user an
+relay python3 portal_open.py: python3 ended with exit status: 3
+
+pretty hostname after: (empty, as before)

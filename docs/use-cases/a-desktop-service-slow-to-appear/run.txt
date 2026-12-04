@@ -1,0 +1,45 @@
+== the session bus, before
+check exit 0
+Bus (session): dbus-daemon 1.16.2
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 76 well-known, 83 connections, 80 names that can be started
+Instrument: 243 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 1 notices
+
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+names exit 0
+1:NAME                                          OWNER         PID     UID  PROCESS           UNIT
+== the symptom, recorded
+Ping: 2624 ms
+Ping: 7 ms
+capture written to /var/tmp/previewer/rec.json
+1 activations. Request to name taken is on the recorder's clock, ± 569.94 µs: The longest the bus took to answer a call to itself, which it answers at once. Request to started is to journald's receipt of the bus's or the service manager's line, on the same monotonic clock, and also holds however long journald took to receive it.
+
+com.example.Previewer: started, requested by :1.178 with a call to com.example.Previewer.Ping
+    started 19.73 µs before the recorder read the request, which it read late: the service manager ran its unit
+    name taken 2.62 s after the request, ± 569.94 µs
+    the service manager has a unit for it: com-example-previewer.service
+    the service wrote: cache loaded
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+CALL-005 (notice): A call took a second or more
+ACT-002 (notice): A service took a second or more to start
+host-units unit com-example-previewer.service: active (running), result success
+host-units meant for com.example.Previewer: com-example-previewer.service loaded
+host-units meant for com.example.Previewer: com.example.Previewer.service not-found
+host-units meant for com.example.Previewer: dbus-com.example.Previewer.service not-found
+== without recording
+journal exit 0
+   30.206 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Activating via systemd: service name='com.example.Previewer' unit='com-example-previewer.service' requested by ':1.167' (uid=1000 pid=6019 comm="busctl --user call com.example.Previewer /preview")
+   30.203 s ago  the service manager         Starting com-example-previewer.service - Example previewer...
+   27.600 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Successfully activated service 'com.example.Previewer'
+   27.599 s ago  the service manager         Started com-example-previewer.service - Example previewer.
+   21.690 s ago  the service manager         Stopping com-example-previewer.service - Example previewer...
+   21.687 s ago  the service manager         Stopped com-example-previewer.service - Example previewer.
+    8.478 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Activating via systemd: service name='com.example.Previewer' unit='com-example-previewer.service' requested by ':1.178' (uid=1000 pid=6109 comm="busctl --user call com.example.Previewer /preview")
+    8.475 s ago  the service manager         Starting com-example-previewer.service - Example previewer...
+    5.862 s ago  the bus                     [session uid=1000 pid=815 pidfd=5] Successfully activated service 'com.example.Previewer'
+    5.862 s ago  the service manager         Started com-example-previewer.service - Example previewer.
+== the name now
+2:com.example.Previewer                         :1.179       6110    1000  python3           com-example-previewer.service
+== left: 0 processes, unit 0

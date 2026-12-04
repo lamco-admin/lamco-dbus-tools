@@ -1,0 +1,3 @@
+firejail-probe (/home/user/.config/firejail/firejail-probe.profile), with 1 files read
+  The session bus: through the proxy with --filter --talk=org.freedesktop.portal.Desktop
+  The system bus: none

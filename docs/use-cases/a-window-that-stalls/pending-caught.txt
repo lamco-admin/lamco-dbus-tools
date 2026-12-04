@@ -1,0 +1,21 @@
+Of 11 messages, 3 calls were waiting for a reply when it ended:
+
+      7.01 s  :1.13 -> com.example.Viewer (:1.1 python3 (2652006))
+              com.example.Viewer.Open on /com/example/Viewer, serial 3
+      7.01 s  :1.1 python3 (2652006) -> com.example.Thumbs (:1.2 python3 (2652005))
+              com.example.Thumbs.Render on /com/example/Thumbs, serial 12
+      7.01 s  :1.2 python3 (2652005) -> com.example.Viewer (:1.1 python3 (2652006))
+              com.example.Viewer.Settings on /com/example/Viewer, serial 7
+
+Who waits on whom:
+  :1.13 -> :1.1 python3 (2652006) -> :1.2 python3 (2652005)
+
+Waiting on each other, so none of them can answer:
+  :1.1 python3 (2652006) -> :1.2 python3 (2652005) -> :1.1 python3 (2652006)
+
+What this can't see:
+  A call made before the recording began isn't seen, so it can't be counted as waiting.
+  A call whose reply the recording's rules didn't take looks as if it is waiting. --service and --all take replies; a --match rule may not.
+  A call that asked for no reply isn't counted.
+  A call is waiting as of the end of the recording. Its caller may have given up, which never shows on the bus.
+  A chain is a callee that had a call of its own outstanding while its caller waited: Evidence of a wait, not proof of its cause.

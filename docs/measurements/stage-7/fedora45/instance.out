@@ -1,0 +1,40 @@
+instance 432808872
+[Application]
+name=io.lamco.rdp-server
+runtime=runtime/org.freedesktop.Platform/x86_64/26.08
+
+[Instance]
+instance-id=432808872
+instance-path=/home/user/.var/app/io.lamco.rdp-server
+app-path=/home/user/.local/share/flatpak/app/io.lamco.rdp-server/x86_64/master/29eaff1270ec5ba6422a9c96d7cb35eb37f471e23632fe0dd1fa541590085408/files
+app-commit=29eaff1270ec5ba6422a9c96d7cb35eb37f471e23632fe0dd1fa541590085408
+runtime-path=/home/user/.local/share/flatpak/runtime/org.freedesktop.Platform/x86_64/26.08/df26daaf9d07610b4a72cc4585566194051275ac68396597b06474396f66427c/files
+runtime-commit=df26daaf9d07610b4a72cc4585566194051275ac68396597b06474396f66427c
+runtime-extensions=org.freedesktop.Platform.GL.default=5aec1b8281d53c91bdac451eb577ec5331ca0e34d89cf0dcc8dba2360171eae6;org.freedesktop.Platform.Locale=66128243811b3893feeb70861f2876109be40e0c86f911dc9a64dc4f982ee35e;org.freedesktop.Platform.codecs-extra=2b9f95bc563d70b2530abecba6773b37e7d4785c9cf668301ae91a2782585280;org.freedesktop.Platform.GL.default=4d87aeea9f59d46e1d7189c0c7b5c6ab608ef6400ac0960f4561adb9933241ff
+branch=master
+arch=x86_64
+flatpak-version=1.18.4
+session-bus-proxy=true
+system-bus-proxy=true
+extra-args=--usb-list=;--usb-list=;
+
+[Context]
+shared=ipc;network;
+sockets=fallback-x11;pulseaudio;wayland;x11;
+devices=dri;
+filesystems=xdg-run/pipewire-0;
+
+[Session Bus Policy]
+io.lamco.RdpServer=own
+
+[System Bus Policy]
+org.freedesktop.login1=talk
+
+[Environment]
+ALSA_CONFIG_PATH=/usr/share/alsa/alsa-flatpak.conf
+GI_TYPELIB_PATH=/app/lib/girepository-1.0
+GST_PLUGIN_SYSTEM_PATH=/app/lib/gstreamer-1.0:/usr/lib/extensions/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/codecs-extra/lib/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/gstreamer-1.0
+XDG_DATA_DIRS=/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share
+ALSA_CONFIG_DIR=/usr/share/alsa
+__EGL_EXTERNAL_PLATFORM_CONFIG_DIRS=/etc/egl/egl_external_platform.d:/usr/lib/x86_64-linux-gnu/GL/egl/egl_external_platform.d:/usr/share/egl/egl_external_platform.d
+PYTHONUSERBASE=/var/data/python

@@ -1,0 +1,19 @@
+== before: /sys/fs/bpf 0 entries
+active
+== the user's session bus, split
+capture written to /var/tmp/kunit-s/rec.json
+ran - 2513 events from the kernel's hooks on /run/user/1000/bus, each stamped by the kernel at the end of the write or read on CLOCK_MONOTONIC
+-- the user's service manager, sd-bus:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 24.33 µs, 95th 31.68 µs, max 42.91 µs
+    in the service: median 10.98 µs, 95th 16.77 µs, max 35.93 µs
+    across the four sockets: median 42.24 µs, 95th 60.56 µs, max 202.96 µs
+-- the desktop's notification service, Qt:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 19.89 µs, 95th 30.75 µs, max 37.04 µs
+    in the service: median 11.69 µs, 95th 17.68 µs, max 22.05 µs
+    across the four sockets: median 34.25 µs, 95th 48.91 µs, max 116.31 µs
+== a bus of root's, asked for by the user
+-- watch, as the user: {"ok":false,"refused":"/var/tmp/kunit-s/root/bus.sock is user 0's, and a bus's events go only to the user whose socket it is, and root","events":null,"dropped":null,"lost":null,"status":null}
+-- events, as the user: {"ok":false,"refused":"/var/tmp/kunit-s/root/bus.sock is user 0's, and a bus's events go only to the user whose socket it is, and root","events":null,"dropped":null,"lost":null,"status":null}
+== after: /sys/fs/bpf 0 entries, unit 0, /usr/bin/dbuskeep 0

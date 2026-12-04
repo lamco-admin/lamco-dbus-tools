@@ -1,0 +1,25 @@
+{
+ "bus_pid": 2258,
+ "bus": "dbus-broker",
+ "bus_cpu_ms_per_s_without": 0.269,
+ "bus_cpu_ms_per_s_recording": 0.134,
+ "recorder_exit": 0,
+ "recorder_peak_rss_kib": 11108,
+ "recorder_cpu_s": 0.292,
+ "messages": 1757,
+ "messages_per_s": 2.9,
+ "types": {
+  "method_return": 569,
+  "signal": 484,
+  "method_call": 636,
+  "error": 68
+ },
+ "positions_missing": 0,
+ "stream_bytes": 1798929,
+ "closed": true,
+ "ended": "ran_its_length",
+ "high_water_bytes": 6176,
+ "writer_lag_ms": 1.018421,
+ "budget_bytes": 16777216,
+ "ended_detail": "stopped"
+}

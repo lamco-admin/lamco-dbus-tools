@@ -1,0 +1,30 @@
+== before: /sys/fs/bpf 0 entries, unit 0
+● dbuskeep-kernel.service - lamco-dbus-tools: Stamp each bus message at every socket it crosses
+     Loaded: loaded (/usr/lib/systemd/system/dbuskeep-kernel.service; disabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-02 01:00:33 CST; 2s ago
+ Invocation: b32757a8a1154f68801bd38ccee62914
+       Docs: man:dbuskeep(1)
+   Main PID: 5764 (dbuskeep)
+      Tasks: 3 (limit: 7286)
+     Memory: 7.5M (peak: 41.7M)
+        CPU: 154ms
+== the process: root     root CapEff:	000000c000000000 CapBnd:	000000c000000000 NoNewPrivs:	1 
+== kernel-status as the user
+dbuskeep kernel 0.1.0 (process 5764) at /run/lamco-dbus-tools/keep/kernel.sock: 0 buses watched, 0 events held of 0 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 0 times.
+exit 0
+== kernel-status as root
+dbuskeep kernel 0.1.0 (process 5764) at /run/lamco-dbus-tools/keep/kernel.sock: 0 buses watched, 0 events held of 0 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 0 times.
+exit 0
+== a recording of the user's session bus, split
+capture written to /var/tmp/kunit/rec.json
+/var/tmp/kunit/rec.json: --split needs the kernel's stamps, and this recording hasn't them. Record with --kernel, with dbuskeep kernel running.
+refused - the kernel part refused: /run/user/1000/bus couldn't be read: Permission denied (os error 13)
+== a recording of the system bus, as root, split
+capture written to /var/tmp/kunit/sys.json
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 95.88 µs, 95th 133.54 µs, max 155.1 µs
+    in the service: median 15.26 µs, 95th 26.47 µs, max 47.25 µs
+    across the four sockets: median 67.95 µs, 95th 125.36 µs, max 264.03 µs
+ran - 1260 events from the kernel's hooks on /run/dbus/system_bus_socket, each stamped by the kernel at the end of the write or read on CLOCK_MONOTONIC
+dbuskeep kernel 0.1.0 (process 5764) at /run/lamco-dbus-tools/keep/kernel.sock: 1 buses watched, 1260 events held of 1260 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 2 times.
+== after: /sys/fs/bpf 0 entries, unit 0, /usr/bin/dbuskeep 0, process 0

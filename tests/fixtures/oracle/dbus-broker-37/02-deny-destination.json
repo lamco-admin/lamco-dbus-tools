@@ -1,0 +1,20 @@
+{
+  "answers": [
+    {
+      "observed": "denied",
+      "probe": "call com.example.Svc com.example.Svc Echo /"
+    },
+    {
+      "observed": "denied",
+      "probe": "call com.example.Svc - Echo /"
+    },
+    {
+      "observed": "allowed",
+      "probe": "call com.example.Elsewhere com.example.Svc Echo /"
+    }
+  ],
+  "base": "open",
+  "implementation": "broker",
+  "started": true,
+  "version": "dbus-broker 37"
+}

@@ -1,0 +1,24 @@
+== Fedora Linux 44 (Workstation Edition), SELinux Enforcing
+-- the socket labelled sshd_t:
+connected as :1.101 with the socket labelled system_u:system_r:sshd_t:s0
+answered with a reply
+-- the socket labelled cupsd_t:
+connected as :1.102 with the socket labelled system_u:system_r:cupsd_t:s0
+answered with org.freedesktop.DBus.Error.AccessDenied: Sender is not authorized to send message
+capture written to /var/tmp/selinux/rec.json
+== dbustell errors
+1 errors: 1 from the bus itself, 0 from services.
+
+From the bus, about calls to services: Refused, not delivered, or not answered in time:
+      1  org.freedesktop.DBus.Error.AccessDenied, answering org.freedesktop.login1 org.freedesktop.DBus.Peer.Ping
+         the bus logged: A security policy denied :1.102 to send method call /org/freedesktop/login1:org.freedesktop.DBus.Peer.Ping to org.freedesktop.login1.
+         SELinux denied send_msg from system_u:system_r:cupsd_t:s0 to system_u:system_r:systemd_logind_t:s0
+== dbustell findings
+CALL-004 (notice): The bus refused or couldn't deliver calls
+    The bus answered calls to services itself: 1 AccessDenied. It logged: A security policy denied :1.102 to send method call /org/freedesktop/login1:org.freedesktop.DBus.Peer.Ping to org.freedesktop.login1. SELinux denied send_msg from system_u:system_r:cupsd_t:s0 to system_u:system_r:systemd_logind_t:s0.
+== the journal lines the recording kept that bear on it
+  the bus | USER_AVC pid=717 uid=81 auid=4294967295 ses=4294967295 subj=system_u:system_r:system_dbusd_t:s0-s0:c0.c1023 msg='avc:  denied  { send_msg } for  scontext=system_u:system_r:cupsd_t:s0 tcontext=system_u
+  the bus | A security policy denied :1.102 to send method call /org/freedesktop/login1:org.freedesktop.DBus.Peer.Ping to org.freedesktop.login1.
+== dbussee journal --since 2m on the system bus, its lines about the refusal
+    5.200 s ago  the bus                     USER_AVC pid=717 uid=81 auid=4294967295 ses=4294967295 subj=system_u:system_r:system_dbusd_t:s0-s0:c0.c1023 msg='avc:  denied  { send_msg } for  scontext=system_u:system_r:cup
+    5.200 s ago  the bus                     A security policy denied :1.102 to send method call /org/freedesktop/login1:org.freedesktop.DBus.Peer.Ping to org.freedesktop.login1.

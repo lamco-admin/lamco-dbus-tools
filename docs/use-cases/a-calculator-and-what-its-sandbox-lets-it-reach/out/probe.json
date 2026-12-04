@@ -1,0 +1,1760 @@
+{
+  "schema_version": "v1",
+  "tool": "dbusdo",
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-01T20:44:11.963189910+00:00",
+  "host": "fedora45-gnome",
+  "clock": {
+    "machine_id": "5ecd814f722f48b8ac84a6169ba42ffd",
+    "boot_id": "90237a07-a9b3-4399-8fcb-47dd752bd274",
+    "instrument_clock_id": 1
+  },
+  "window": {
+    "start": {
+      "clock": "instrument_arrival",
+      "value_ns": 5941794730659,
+      "role": "started"
+    },
+    "end": {
+      "clock": "instrument_arrival",
+      "value_ns": 5944216698201,
+      "role": "ended"
+    },
+    "spans_two_clocks": false,
+    "uncertainty_ns": null
+  },
+  "instrument": {
+    "process_cpu_ns": 20969686
+  },
+  "environment": null,
+  "dissectors": [
+    {
+      "mechanism_id": "driver-acts",
+      "finding_prefix": "driver.acts",
+      "function": "bus",
+      "transport": "dbus",
+      "observability": "polled, layer 5 (drive)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 1,
+      "detail": "1 acts on session, from no connection. Each figure at the caller runs from just before the act was sent to just after its answer was read.",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 5941794730659,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 5944216708952,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    }
+  ],
+  "records": [
+    {
+      "mechanism_id": "driver-acts",
+      "finding_prefix": "driver.acts",
+      "member": "sandbox_probe",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 5944216473118,
+          "role": "probed"
+        }
+      ],
+      "instrument_arrival_ns": 5944216380609,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "report",
+            {
+              "map": [
+                [
+                  "broadcasts",
+                  {
+                    "list": [
+                      {
+                        "map": [
+                          [
+                            "expected",
+                            {
+                              "bool": false
+                            }
+                          ],
+                          [
+                            "from",
+                            {
+                              "str": "org.freedesktop.portal.Desktop, org.gtk.vfs.Daemon"
+                            }
+                          ],
+                          [
+                            "path",
+                            {
+                              "str": "/io/lamco/DbusTools/Probe"
+                            }
+                          ],
+                          [
+                            "reached",
+                            {
+                              "bool": false
+                            }
+                          ],
+                          [
+                            "signal",
+                            {
+                              "str": "io.lamco.DbusTools.Probe.Tick"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "disagree",
+                  {
+                    "u64": 0
+                  }
+                ],
+                [
+                  "flaws",
+                  {
+                    "list": [
+                      {
+                        "map": [
+                          [
+                            "id",
+                            {
+                              "str": "CVE-2026-34080"
+                            }
+                          ],
+                          [
+                            "result",
+                            {
+                              "str": "fixed"
+                            }
+                          ],
+                          [
+                            "what",
+                            {
+                              "str": "An AddMatch with eavesdrop = 'true', a space before the equals sign, is refused"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "id",
+                            {
+                              "str": "CVE-2026-93676"
+                            }
+                          ],
+                          [
+                            "result",
+                            {
+                              "str": "fixed"
+                            }
+                          ],
+                          [
+                            "what",
+                            {
+                              "str": "A broadcast from a name with only a call rule, on a path and member no broadcast rule names, is filtered"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "id",
+                            {
+                              "str": "CVE-2026-94422"
+                            }
+                          ],
+                          [
+                            "result",
+                            {
+                              "str": "fixed"
+                            }
+                          ],
+                          [
+                            "what",
+                            {
+                              "str": "A method call carrying a reply serial, to a name not granted, isn't passed on as if it were a reply"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "names_expected",
+                  {
+                    "list": [
+                      {
+                        "str": ":1.0"
+                      },
+                      {
+                        "str": ":1.1"
+                      },
+                      {
+                        "str": "org.freedesktop.DBus"
+                      },
+                      {
+                        "str": "org.freedesktop.portal.Desktop"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "names_mirrored",
+                  {
+                    "u64": 2
+                  }
+                ],
+                [
+                  "names_shown",
+                  {
+                    "list": [
+                      {
+                        "str": ":1.0"
+                      },
+                      {
+                        "str": ":1.1"
+                      },
+                      {
+                        "str": "org.freedesktop.DBus"
+                      },
+                      {
+                        "str": "org.freedesktop.portal.Desktop"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "options",
+                  {
+                    "list": [
+                      {
+                        "str": "--filter"
+                      },
+                      {
+                        "str": "--own=org.gnome.Calculator.*"
+                      },
+                      {
+                        "str": "--own=org.mpris.MediaPlayer2.org.gnome.Calculator.*"
+                      },
+                      {
+                        "str": "--call=org.freedesktop.portal.*=*"
+                      },
+                      {
+                        "str": "--broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "proxy_version",
+                  {
+                    "str": "xdg-dbus-proxy 0.1.9"
+                  }
+                ],
+                [
+                  "rows",
+                  {
+                    "list": [
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "reply"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "Ping org.freedesktop.portal.Desktop"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "hide"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "Ping org.gtk.vfs.Daemon"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "hide"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "reply"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "Ping :1.0"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "hide"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "Ping a unique name nobody has"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "hide"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "false"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "false"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "made_up"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "NameHasOwner io.lamco.DbusTools.Probe.NotGranted"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "made_up"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "made_up"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetNameOwner io.lamco.DbusTools.Probe.NotGranted"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "made_up"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.ServiceUnknown"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.ServiceUnknown"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "hide"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetConnectionUnixProcessID io.lamco.DbusTools.Probe.NotGranted"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "hide"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "false"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "NameHasOwner org.freedesktop.portal"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetNameOwner org.freedesktop.portal"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetConnectionUnixProcessID org.freedesktop.portal"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "true"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "NameHasOwner org.freedesktop.portal.Desktop"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "reply"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetNameOwner org.freedesktop.portal.Desktop"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "reply"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetConnectionUnixProcessID org.freedesktop.portal.Desktop"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "false"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "NameHasOwner org.gnome.Calculator"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetNameOwner org.gnome.Calculator"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetConnectionUnixProcessID org.gnome.Calculator"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "false"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "false"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "made_up"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "NameHasOwner org.gtk.vfs.Daemon"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "made_up"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "made_up"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetNameOwner org.gtk.vfs.Daemon"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "made_up"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.ServiceUnknown"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.ServiceUnknown"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "hide"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetConnectionUnixProcessID org.gtk.vfs.Daemon"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "hide"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "false"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "NameHasOwner org.mpris.MediaPlayer2.org.gnome.Calculator"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetNameOwner org.mpris.MediaPlayer2.org.gnome.Calculator"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.NameHasNoOwner"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetConnectionUnixProcessID org.mpris.MediaPlayer2.org.gnome.Calculator"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.ServiceUnknown"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.ServiceUnknown"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "hide"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "RequestName a name not granted"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "hide"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.ServiceUnknown"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.ServiceUnknown"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "hide"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "StartServiceByName a name not granted"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "hide"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "reply"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "AddMatch for signals"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.AccessDenied"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.AccessDenied"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "deny"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "AddMatch eavesdrop=true"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "deny"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.AccessDenied"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.AccessDenied"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "deny"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "AddMatch eavesdrop = 'true', with a space"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "deny"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "reply"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "GetId"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.AccessDenied"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.AccessDenied"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "deny"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "UpdateActivationEnvironment, empty"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "deny"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.AccessDenied"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.AccessDenied"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "deny"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "A bus method that doesn't exist"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "deny"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "org.freedesktop.DBus.Error.AccessDenied"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  {
+                                    "str": "org.freedesktop.DBus.Error.AccessDenied"
+                                  }
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "deny"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "Ping the bus"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "deny"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "agree",
+                            {
+                              "bool": true
+                            }
+                          ],
+                          [
+                            "answer",
+                            {
+                              "str": "reply"
+                            }
+                          ],
+                          [
+                            "expected",
+                            {
+                              "map": [
+                                [
+                                  "answer",
+                                  "null"
+                                ],
+                                [
+                                  "verdict",
+                                  {
+                                    "str": "pass"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "label",
+                            {
+                              "str": "Introspect the bus"
+                            }
+                          ],
+                          [
+                            "observed",
+                            {
+                              "str": "pass"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

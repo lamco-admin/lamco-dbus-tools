@@ -1,0 +1,11 @@
+== a call the desktop plug allows: the portal's settings version
+-- dbus-send /org/freedesktop/portal/desktop org.freedesktop.DBus.Properties.Get
+Error org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Settings”
+== a call nothing grants: the user's service manager
+-- dbus-send /org/freedesktop/systemd1 org.freedesktop.DBus.Peer.Ping
+Error org.freedesktop.DBus.Error.AccessDenied: An AppArmor policy prevents this sender from sending this message to this recipient; type="method_call", sender=":1.29" (uid=1001 pid=6680 comm="dbus-send --session --print-reply --dest=org.freed" label="snap.lamco-dbus-probe.probe (enforce)") interface="org.freedesktop.DBus.Peer" member="Ping" error name="(unset)" requested_reply="0" destination="org.freedesktop.systemd1" (uid=1001 pid=1212 comm="/usr/lib/systemd/systemd --user" label="unconfined")
+== the secrets service, which needs a plug it doesn't have
+-- dbus-send /org/freedesktop/secrets org.freedesktop.DBus.Peer.Ping
+Error org.freedesktop.DBus.Error.AccessDenied: An AppArmor policy prevents this sender from sending this message to this recipient; type="method_call", sender=":1.30" (uid=1001 pid=6681 comm="dbus-send --session --print-reply --dest=org.freed" label="snap.lamco-dbus-probe.probe (enforce)") interface="org.freedesktop.DBus.Peer" member="Ping" error name="(unset)" requested_reply="0" destination="org.freedesktop.secrets" (uid=1001 pid=1229 comm="/usr/bin/gnome-keyring-daemon --foreground --compo" label="unconfined")
+== the same allowed call with busctl
+Failed to connect to bus: Operation not permitted

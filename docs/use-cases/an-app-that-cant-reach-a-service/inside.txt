@@ -1,0 +1,12 @@
+Inside Flatpak: com.example.Notifier, instance 3439808731
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/run/flatpak/bus
+  DBUS_SYSTEM_BUS_ADDRESS=(unset)
+  AT_SPI_BUS_ADDRESS=unix:path=/run/flatpak/at-spi-bus
+  container=flatpak
+  FLATPAK_ID=com.example.Notifier
+The bus answered, id 05ce38eaf154f814e5b772a089f354ea. It shows 4 well-known names:
+  org.freedesktop.DBus
+  org.freedesktop.portal.Desktop
+  org.freedesktop.portal.Documents
+  org.freedesktop.portal.IBus
+None of the names that amount to leaving a sandbox is shown.

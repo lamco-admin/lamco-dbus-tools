@@ -1,0 +1,6 @@
+== an old client, as written for version 1
+('found widget',)
+== the interface held to the stored one
+capture written to live-v1.json
+0 changes, 0 breaking. Interfaces were compared by name; --objects compares the objects of two live trees too.
+dbustell drift exit 0

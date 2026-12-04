@@ -1,0 +1,16 @@
+com.example.Notifier (user, x86_64/master), runtime org.freedesktop.Platform/x86_64/26.08
+
+Layers, merged in this order:
+  runtime                  /home/user/.local/share/flatpak/runtime/org.freedesktop.Platform/x86_64/26.08/active/metadata  (nothing about the buses)
+  application              /home/user/.local/share/flatpak/app/com.example.Notifier/x86_64/master/active/metadata  (nothing about the buses)
+
+The session bus, through the proxy with:
+  --filter
+  --own=com.example.Notifier.*
+  --own=org.mpris.MediaPlayer2.com.example.Notifier.*
+  --call=org.freedesktop.portal.*=*
+  --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+
+The system bus: None.
+
+Flatpak's own reading (flatpak info --show-permissions) is the same on the buses.

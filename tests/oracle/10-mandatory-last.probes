@@ -1,0 +1,2 @@
+call com.example.Svc com.example.Svc Kill
+call com.example.Svc com.example.Svc Look

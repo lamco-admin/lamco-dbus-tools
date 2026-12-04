@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dbustell compare" tests="2" failures="2">
+  <testcase name="name com.example.Catalog.Indexer">
+    <failure message="none -&gt; present">none -&gt; present</failure>
+  </testcase>
+  <testcase name="timing com.example.Catalog com.example.Catalog.Find">
+    <failure message="median 2.36 ms over 40 calls -&gt; median 6.46 ms over 40 calls">median 2.36 ms over 40 calls -&gt; median 6.46 ms over 40 calls</failure>
+  </testcase>
+</testsuite>

@@ -1,0 +1,8 @@
+Bus (address unix:path=/var/tmp/WORK/bus.sock): dbus-daemon 1.16.2
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 1 well-known, 0 connections, 1 names that can be started
+Instrument: 10 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 1 notices
+
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.

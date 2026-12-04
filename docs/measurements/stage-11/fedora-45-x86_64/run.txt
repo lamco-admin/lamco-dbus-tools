@@ -1,0 +1,27 @@
+== Fedora Linux 45 (Workstation Edition), kernel 7.3.6-300.fc45.x86_64, x86_64, 4 CPUs
+== active security modules: lockdown,capability,yama,selinux,bpf,landlock,ipe,ima,evm
+== dbus-broker 37
+== cost, without hooks
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 1453 ns unnamed (a pair), 1286 ns named (bound to a path); hooks as the machine has them
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 1276 ns unnamed (a pair), 1284 ns named (bound to a path); hooks as the machine has them
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 1438 ns unnamed (a pair), 1413 ns named (bound to a path); hooks as the machine has them
+== the kernel part, recording
+-- dbuskeep kernel: running, process 2615 as user, CapEff:	000000c000000000
+dbuskeep kernel: hooks on local stream sockets loaded, keeping 600.00 s of events, answering at /var/tmp/k11/kernel.sock
+== a call split at every socket
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 98 filtered out; finished in 4.28s
+== cost, with hooks loaded
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 1450 ns unnamed (a pair), 1591 ns named (bound to a path); hooks loaded
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 1459 ns unnamed (a pair), 1592 ns named (bound to a path); hooks loaded
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 1452 ns unnamed (a pair), 1797 ns named (bound to a path); hooks loaded
+dbuskeep kernel 0.1.0 (process 2615) at /var/tmp/k11/kernel.sock: 1 buses watched, 2430 events held of 2430 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 0 times.
+== a connection refused
+-- the rule: /user.slice/user-1000.slice/user@1000.service/k11.slice may not connect to /var/tmp/k11/refuse-bus
+-- dbuskeep kernel: running, process 2677 as user, CapEff:	000000c000000000
+dbuskeep kernel: hooks on local stream sockets loaded, refusing 1 connections, keeping 600.00 s of events, answering at /var/tmp/k11/kernel.sock
+-- outside the slice: connected
+-- inside the slice: refused: [Errno 1] Operation not permitted
+-- the kernel part's events of that bus: 1 of them refusals: 1 by [2689]
+== left behind
+-- bpftool isn't here; the unit is gone and /sys/fs/bpf is as it was
+./docs/measurements/stage-11/run.sh: line 127: BPFFS_BEFORE: unbound variable

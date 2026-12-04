@@ -1,0 +1,6 @@
+Bus (address unix:path=/var/tmp/WORK/none.sock): Not examined.
+    no connection to the address unix:path=/var/tmp/WORK/none.sock bus: failed to connect to `unix:path=/var/tmp/WORK/none.sock`: No such file or directory (os error 2)
+Findings: 0 problems, 1 notices
+
+BUS-001 (notice): No bus answered
+    no connection to the address unix:path=/var/tmp/WORK/none.sock bus: failed to connect to `unix:path=/var/tmp/WORK/none.sock`: No such file or directory (os error 2)

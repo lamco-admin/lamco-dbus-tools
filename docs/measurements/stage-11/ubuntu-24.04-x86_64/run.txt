@@ -1,0 +1,27 @@
+== Ubuntu 24.04.5 LTS, kernel 6.8.0-146-generic, x86_64, 4 CPUs
+== active security modules: lockdown,capability,landlock,yama,apparmor
+== D-Bus Message Bus Daemon 1.14.10
+== /sys/fs/bpf before: [snap ]
+== cost, without hooks
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 2256 ns unnamed (a pair), 2226 ns named (bound to a path); hooks as the machine has them
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 2289 ns unnamed (a pair), 2270 ns named (bound to a path); hooks as the machine has them
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 2215 ns unnamed (a pair), 2226 ns named (bound to a path); hooks as the machine has them
+== the kernel part, recording
+-- dbuskeep kernel: running, process 1553 as user, CapEff:	000000c000000000
+dbuskeep kernel: hooks on local stream sockets loaded, keeping 600.00 s of events, answering at /var/tmp/k11/kernel.sock
+== a call split at every socket
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 98 filtered out; finished in 4.20s
+== cost, with hooks loaded
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 2829 ns unnamed (a pair), 3122 ns named (bound to a path); hooks loaded
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 2802 ns unnamed (a pair), 3209 ns named (bound to a path); hooks loaded
+RAN: a byte written and read on a socket that isn't a bus's, median of 5 runs of 200000: 2973 ns unnamed (a pair), 2923 ns named (bound to a path); hooks loaded
+dbuskeep kernel 0.1.0 (process 1553) at /var/tmp/k11/kernel.sock: 1 buses watched, 2430 events held of 2430 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 2 times.
+== a connection refused: NOT RUN, bpf isn't among this kernel's active security modules, and it's left so
+== left behind
+-- programs of ours loaded: 0
+-- /sys/fs/bpf after: [snap ], before: [snap ]
+-- the system bus answers a connection
+-- the session bus answers a connection
+0
+0
+0

@@ -1,0 +1,2 @@
+('opened, thumbnail rendered with failed: Timeout was reached',)
+the window waited 15.0 s

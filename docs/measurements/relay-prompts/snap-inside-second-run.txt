@@ -1,0 +1,13 @@
+lamco-dbus-probe 0.1 installed
+No /.flatpak-info here: Not inside Flatpak, or it isn't mounted.
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+  DBUS_SYSTEM_BUS_ADDRESS=(unset)
+  AT_SPI_BUS_ADDRESS=(unset)
+  container=(unset)
+  FLATPAK_ID=(unset)
+  SNAP_INSTANCE_NAME=lamco-dbus-probe
+The bus answered, id 7de7efa696475418c304d2f66b0e2f69, and wouldn't list its names: refused: org.freedesktop.DBus.ListNames: org.freedesktop.DBus.Error.AccessDenied: An AppArmor policy prevents this sender from sending this message to this recipient; type="method_call", sender=":1.16" (uid=1001 pid=1720 comm="/home/user/lamco-probe/dbussee sandbox inside" label="snap.lamco-dbus-probe.probe (enforce)") interface="org.freedesktop.DBus" member="ListNames" error name="(unset)" requested_reply="0" destination="org.freedesktop.DBus" (bus)
+A Snap's profile allows no ListNames; what it may reach is in its profile, `dbussee sandbox show` outside.
+exit 0
+lamco-dbus-probe removed
+0

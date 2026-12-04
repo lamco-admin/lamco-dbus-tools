@@ -1,0 +1,43 @@
+==  Version: 51.1; Runtime: org.gnome.Platform/x86_64/51;
+== instance 663172977, its proxy 2554
+==== ptrace_scope 0
+Running: instance 663172977, application pid 2558
+  proxy 2555 for unix:path=/run/user/1000/bus: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freede
+  proxy 2555 for unix:path=/run/user/1000/at-spi/bus: --filter --sloppy-names --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerRegistered@/org/a11y/atspi/registry --broadcast=org.a11y.atspi.Regist
+  its connections on the session bus: :1.94
+xdg-dbus-proxy 0.1.9 with: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+384 of 384 calls as the evaluator said:
+The evaluator and the proxy agree on every probe.
+(probe exit 0)
+==== ptrace_scope 1
+Running: instance 663172977, application pid 2558
+  proxy 2555 for unix:path=/run/user/1000/bus: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freede
+  proxy 2555 for unix:path=/run/user/1000/at-spi/bus: --filter --sloppy-names --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerRegistered@/org/a11y/atspi/registry --broadcast=org.a11y.atspi.Regist
+  its connections on the session bus: :1.94
+xdg-dbus-proxy 0.1.9 with: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+389 of 389 calls as the evaluator said:
+The evaluator and the proxy agree on every probe.
+(probe exit 0)
+==== ptrace_scope 2
+Running: instance 663172977, application pid 2558
+  proxy 2555 for unix:path=/run/user/1000/bus: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freede
+  proxy 2555 for unix:path=/run/user/1000/at-spi/bus: --filter --sloppy-names --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerRegistered@/org/a11y/atspi/registry --broadcast=org.a11y.atspi.Regist
+  its connections on the session bus: :1.94
+xdg-dbus-proxy 0.1.9 with: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+389 of 389 calls as the evaluator said:
+The evaluator and the proxy agree on every probe.
+(probe exit 0)
+==== ptrace_scope 3
+Running: instance 663172977, application pid 2558
+  proxy 2555 for unix:path=/run/user/1000/bus: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freede
+  proxy 2555 for unix:path=/run/user/1000/at-spi/bus: --filter --sloppy-names --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerRegistered@/org/a11y/atspi/registry --broadcast=org.a11y.atspi.Regist
+  its connections on the session bus: :1.94
+xdg-dbus-proxy 0.1.9 with: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+389 of 389 calls as the evaluator said:
+The evaluator and the proxy agree on every probe.
+(probe exit 0)
+== stopped flatpak-session-helper.service, started by the run
+== stopped flatpak-portal.service, started by the run
+== removed org.gnome.Platform.Locale/x86_64/51, added by the run
+== removed org.gnome.Platform/x86_64/51, added by the run
+== flatpak list as before: NO

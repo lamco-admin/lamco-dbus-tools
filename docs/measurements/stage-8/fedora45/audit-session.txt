@@ -1,0 +1,212 @@
+The session bus under /: 133 names, 88 service files, 0 units scored by systemd 262 (262.1-1.fc45), 537 polkit actions, 0 AppArmor profiles with D-Bus rules, SELinux on.
+
+NAME                                         RUNS AS   UNIT                           SCORE EVERY USER MAY           ACTIONS
+ca.desrt.dconf                               -         -                                  - call all, own            0
+com.feralinteractive.GameMode                -         -                                  - call all, own            4
+org.a11y.Bus                                 -         -                                  - call all, own            0
+org.bluez.obex                               -         -                                  - call all, own            0
+org.fedoraproject.Config.Printing            -         -                                  - call all, own            0
+org.flatpak.Authenticator.Oci                -         -                                  - call all, own            0
+org.freedesktop.ColorHelper                  -         -                                  - call all, own            0
+org.freedesktop.FileManager1                 -         -                                  - call all, own            0
+org.freedesktop.Flatpak                      -         -                                  - call all, own            15
+org.freedesktop.IBus                         -         -                                  - call all, own            0
+org.freedesktop.IBus.Panel.Extension.Gtk3    -         -                                  - call all, own            0
+org.freedesktop.LocalSearch3                 -         -                                  - call all, own            0
+org.freedesktop.LocalSearch3.Control         -         -                                  - call all, own            0
+org.freedesktop.LocalSearch3.Writeback       -         -                                  - call all, own            0
+org.freedesktop.MalcontentControl            -         -                                  - call all, own            1
+org.freedesktop.Notifications                -         -                                  - call all, own            0
+org.freedesktop.PackageKit                   -         -                                  - call all, own            17
+org.freedesktop.ScreenSaver                  -         -                                  - call all, own            0
+org.freedesktop.Tracker3.Miner.Files         -         -                                  - call all, own            0
+org.freedesktop.Tracker3.Miner.Files.Control -         -                                  - call all, own            0
+org.freedesktop.Tracker3.Writeback           -         -                                  - call all, own            0
+org.freedesktop.a11y.Manager                 -         -                                  - call all, own            0
+org.freedesktop.background.Monitor           -         -                                  - call all, own            0
+org.freedesktop.impl.portal.PermissionStore  -         -                                  - call all, own            0
+org.freedesktop.impl.portal.desktop.gnome    -         -                                  - call all, own            0
+org.freedesktop.impl.portal.desktop.gtk      -         -                                  - call all, own            0
+org.freedesktop.impl.portal.desktop.oo7      -         -                                  - call all, own            0
+org.freedesktop.import1                      -         -                                  - call all, own            4
+org.freedesktop.machine1                     -         -                                  - call all, own            12
+org.freedesktop.portable1                    -         -                                  - call all, own            3
+org.freedesktop.portal.Desktop               -         -                                  - call all, own            0
+org.freedesktop.portal.Documents             -         -                                  - call all, own            0
+org.freedesktop.portal.Flatpak               -         -                                  - call all, own            0
+org.freedesktop.portal.IBus                  -         -                                  - call all, own            0
+org.freedesktop.portal.Tracker               -         -                                  - call all, own            0
+org.freedesktop.secrets                      -         -                                  - call all, own            0
+org.freedesktop.systemd1                     root      -                                  - call all, own            6
+org.gnome.Boxes                              -         -                                  - call all, own            0
+org.gnome.Boxes.SearchProvider               -         -                                  - call all, own            0
+org.gnome.BrowserConnector                   -         -                                  - call all, own            0
+org.gnome.Calculator.SearchProvider          -         -                                  - call all, own            0
+org.gnome.Calendar                           -         -                                  - call all, own            0
+org.gnome.Characters                         -         -                                  - call all, own            0
+org.gnome.Connections                        -         -                                  - call all, own            0
+org.gnome.Contacts                           -         -                                  - call all, own            0
+org.gnome.Contacts.SearchProvider            -         -                                  - call all, own            0
+org.gnome.Decibels                           -         -                                  - call all, own            0
+org.gnome.DiskUtility                        -         -                                  - call all, own            0
+org.gnome.Disks.NotificationMonitor          -         -                                  - call all, own            0
+org.gnome.Epiphany.WebAppProvider            -         -                                  - call all, own            0
+org.gnome.Identity                           -         -                                  - call all, own            0
+org.gnome.Logs                               -         -                                  - call all, own            0
+org.gnome.Loupe                              -         -                                  - call all, own            0
+org.gnome.Maps                               -         -                                  - call all, own            0
+org.gnome.Mutter.ColorManager                -         -                                  - call all, own            0
+org.gnome.Mutter.DisplayConfig               -         -                                  - call all, own            0
+org.gnome.Mutter.IdleMonitor                 -         -                                  - call all, own            0
+org.gnome.Mutter.InputCapture                -         -                                  - call all, own            0
+org.gnome.Mutter.InputMapping                -         -                                  - call all, own            0
+org.gnome.Mutter.RemoteDesktop               -         -                                  - call all, own            0
+org.gnome.Mutter.ScreenCast                  -         -                                  - call all, own            0
+org.gnome.Mutter.ServiceChannel              -         -                                  - call all, own            0
+org.gnome.Mutter.X11                         -         -                                  - call all, own            0
+org.gnome.Nautilus                           -         -                                  - call all, own            0
+org.gnome.NautilusPreviewer                  -         -                                  - call all, own            0
+org.gnome.OnlineAccounts                     -         -                                  - call all, own            0
+org.gnome.Ptyxis                             -         -                                  - call all, own            0
+org.gnome.Rygel1                             -         -                                  - call all, own            0
+org.gnome.ScreenSaver                        -         -                                  - call all, own            0
+org.gnome.SessionManager                     -         -                                  - call all, own            0
+org.gnome.Settings                           -         -                                  - call all, own            0
+org.gnome.Settings.GlobalShortcutsProvider   -         -                                  - call all, own            0
+org.gnome.Settings.SearchProvider            -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.A11ySettings        -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Color               -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Datetime            -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Housekeeping        -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Keyboard            -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.MediaKeys           -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Power               -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.PrintNotifications  -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Rfkill              -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.ScreensaverProxy    -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Sharing             -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Smartcard           -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Sound               -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.UsbProtection       -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.Wwan                -         -                                  - call all, own            0
+org.gnome.SettingsDaemon.XSettings           -         -                                  - call all, own            0
+org.gnome.Shell                              -         -                                  - call all, own            0
+org.gnome.Shell.AudioDeviceSelection         -         -                                  - call all, own            0
+org.gnome.Shell.Brightness                   -         -                                  - call all, own            0
+org.gnome.Shell.CalendarServer               -         -                                  - call all, own            0
+org.gnome.Shell.Extensions                   -         -                                  - call all, own            0
+org.gnome.Shell.HotplugSniffer               -         -                                  - call all, own            0
+org.gnome.Shell.Introspect                   -         -                                  - call all, own            0
+org.gnome.Shell.Notifications                -         -                                  - call all, own            0
+org.gnome.Shell.PortalHelper                 -         -                                  - call all, own            0
+org.gnome.Shell.ScreenShield                 -         -                                  - call all, own            0
+org.gnome.Shell.Screencast                   -         -                                  - call all, own            0
+org.gnome.Shell.Screenshot                   -         -                                  - call all, own            0
+org.gnome.Shell.Wacom.PadOsd                 -         -                                  - call all, own            0
+org.gnome.Showtime                           -         -                                  - call all, own            0
+org.gnome.Snapshot                           -         -                                  - call all, own            0
+org.gnome.Software                           -         -                                  - call all, own            4
+org.gnome.SystemMonitor                      -         -                                  - call all, own            0
+org.gnome.TextEditor                         -         -                                  - call all, own            0
+org.gnome.Tour                               -         -                                  - call all, own            0
+org.gnome.Weather                            -         -                                  - call all, own            0
+org.gnome.Weather.BackgroundService          -         -                                  - call all, own            0
+org.gnome.baobab                             -         -                                  - call all, own            0
+org.gnome.clocks                             -         -                                  - call all, own            0
+org.gnome.evolution.dataserver.AddressBook10 -         -                                  - call all, own            0
+org.gnome.evolution.dataserver.Calendar8     -         -                                  - call all, own            0
+org.gnome.evolution.dataserver.Sources5      -         -                                  - call all, own            0
+org.gnome.evolution.dataserver.UserPrompter0 -         -                                  - call all, own            0
+org.gnome.font-viewer                        -         -                                  - call all, own            0
+org.gnome.keyring.PrivatePrompter            -         -                                  - call all, own            0
+org.gnome.keyring.SystemPrompter             -         -                                  - call all, own            0
+org.gtk.GLib.PACRunner                       -         -                                  - call all, own            0
+org.gtk.MountOperationHandler                -         -                                  - call all, own            0
+org.gtk.Notifications                        -         -                                  - call all, own            0
+org.gtk.Settings                             -         -                                  - call all, own            0
+org.gtk.vfs.AfcVolumeMonitor                 -         -                                  - call all, own            0
+org.gtk.vfs.Daemon                           -         -                                  - call all, own            0
+org.gtk.vfs.GPhoto2VolumeMonitor             -         -                                  - call all, own            0
+org.gtk.vfs.GoaVolumeMonitor                 -         -                                  - call all, own            0
+org.gtk.vfs.MTPVolumeMonitor                 -         -                                  - call all, own            0
+org.gtk.vfs.Metadata                         -         -                                  - call all, own            0
+org.gtk.vfs.UDisks2VolumeMonitor             -         -                                  - call all, own            0
+org.mozilla.firefox.SearchProvider           -         -                                  - call all, own            0
+org.pipewire.Telephony                       -         -                                  - call all, own            0
+org.pulseaudio.Server                        -         -                                  - call all, own            0
+
+74 findings:
+AUD-006 Session bus names that amount to running code or reading files as the user: Any program of this user may call: org.freedesktop.systemd1 (start any command as a unit of the user's service manager; held by init.scope); org.freedesktop.Flatpak (run commands on the host for a sandboxed application); org.freedesktop.secrets (read the secrets of an unlocked keyring; held by oo7-daemon.service); ca.desrt.dconf (change any setting, some of which start programs; held by dconf.service); org.a11y.Bus (hand out the accessibility bus, where any peer reads the widget tree; held by at-spi-dbus-bus.service); org.gtk.vfs.AfcVolumeMonitor (mount and browse files on the user's behalf; held by gvfs-afc-volume-monitor.service); org.gnome.Shell.Extensions (install and run shell extensions).
+AUD-002 A permission action any client is granted without a prompt: com.endlessm.ParentalControls.AccountInfo.ReadAny: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.endlessm.ParentalControls.AccountInfo.ReadOwn: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.endlessm.ParentalControls.AppFilter.ReadOwn: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.endlessm.ParentalControls.SessionLimits.ReadOwn: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.active_profile: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.get_instances: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.instance_get_devices: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.is_running: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.post_loaded_profile: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.profile_info: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.profile_mode: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.profiles: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.profiles2: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.recommend_profile: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.verify_profile: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: com.redhat.tuned.verify_profile_ignore_missing: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.confext.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.mount-file-system.make-directory: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.mount-file-system.mount-directory-privately: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.mount-file-system.mount-image-privately: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.namespace-resource.allocate-user-namespace: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.namespace-resource.delegate-cgroup: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.namespace-resource.delegate-mount: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.namespace-resource.delegate-network-interface: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.namespace-resource.register-user-namespace: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: io.systemd.sysext.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.fedoraproject.FirewallD1.config.info: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.fedoraproject.FirewallD1.direct.info: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.fedoraproject.FirewallD1.info: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.fedoraproject.FirewallD1.policies.info: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.freedesktop.Malcontent.WebFilter.ReadOwn: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.freedesktop.accounts.change-own-user-data: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.freedesktop.login1.inhibit-block-idle: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.freedesktop.login1.inhibit-delay-shutdown: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.freedesktop.login1.inhibit-delay-sleep: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.freedesktop.login1.set-self-linger: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.freedesktop.realmd.discover-realm: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.search-domains: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.search-interfaces: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.search-networks: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.search-node-devices: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.search-nwfilter-bindings: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.search-nwfilters: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.search-secrets: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.connect.search-storage-pools: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.domain.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.domain.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.interface.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.interface.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.network-port.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.network-port.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.network.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.network.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.node-device.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.node-device.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.nwfilter-binding.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.nwfilter-binding.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.nwfilter.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.nwfilter.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.secret.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.secret.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.storage-pool.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.storage-pool.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.storage-vol.getattr: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.api.storage-vol.read: Granted to any client, without a prompt, from any session or none.
+AUD-002 A permission action any client is granted without a prompt: org.libvirt.unix.monitor: Granted to any client, without a prompt, from any session or none.
+AUD-003 A root service's actions granted to active local users without a prompt: org.freedesktop.Flatpak: 7 of its actions are granted to an active local user without a prompt: org.freedesktop.Flatpak.app-update, org.freedesktop.Flatpak.appstream-update, org.freedesktop.Flatpak.metadata-update, org.freedesktop.Flatpak.modify-repo, org.freedesktop.Flatpak.override-parental-controls-update, org.freedesktop.Flatpak.runtime-update, org.freedesktop.Flatpak.update-remote.
+AUD-003 A root service's actions granted to active local users without a prompt: org.freedesktop.PackageKit: 6 of its actions are granted to an active local user without a prompt: org.freedesktop.packagekit.clear-offline-update, org.freedesktop.packagekit.package-eula-accept, org.freedesktop.packagekit.system-network-proxy-configure, org.freedesktop.packagekit.system-sources-refresh, org.freedesktop.packagekit.system-update, org.freedesktop.packagekit.trigger-offline-update.
+AUD-003 A root service's actions granted to active local users without a prompt: org.freedesktop.machine1: 2 of its actions are granted to an active local user without a prompt: org.freedesktop.machine1.host-login, org.freedesktop.machine1.register-machine.
+AUD-003 A root service's actions granted to active local users without a prompt: org.gnome.Software: 2 of its actions are granted to an active local user without a prompt: org.gnome.software.akmods-test, org.gnome.software.dkms-test.
+AUD-005 Permission files the audit couldn't read: Not readable here, so the audit doesn't know what they grant: /etc/polkit-1/rules.d (Permission denied (os error 13)). Local rules there tend to loosen the defaults; run as root to read them.

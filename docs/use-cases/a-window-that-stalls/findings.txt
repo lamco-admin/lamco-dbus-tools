@@ -1,0 +1,8 @@
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+CALL-001 (problem): Calls were left without an answer
+    3 calls had waited a second or more when the recording ended, the longest :1.13 to com.example.Viewer com.example.Viewer.Open for 7.01 s.
+    Records: 25, 26, 27
+CALL-002 (problem): Callers wait on each other in a ring
+    :1.1 -> :1.2 each wait for the next to answer, and the last for the first, so none can.
+    Records: 26, 27

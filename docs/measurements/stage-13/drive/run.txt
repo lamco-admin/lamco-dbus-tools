@@ -1,0 +1,39 @@
+$ dbusdo --out /var/tmp/drive.iB4vjw/acts.json start com.example.Lamp
+com.example.Lamp started; its name had an owner 41.41 ms after the request
+(exit 0)
+$ dbusdo set com.example.Lamp /com/example/Lamp com.example.Lamp.Brightness u 7
+(exit 0)
+$ dbusdo call com.example.Lamp /com/example/Lamp org.freedesktop.DBus.Properties.Get ss com.example.Lamp Brightness
+[7]
+answered in 157.92 µs at the caller
+(exit 0)
+$ dbusdo own com.example.Lamp 1
+own com.example.Lamp 1: com.example.Lamp wasn't taken: the bus answered exists
+(exit 1)
+$ dbusdo own --replace com.example.Lamp 1
+(exit 0)
+$ dbusdo emit - /com/example/Lamp com.example.Lamp.Flicker u 3
+(exit 0)
+capture written to /var/tmp/drive.iB4vjw/rec.json
+$ dbustell names /var/tmp/drive.iB4vjw/rec.json
+2 well-known names; 1 of them changed during the recording. 7 connections joined and 7 left.
+
+NAME                      AT  OLD OWNER   NEW OWNER
+com.example.Lamp      1.04 s  -           :1.3
+com.example.Lamp      1.05 s  :1.3        :1.7
+com.example.Lamp      2.05 s  :1.7        -
+
+Changed hands: com.example.Lamp
+
+Lost and not retaken by the end: com.example.Lamp
+(exit 0)
+$ dbustell signals /var/tmp/drive.iB4vjw/rec.json
+38 signals in 6.0 s, 5 kinds by sender, member and path. A storm is 100 or more of one kind in one second.
+
+SENDER                   SIGNAL                                               COUNT     PER S    PEAK  PATH
+org.freedesktop.DBus     org.freedesktop.DBus.NameOwnerChanged                   17      2.83      13  /org/freedesktop/DBus
+org.freedesktop.DBus     org.freedesktop.DBus.NameAcquired                        9      1.50       8  /org/freedesktop/DBus
+org.freedesktop.DBus     org.freedesktop.DBus.NameLost                           10      1.67       6  /org/freedesktop/DBus
+:1.3 (com.example.Lamp)  org.freedesktop.DBus.Properties.PropertiesChanged        1      0.17       1  /com/example/Lamp
+:1.8                     com.example.Lamp.Flicker                                 1      0.17       1  /com/example/Lamp
+(exit 0)

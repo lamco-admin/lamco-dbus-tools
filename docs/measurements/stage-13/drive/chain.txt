@@ -1,0 +1,7 @@
+$ dbusdo --out acts.json start com.example.Lamp set com.example.Lamp /com/example/Lamp com.example.Lamp.Brightness u 7 pause 1 soft own com.example.Lamp 1
+com.example.Lamp started; its name had an owner 42.24 ms after the request
+own com.example.Lamp 1: com.example.Lamp wasn't taken: the bus answered exists (allowed to fail)
+(exit 0)
+start {"str": "started"}
+set {"str": "reply"}
+own {"str": "exists"}

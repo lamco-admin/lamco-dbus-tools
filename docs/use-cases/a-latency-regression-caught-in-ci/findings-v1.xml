@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dbustell findings" tests="1" failures="0">
+  <testcase name="BUS-003 This dbus-daemon has the monitoring flaw fixed in 1.16.4"/>
+</testsuite>

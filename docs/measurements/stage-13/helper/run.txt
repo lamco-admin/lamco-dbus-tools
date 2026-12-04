@@ -1,0 +1,9 @@
+1563 bytes
+0000000   L   D   T   M   1  \n   H 251  \0  \0  \0   {   "   u   n   i
+0000020   q   u   e   _   n   a   m   e   "   :   "   :   1   .   0   "
+0000040   ,   "   r   u   l   e   s   "   :   [   "   t   y   p   e   =
+0000060   '   s   i   g   n   a   l   '   "   ]   ,   "   b   u   d   g
+0000100   e   t   _   b   y   t   e   s   "   :   6   5   5   3   6   ,
+0000120   "   b   u   d   g   e   t   _   b   a   s   i   s   "   :   "
+0000140   6   5   5   3   6       b   y   t   e   s   ,       a   s    
+0000160   t   h   e       r   e   c   o   r   d   e   r       a   s   k

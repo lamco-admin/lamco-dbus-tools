@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Runs the prompted commands of one page again and says, for each, whether
+every output line the page quotes still appears, in order, in what the
+command prints now.
+
+usage: doc-rerun PAGE [--dir DIR] [--allow-dbusdo] [--only N,N...]
+
+Each `$ ` line of the page's console blocks is run with bash in DIR (default
+a fresh directory under /var/tmp), the built programs first on PATH, the
+lines after it up to the next prompt being what the page quotes. Numbers,
+ids and hex are read as any value, and a line of `...` stands for anything.
+A command is run only if it starts with dbussee or dbustell, or with dbusdo
+when --allow-dbusdo is given, or is a plain file command; the rest are
+listed as not run. Not run in the gate: A page's commands need the machine
+its page names.
+"""
+
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BIN = pathlib.Path(
+    os.environ.get("LAMCO_DBUS_TOOLS_BIN")
+    or pathlib.Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target")) / "release"
+)
+SAFE = ("dbussee", "dbustell", "jq", "cat", "ls", "mkdir", "cp", "echo")
+
+
+def blocks(text):
+    """(command, [quoted output lines]) of each prompt in console blocks."""
+    out, fence, cur = [], None, None
+    for line in text.splitlines():
+        if re.match(r"^\s*```", line):
+            if fence is None:
+                fence = line.strip()[3:]
+            else:
+                fence = None
+                if cur:
+                    out.append(cur)
+                cur = None
+            continue
+        if fence not in ("console", "", "text"):
+            continue
+        if line.startswith("$ "):
+            if cur:
+                out.append(cur)
+            cur = (line[2:], [])
+        elif cur:
+            cur[1].append(line)
+    return out
+
+
+def norm(line):
+    line = re.sub(r"\b[0-9a-f]{16,}\b", "#", line)
+    line = re.sub(r":1\.\d+", ":1.#", line)
+    line = re.sub(r"\d+(\.\d+)?", "#", line)
+    return re.sub(r"\s+", " ", line).strip()
+
+
+def holds(quoted, actual):
+    """The quoted lines, `...` aside, as a subsequence of the actual ones."""
+    got = [norm(a) for a in actual]
+    i = 0
+    missing = []
+    for q in quoted:
+        if q.strip() == "" or q.strip().startswith("..."):
+            continue
+        n = norm(q.replace("...", ""))
+        j = i
+        while j < len(got) and n not in got[j]:
+            j += 1
+        if j == len(got):
+            missing.append(q)
+        else:
+            i = j + 1
+    return missing
+
+
+def main():
+    page = pathlib.Path(sys.argv[1])
+    args = sys.argv[2:]
+    if "--dir" in args:
+        work = pathlib.Path(args[args.index("--dir") + 1])
+    else:
+        work = pathlib.Path(tempfile.mkdtemp(dir="/var/tmp", prefix="rerun."))
+    only = {int(n) for n in args[args.index("--only") + 1].split(",")} if "--only" in args else None
+    allowed = SAFE + (("dbusdo",) if "--allow-dbusdo" in args else ())
+    env = dict(os.environ, PATH=f"{BIN}:{os.environ['PATH']}")
+    bad = 0
+    for n, (cmd, quoted) in enumerate(blocks(page.read_text()), 1):
+        if only and n not in only:
+            continue
+        first = cmd.split()[0] if cmd.split() else ""
+        if first not in allowed:
+            print(f"[{n}] NOT RUN: {cmd}")
+            continue
+        r = subprocess.run(["bash", "-c", cmd], cwd=work, env=env, capture_output=True, text=True, timeout=300)
+        actual = (r.stdout + r.stderr).splitlines()
+        missing = holds(quoted, actual)
+        if missing:
+            bad += 1
+            print(f"[{n}] DIFFERS: {cmd}")
+            for m in missing:
+                print(f"      quoted, not printed now: {m}")
+            print("      printed now:")
+            for a in actual[:25]:
+                print(f"        {a}")
+        else:
+            print(f"[{n}] holds: {cmd}")
+    print(f"in {work}; {bad} differ")
+
+
+main()

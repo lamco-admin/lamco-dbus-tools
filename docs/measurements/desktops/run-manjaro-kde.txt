@@ -1,0 +1,77 @@
+== Manjaro Linux; desktop: KDE
+== the bus
+$ dbussee bus
+Bus (session): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Id: 5f83c2eb3526f0584346cb91c303a5e7
+Process: pid 533, /usr/bin/dbus-broker-launch
+Features the bus lists: none listed
+Statistics: answered
+Names that can be started: 57
+(exit 0)
+$ dbussee check
+Bus (session): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 60 well-known, 41 connections, 57 names that can be started
+Instrument: 212 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 0 notices
+(exit 0)
+names: 62 well-known names; org.freedesktop.Notifications: plasmashell plasma-plasmashell.service
+== the accessibility bus
+$ dbussee check --bus a11y
+Bus (accessibility): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 2 well-known, 17 connections, 2 names that can be started
+Instrument: 48 questions to the bus itself, and 1 to org.a11y.Bus on the session bus to find this bus. None able to start a service
+Address: Asked of org.a11y.Bus on the session bus
+Findings: 0 problems, 0 notices
+(exit 0)
+== a service recorded and read back
+(record exit 0)
+capture written to notify.json
+32 messages recorded. Stopped: the duration ran out.
+$ dbustell health notify.json
+Bus (session): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 60 well-known, 41 connections, 57 names that can be started
+Instrument: 212 questions, all to the bus itself and none able to start a service
+Traffic: 32 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 1 notices
+
+BUS-004 (notice): dbus-broker took messages to anyone for a rule naming a destination
+    destination='org.freedesktop.Notifications': dbus-broker never applies a rule's destination, so each took every message the rest of it takes, sent to anyone. --service NAME is sender='NAME' or destination='NAME', so it takes everything here. With dbuskeep keeping the bus, --rules-as-specified has the service apply destination as the specification says.
+(exit 0)
+messages by type: {'method_return': 12, 'signal': 7, 'method_call': 12, 'error': 1}
+  Notify from :1.61 to :1.8
+== watched live
+(watch exit 124, 2 lines of the call)
+== a ring fired by an error
+Call failed: The name does not have an owner
+(record exit 0)
+19 messages recorded. Stopped: the ring fired, and the time after it has passed.
+fired by: {'str': 'the error org.freedesktop.portal.Error.NotFound from :1.31 to :1.29'}
+== calls timed from both ends
+$ dbusdo call org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.GetServerInformation
+[Plasma, KDE, 6.8.2, 1.2]
+answered in 345.16 µs at the caller
+(exit 0)
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='org.freedesktop.Notifications'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+200 calls, 200 answered, 0 not with a reply. At the caller: min 86.7 µs, median 113.51 µs, 95th 164.21 µs, 99th 248.84 µs, max 631.54 µs
+capture written to rec.json
+200 of the caller's 200 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min   86.7 µs  median 113.51 µs  95th 164.21 µs  99th 248.84 µs  max 631.54 µs
+  At the bus             min  30.16 µs  median  66.79 µs  95th 103.37 µs  99th 134.68 µs  max 151.62 µs
+  Both trips together    min      0 ns  median  46.12 µs  95th  71.65 µs  99th 124.92 µs  max 503.79 µs
+
+== replayed
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='org.freedesktop.Notifications'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+capture written to raw.json
+$ dbusdo replay raw.json
+5 calls sent again: 5 ended as they did, 0 differently, 0 had no answer.
+(exit 0)
+== a program behind the relay
+$ dbusdo --out relayed.json relay notify-send lamco-dbus-tools through the relay
+Relayed 9 messages to the bus and 10 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 1123, where the program is process 1125. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user and the cgroup, see the program's own. Behind the relay a program is on the bus as uid 1000, whatever user it runs as: One that changes user gets in when its library lets the bus read the socket's credentials, as sd-bus and GLib do, and is refused when it names its own uid, as libdbus does. The bus refused authentication once.
+(exit 0)
+9 calls asked for a reply: 9 replied, 0 answered with an error, 0 had no answer by the end. 0 asked for none.
+:1.8                  org.freedesktop.Notifications.Notify                     1      0    7.27 ms    7.27 ms    7.27 ms    7.27 ms    7.27 ms

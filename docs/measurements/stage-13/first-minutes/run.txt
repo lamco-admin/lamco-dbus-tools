@@ -1,0 +1,48 @@
+$ dbussee bus
+Bus (session): dbus-daemon 1.16.2
+    Read from the process behind the bus, and what its program prints for --version.
+Id: cc9ee30839a847d738d490786b0522db
+Process: pid 957, /usr/bin/dbus-daemon
+Features the bus lists: ActivatableServicesChanged, HeaderFiltering, SystemdActivation
+Statistics: answered
+Names that can be started: 62
+(exit 0)
+$ dbussee check
+Bus (session): dbus-daemon 1.16.2
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 42 well-known, 57 connections, 62 names that can be started
+Instrument: 149 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 1 notices
+
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+(exit 0)
+$ dbussee record --all --duration 5 --out first.json
+$ dbusdo call --repeat 50 org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.GetNameOwner s org.freedesktop.DBus
+50 calls, 50 answered, 0 not with a reply. At the caller: min 40.01 µs, median 46.26 µs, 95th 76.44 µs, 99th 93.77 µs, max 93.77 µs
+capture written to first.json
+109 messages recorded. Stopped: the duration ran out.
+(exit 0)
+$ dbustell health first.json
+Bus (session): dbus-daemon 1.16.2
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 42 well-known, 57 connections, 62 names that can be started
+Instrument: 149 questions, all to the bus itself and none able to start a service
+Traffic: 109 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 1 notices
+
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+(exit 0)
+$ dbustell timing first.json --by method
+51 calls asked for a reply: 51 replied, 0 answered with an error, 0 had no answer by the end. 0 asked for none.
+Each figure runs from the bus passing on the call to the bus passing on its answer, as the recorder read them: It holds the bus's queueing, the service waking and the service working. Times are the recorder's arrival times, on CLOCK_MONOTONIC.
+Floor: 2.05 µs, the shortest call the bus answered itself. A figure near it says only that the answer came at once.
+1 answers have no call in the capture: It was made before the recording began, or the rules didn't take it.
+
+All answered calls: 51, min 2.05 µs, median 2.76 µs, 95th 5.42 µs, 99th 6.63 µs, max 6.63 µs
+
+DESTINATION  METHOD                              CALLS    ERR        MIN     MEDIAN       95TH       99TH        MAX
+-            org.freedesktop.DBus.Hello              1      0    6.63 µs    6.63 µs    6.63 µs    6.63 µs    6.63 µs
+-            org.freedesktop.DBus.GetNameOwner      50      0    2.05 µs    2.72 µs    5.01 µs    5.64 µs    5.64 µs
+(exit 0)

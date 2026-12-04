@@ -1,0 +1,5 @@
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+CALL-004 (notice): The bus refused or couldn't deliver calls
+    The bus answered calls to services itself: 1 AccessDenied.
+    Records: 205

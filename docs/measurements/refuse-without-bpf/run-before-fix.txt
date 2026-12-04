@@ -1,0 +1,14 @@
+/sys/kernel/btf/vmlinux
+sudo-ok
+== Ubuntu 24.04.5 LTS, kernel 6.8.0-146-generic
+== active security modules: lockdown,capability,landlock,yama,apparmor
+== /sys/fs/bpf before: 1 entries
+== with --refuse
+exit 124
+dbuskeep kernel: hooks on local stream sockets loaded, refusing 1 connections, keeping 600.00 s of events, answering at /var/tmp/nobpf/kernel.sock
+running afterwards: 1, socket: none
+/sys/fs/bpf: 1 entries
+== without --refuse
+dbuskeep kernel 0.1.0 (process 1620) at /var/tmp/nobpf/kernel.sock: 0 buses watched, 0 events held of 0 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 0 times.
+dbuskeep kernel: hooks on local stream sockets loaded, keeping 600.00 s of events, answering at /var/tmp/nobpf/kernel.sock
+== after: /sys/fs/bpf 1 entries; left: 0 processes

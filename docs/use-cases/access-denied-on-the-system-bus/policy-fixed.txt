@@ -1,0 +1,2 @@
+dbus-daemon: allowed, by /etc/dbus-1/system.d/com.example.Backup.conf:13 <allow send_destination="com.example.Backup" send_interface="com.example.Backup"/>
+dbus-broker: allowed, by /etc/dbus-1/system.d/com.example.Backup.conf:13 <allow send_destination="com.example.Backup" send_interface="com.example.Backup"/>

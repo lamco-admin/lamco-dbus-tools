@@ -1,0 +1,25 @@
+== 2
+[gnome-shell, GNOME, 51.1, 1.2]
+answered in 3.64 ms at the caller
+== 3
+200 calls, 200 answered, 0 not with a reply. At the caller: min 739.91 µs, median 870.84 µs, 95th 1.03 ms, 99th 1.13 ms, max 1.24 ms
+== 4
+capture written to trec.json
+200 of the caller's 200 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min 847.59 µs  median 945.23 µs  95th   1.03 ms  99th   1.22 ms  max   1.52 ms
+  At the bus             min 747.02 µs  median 853.13 µs  95th 946.03 µs  99th   1.09 ms  max   1.41 ms
+  Both trips together    min  32.57 µs  median  90.35 µs  95th 118.82 µs  99th 143.44 µs  max 153.55 µs
+
+At the caller is from sending the call to reading its answer; at the bus, from the bus passing the call on to it passing the answer on, as the recorder saw them, each good to ± 7.5 µs. Both trips together are the first less the second: The call's way to the bus and the answer's way back.
+The distributions agree: At each percentile, minimum to the 99th, the span at the bus is no longer than at the caller, within that. The maximum is one call, and any error on it is that call's.
+How the trips split between the way out and the way back isn't known better than 59.01 µs: The recorder read some answers that long after the caller did, so its stamps run late by at least that.
+== 5
+capture written to raw.json
+5 calls sent again: 5 ended as they did, 0 differently, 0 had no answer.
+5 left out: They went to a unique name of the recording's, which no longer exists.
+== 6
+Relayed 9 messages to the bus and 10 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 4538, where the program is process 4541. The 
+org.freedesktop.DBus  org.freedesktop.DBus.AddMatch                            2      0  106.71 µs  106.71 µs  106.71 µs  106.71 µs  106.71 µs
+org.freedesktop.DBus  org.freedesktop.DBus.GetNameOwner                        2      0   59.26 µs   59.26 µs  106.71 µs  106.71 µs  106.71 µs
+org.freedesktop.DBus  org.freedesktop.DBus.StartServiceByName                  1      1    98.8 µs    98.8 µs    98.8 µs    98.8 µs    98.8 µs
+org.freedesktop.DBus  org.freedesktop.DBus.Hello                               1      0    72.6 µs    72.6 µs    72.6 µs    72.6 µs    72.6 µs

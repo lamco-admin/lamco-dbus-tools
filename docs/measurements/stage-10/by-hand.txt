@@ -1,0 +1,18 @@
+===== hostname1 interfaces old ['org.freedesktop.LogControl1', 'org.freedesktop.hostname1'] new same
+   org.freedesktop.hostname1 method AddAndRemoveTags NEW in:asas out:
+   org.freedesktop.hostname1 method GetMachineInfo NEW in:s out:s
+   org.freedesktop.hostname1 method SetTags NEW in:as out:
+   org.freedesktop.hostname1 property ChassisAssetTag NEW s read ecs=const
+   org.freedesktop.hostname1 property HardwareSKU NEW s read ecs=const
+   org.freedesktop.hostname1 property HardwareVersion NEW s read ecs=const
+   org.freedesktop.hostname1 property OperatingSystemFancyName NEW s read ecs=const
+   org.freedesktop.hostname1 property OperatingSystemImageID NEW s read ecs=const
+   org.freedesktop.hostname1 property OperatingSystemImageVersion NEW s read ecs=const
+   org.freedesktop.hostname1 property Tags NEW as read ecs=true
+===== timedate1 interfaces old ['org.freedesktop.LogControl1', 'org.freedesktop.timedate1'] new same
+===== locale1 interfaces old ['org.freedesktop.LogControl1', 'org.freedesktop.locale1'] new same
+===== login1 interfaces old ['org.freedesktop.LogControl1', 'org.freedesktop.login1.Manager', 'org.freedesktop.login1.Seat', 'org.freedesktop.login1.Session', 'org.freedesktop.login1.User'] new same
+   org.freedesktop.login1.Manager property NCurrentInhibitors CHANGED ('t read ecs=false', ()) -> ('t read ecs=true', ())
+   org.freedesktop.login1.Session property ExtraDeviceAccess NEW as read ecs=const
+   org.freedesktop.login1.Session property LeaderPIDFDId NEW t read ecs=const
+   org.freedesktop.login1.User property Linger CHANGED ('b read ecs=false', ()) -> ('b read ecs=true', ())

@@ -1,0 +1,132 @@
+{
+  "schema_version": "v1",
+  "tool": "dbussee",
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-01T20:19:11.256035388+00:00",
+  "host": "workstation",
+  "clock": {
+    "machine_id": "adc4382c5ba8c955edb88cff6ddebb61",
+    "boot_id": "52228215-12da-3c14-62bb-0438df3dc2b1",
+    "instrument_clock_id": 1
+  },
+  "window": {
+    "start": {
+      "clock": "instrument_arrival",
+      "value_ns": 657669011742221,
+      "role": "started"
+    },
+    "end": {
+      "clock": "instrument_arrival",
+      "value_ns": 657669016265804,
+      "role": "ended"
+    },
+    "spans_two_clocks": false,
+    "uncertainty_ns": null
+  },
+  "instrument": {
+    "process_cpu_ns": 1906145
+  },
+  "environment": null,
+  "dissectors": [
+    {
+      "mechanism_id": "audit-collection",
+      "finding_prefix": "audit.collection",
+      "function": "bus",
+      "transport": "host",
+      "observability": "polled, layer 0 (files)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 1,
+      "detail": "Read under /var/tmp/package.8dhlKa/before: 2 policy files, 0 service files, 0 units, 0 polkit actions, 0 AppArmor profiles with D-Bus rules; the live bus wasn't asked: asked not to ask the bus.",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 657669011742221,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 657669016274934,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    }
+  ],
+  "records": [
+    {
+      "mechanism_id": "audit-collection",
+      "finding_prefix": "audit.collection",
+      "member": "collection",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 657669016231836,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 657669016231836,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "bus",
+            {
+              "str": "system"
+            }
+          ],
+          [
+            "root",
+            {
+              "str": "/var/tmp/package.8dhlKa/before"
+            }
+          ],
+          [
+            "policy_files",
+            {
+              "u64": 2
+            }
+          ],
+          [
+            "service_files",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "units",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "polkit_actions",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "apparmor_profiles",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "json",
+            {
+              "str": "{\"root\":\"/var/tmp/package.8dhlKa/before\",\"bus\":\"system\",\"policies\":[{\"implementation\":\"daemon\",\"files\":[\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\"],\"blocks\":[{\"context\":\"default\",\"rules\":[{\"allow\":true,\"kind\":\"connect\",\"attrs\":{\"user\":\"*\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":46,\"text\":\"<allow user=\\\"*\\\"/>\"},{\"allow\":false,\"kind\":\"own\",\"attrs\":{\"own\":\"*\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":50,\"text\":\"<deny own=\\\"*\\\"/>\"},{\"allow\":false,\"kind\":\"send\",\"attrs\":{\"send_type\":\"method_call\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":51,\"text\":\"<deny send_type=\\\"method_call\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_type\":\"signal\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":55,\"text\":\"<allow send_type=\\\"signal\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_requested_reply\":\"true\",\"send_type\":\"method_return\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":56,\"text\":\"<allow send_requested_reply=\\\"true\\\" send_type=\\\"method_return\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_requested_reply\":\"true\",\"send_type\":\"error\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":57,\"text\":\"<allow send_requested_reply=\\\"true\\\" send_type=\\\"error\\\"/>\"},{\"allow\":true,\"kind\":\"receive\",\"attrs\":{\"receive_type\":\"method_call\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":60,\"text\":\"<allow receive_type=\\\"method_call\\\"/>\"},{\"allow\":true,\"kind\":\"receive\",\"attrs\":{\"receive_type\":\"method_return\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":61,\"text\":\"<allow receive_type=\\\"method_return\\\"/>\"},{\"allow\":true,\"kind\":\"receive\",\"attrs\":{\"receive_type\":\"error\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":62,\"text\":\"<allow receive_type=\\\"error\\\"/>\"},{\"allow\":true,\"kind\":\"receive\",\"attrs\":{\"receive_type\":\"signal\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":63,\"text\":\"<allow receive_type=\\\"signal\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":66,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus\\\" />\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Introspectable\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":68,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Introspectable\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Properties\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":70,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Properties\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Containers1\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":72,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Containers1\\\"/>\"},{\"allow\":false,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus\",\"send_member\":\"UpdateActivationEnvironment\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":75,\"text\":\"<deny send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus\\\" send_member=\\\"UpdateActivationEnvironment\\\"/>\"},{\"allow\":false,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Debug.Stats\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":78,\"text\":\"<deny send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Debug.Stats\\\"/>\"},{\"allow\":false,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.systemd1.Activator\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":80,\"text\":\"<deny send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.systemd1.Activator\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":44},{\"context\":{\"user\":\"root\"},\"rules\":[{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.systemd1.Activator\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":86,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.systemd1.Activator\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":85},{\"context\":{\"user\":\"root\"},\"rules\":[{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Monitoring\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":92,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Monitoring\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":91},{\"context\":{\"user\":\"root\"},\"rules\":[{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Debug.Stats\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":100,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Debug.Stats\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":99},{\"context\":{\"user\":\"root\"},\"rules\":[{\"allow\":true,\"kind\":\"own\",\"attrs\":{\"own\":\"com.example.Printer\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\",\"line\":3,\"text\":\"<allow own=\\\"com.example.Printer\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\",\"line\":3},{\"context\":\"default\",\"rules\":[{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"com.example.Printer\",\"send_interface\":\"com.example.Printer\",\"send_member\":\"Status\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\",\"line\":4,\"text\":\"<allow send_destination=\\\"com.example.Printer\\\" send_interface=\\\"com.example.Printer\\\" send_member=\\\"Status\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\",\"line\":4}],\"notes\":[],\"refused\":null},{\"implementation\":\"broker\",\"files\":[\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\"],\"blocks\":[{\"context\":\"default\",\"rules\":[{\"allow\":true,\"kind\":\"connect\",\"attrs\":{\"user\":\"*\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":46,\"text\":\"<allow user=\\\"*\\\"/>\"},{\"allow\":false,\"kind\":\"own\",\"attrs\":{\"own\":\"*\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":50,\"text\":\"<deny own=\\\"*\\\"/>\"},{\"allow\":false,\"kind\":\"send\",\"attrs\":{\"send_type\":\"method_call\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":51,\"text\":\"<deny send_type=\\\"method_call\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_type\":\"signal\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":55,\"text\":\"<allow send_type=\\\"signal\\\"/>\"},{\"allow\":true,\"kind\":\"receive\",\"attrs\":{\"receive_type\":\"method_call\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":60,\"text\":\"<allow receive_type=\\\"method_call\\\"/>\"},{\"allow\":true,\"kind\":\"receive\",\"attrs\":{\"receive_type\":\"signal\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":63,\"text\":\"<allow receive_type=\\\"signal\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":66,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus\\\" />\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Introspectable\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":68,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Introspectable\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Properties\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":70,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Properties\\\"/>\"},{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Containers1\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":72,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Containers1\\\"/>\"},{\"allow\":false,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus\",\"send_member\":\"UpdateActivationEnvironment\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":75,\"text\":\"<deny send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus\\\" send_member=\\\"UpdateActivationEnvironment\\\"/>\"},{\"allow\":false,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Debug.Stats\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":78,\"text\":\"<deny send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Debug.Stats\\\"/>\"},{\"allow\":false,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.systemd1.Activator\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":80,\"text\":\"<deny send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.systemd1.Activator\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":44},{\"context\":{\"user\":\"root\"},\"rules\":[{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.systemd1.Activator\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":86,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.systemd1.Activator\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":85},{\"context\":{\"user\":\"root\"},\"rules\":[{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Monitoring\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":92,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Monitoring\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":91},{\"context\":{\"user\":\"root\"},\"rules\":[{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"org.freedesktop.DBus\",\"send_interface\":\"org.freedesktop.DBus.Debug.Stats\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":100,\"text\":\"<allow send_destination=\\\"org.freedesktop.DBus\\\" send_interface=\\\"org.freedesktop.DBus.Debug.Stats\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":99},{\"context\":{\"user\":\"root\"},\"rules\":[{\"allow\":true,\"kind\":\"own\",\"attrs\":{\"own\":\"com.example.Printer\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\",\"line\":3,\"text\":\"<allow own=\\\"com.example.Printer\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\",\"line\":3},{\"context\":\"default\",\"rules\":[{\"allow\":true,\"kind\":\"send\",\"attrs\":{\"send_destination\":\"com.example.Printer\",\"send_interface\":\"com.example.Printer\",\"send_member\":\"Status\"},\"ignored\":[],\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\",\"line\":4,\"text\":\"<allow send_destination=\\\"com.example.Printer\\\" send_interface=\\\"com.example.Printer\\\" send_member=\\\"Status\\\"/>\"}],\"dropped\":null,\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.d/com.example.Printer.conf\",\"line\":4}],\"notes\":[{\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":56,\"text\":\"a rule on replies or errors, which dbus-broker drops\"},{\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":57,\"text\":\"a rule on replies or errors, which dbus-broker drops\"},{\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":61,\"text\":\"a rule on replies or errors, which dbus-broker drops\"},{\"file\":\"/var/tmp/package.8dhlKa/before/usr/share/dbus-1/system.conf\",\"line\":62,\"text\":\"a rule on replies or errors, which dbus-broker drops\"}],\"refused\":null}],\"services\":[],\"units\":[],\"analyze_version\":\"systemd 257 (257.13-1~deb13u1)\",\"actions\":[],\"rules\":[],\"unreadable\":[],\"apparmor\":[],\"selinux\":false,\"live\":null,\"live_not\":\"asked not to ask the bus\"}"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

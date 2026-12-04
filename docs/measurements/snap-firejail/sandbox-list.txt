@@ -1,0 +1,4 @@
+Flatpak: 0 applications
+Running: 0 instances
+Snap: 12 profiles, 12 with D-Bus rules
+Firejail: 0 profiles; the session bus filtered in 0, closed in 0, left whole in 0

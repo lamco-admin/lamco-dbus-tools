@@ -1,0 +1,8 @@
+After listening 3 s to 3 messages, no call was waiting for a reply when it ended.
+
+What this can't see:
+  A call made before the recording began isn't seen, so it can't be counted as waiting.
+  A call whose reply the recording's rules didn't take looks as if it is waiting. --service and --all take replies; a --match rule may not.
+  A call that asked for no reply isn't counted.
+  A call is waiting as of the end of the recording. Its caller may have given up, which never shows on the bus.
+  A chain is a callee that had a call of its own outstanding while its caller waited: Evidence of a wait, not proof of its cause.

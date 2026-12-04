@@ -1,0 +1,59 @@
+#!/bin/bash
+# The gate every stage ends with. Each step is run on its own and judged by
+# its exit code; a step that could not run is named as not run, never passed.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$PWD/target}
+fail=0; notrun=()
+step() { local name=$1; shift; echo "== $name"; if "$@"; then echo "   PASS: $name"; else echo "   FAIL: $name (exit $?)"; fail=1; fi; }
+
+step "mirrored sources match their table" scripts/mirror-capture-format --check
+step "format" cargo fmt --check
+step "no stored output names this machine" scripts/doc-scrub --check
+step "every command, flag, finding and mechanism has its pages" scripts/doc-coverage --check
+step "clippy, pedantic, warnings denied" cargo clippy --all-targets --quiet -- -D warnings
+# The kernel feature compiles the in-kernel programs with clang for the BPF
+# target, so it's checked where clang can build for it.
+if echo 'int x;' | ${LAMCO_BPF_CLANG:-clang} -target bpfel -x c -c - -o /dev/null 2>/dev/null; then
+    step "clippy with the kernel feature" cargo clippy --all-targets --features kernel --quiet -- -D warnings
+    step "unit tests with the kernel feature" cargo test --lib --features kernel --quiet
+else
+    notrun+=("the kernel feature: clang can't build for the BPF target here")
+fi
+missing=""
+command -v dbus-daemon >/dev/null || missing="dbus-daemon"
+# dbus-broker counts as present when it is installed, or unpacked in the
+# directory LAMCO_DBUS_BROKER_DIR names with bwrap at hand (see docs/how-to/build.md).
+if ! command -v dbus-broker-launch >/dev/null && ! { [ -x "${LAMCO_DBUS_BROKER_DIR:-/nonexistent}/dbus-broker-launch" ] && command -v bwrap >/dev/null; }; then
+    missing="${missing:+$missing,}dbus-broker"
+fi
+[ -n "$missing" ] && notrun+=("tests on $missing: not installed on this machine")
+# The owning toolkit's reference captures are read where its repository is checked out.
+dsi=${LAMCO_DSI_TOOLS_DIR:-$HOME/lamco-dsi-tools}
+if [ -d "$dsi/tests/fixtures/captures" ]; then export LAMCO_DSI_TOOLS_DIR=$dsi; else notrun+=("reading lamco-dsi-tools reference captures: its repository is not at $dsi"); fi
+echo "== tests"
+if LAMCO_DBUS_TOOLS_ALLOW_MISSING="$missing" cargo test --quiet -- --nocapture > target/gate-tests.log 2>&1; then echo "   PASS: tests"; else echo "   FAIL: tests"; tail -20 target/gate-tests.log; fail=1; fi
+grep -h -o -E '(RAN|NOT RUN): .*' target/gate-tests.log | sort -u | awk '{print "   " $0}'
+# The same tests with dbuskeep keeping every private bus they start, so
+# each program that finds a service reads through it: Stage 9's criterion
+# that everything works the same with the service and without it.
+echo "== tests, with dbuskeep beside every bus"
+if LAMCO_DBUS_TOOLS_TEST_KEEP=1 LAMCO_DBUS_TOOLS_ALLOW_MISSING="$missing" cargo test --quiet -- --nocapture > target/gate-tests-keep.log 2>&1; then echo "   PASS: tests, with dbuskeep beside every bus"; else echo "   FAIL: tests, with dbuskeep beside every bus"; tail -20 target/gate-tests-keep.log; fail=1; fi
+for target in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
+    if rustup target list --installed 2>/dev/null | grep -qx "$target"; then
+        flags=""; [ "$target" = aarch64-unknown-linux-musl ] && flags="-C linker=rust-lld -C link-self-contained=yes"
+        step "static build for $target" env RUSTFLAGS="$flags" cargo build --release --quiet --target "$target"
+    else
+        notrun+=("static build for $target: the Rust target is not installed")
+    fi
+done
+# Every command line the pages quote, held to the programs just built.
+if [ -x target/x86_64-unknown-linux-musl/release/dbussee ]; then
+    step "every quoted command line matches the build" env LAMCO_DBUS_TOOLS_BIN=target/x86_64-unknown-linux-musl/release scripts/doc-commands
+else
+    notrun+=("the quoted command lines: no static build to hold them to")
+fi
+echo "== summary"
+for n in "${notrun[@]:-}"; do [ -n "$n" ] && echo "   NOT RUN: $n"; done
+if [ $fail -eq 0 ]; then echo "   gate: every step that ran passed"; else echo "   gate: FAILED"; fi
+exit $fail

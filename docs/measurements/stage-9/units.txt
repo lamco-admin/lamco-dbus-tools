@@ -1,0 +1,47 @@
+== Fedora Linux 45 (Workstation Edition); Bus (system): dbus-broker 37; Bus (session): dbus-broker 37
+===== the system's service
+active
+total 0
+srw-rw-rw-. 1 root root 0 Nov 30 18:18 4e28e41fc0c85925b3440186ece348d1.sock
+-- user, not in its group
+dbuskeep status: the service at /run/lamco-dbus-tools/keep/4e28e41fc0c85925b3440186ece348d1.sock refused: the system service answers root and the group lamco-dbus-monitor, which this machine hasn't got
+exit 1
+-- user, in the group lamco-dbus-monitor
+dbuskeep 0.1.0 (process 1329) keeps bus 4e28e41fc0c85925b3440186ece348d1 (system), at /run/lamco-dbus-tools/keep/4e28e41fc0c85925b3440186ece348d1.sock: 164 messages, 33084 bytes, the oldest from 3.22 s ago; 164 read since it began, 0 readers now. It keeps 300 s.
+exit 0
+capture written to sys-now.json
+exit 0
+took 0.26 s
+Bus (system): dbus-broker 37
+    Read from the process behind the bus. Its program is closed to this user, so the version is what the file its command line names prints for --version: A file on disk, which an upgrade since the bus started may have replaced.
+Names: 24 well-known, 40 connections, 46 names that can be started
+Instrument: 98 questions, all to the bus itself and none able to start a service
+Traffic: 553 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 1 problems, 0 notices
+read through: {'str': 'dbuskeep'} | helper: null
+messages: 553
+→ Overall exposure level for dbuskeep.service: 3.1 OK :-)
+===== the user's service
+active
+dbuskeep 0.1.0 (process 1415) keeps bus ad8eaf635ca1b6adaa2f221dc1522a85 (session), at /run/user/1000/lamco-dbus-tools/keep/ad8eaf635ca1b6adaa2f221dc1522a85.sock: 1014 messages, 470618 bytes, the oldest from 1.99 s ago; 1014 read since it began, 0 readers now. It keeps 300 s.
+exit 0
+capture written to session-now.json
+exit 0
+took 0.5 s
+Bus (session): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 19 well-known, 34 connections, 89 names that can be started
+Instrument: 106 questions, all to the bus itself and none able to start a service
+Traffic: 2334 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 2 problems, 0 notices
+===== remove it all
+ls: cannot access '/run/lamco-dbus-tools': No such file or directory
+/run/user/1000/lamco-dbus-tools/keep:
+group removed
+ls: cannot access '/usr/bin/dbuskeep': No such file or directory
+-- what's left of dbuskeep: system units, system unit files, user units, user unit files
+0
+0
+0
+0
+/run/lamco-dbus-tools gone

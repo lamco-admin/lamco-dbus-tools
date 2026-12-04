@@ -1,0 +1,811 @@
+{
+  "schema_version": "v1",
+  "tool": "dbussee",
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-01T20:44:09.321580500+00:00",
+  "host": "fedora45-gnome",
+  "clock": {
+    "machine_id": "5ecd814f722f48b8ac84a6169ba42ffd",
+    "boot_id": "90237a07-a9b3-4399-8fcb-47dd752bd274",
+    "instrument_clock_id": 1
+  },
+  "window": {
+    "start": {
+      "clock": "instrument_arrival",
+      "value_ns": 5941519075482,
+      "role": "started"
+    },
+    "end": {
+      "clock": "instrument_arrival",
+      "value_ns": 5941575069847,
+      "role": "ended"
+    },
+    "spans_two_clocks": false,
+    "uncertainty_ns": null
+  },
+  "instrument": {
+    "process_cpu_ns": 14361858
+  },
+  "environment": null,
+  "dissectors": [
+    {
+      "mechanism_id": "sandbox-grants",
+      "finding_prefix": "sandbox.grants",
+      "function": "bus",
+      "transport": "host",
+      "observability": "polled, layer 0 (files)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 2,
+      "detail": "2 Flatpak applications, 0 Snap profiles, 0 Firejail profiles, read from their files.",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 5941519075482,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 5941575074752,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    },
+    {
+      "mechanism_id": "sandbox-instances",
+      "finding_prefix": "sandbox.instances",
+      "function": "bus",
+      "transport": "host",
+      "observability": "polled, layer 1 (ask the bus)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 1,
+      "detail": "1 Flatpak instances, each proxy's connections found by asking the bus for each connection's process.",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 5941519075482,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 5941575075683,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    }
+  ],
+  "records": [
+    {
+      "mechanism_id": "sandbox-grants",
+      "finding_prefix": "sandbox.grants",
+      "member": "flatpak_app",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 5941574968465,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 5941574968465,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "id",
+            {
+              "str": "io.lamco.rdp-server"
+            }
+          ],
+          [
+            "installation",
+            {
+              "str": "user"
+            }
+          ],
+          [
+            "layers",
+            {
+              "list": [
+                {
+                  "str": "runtime: /home/user/.local/share/flatpak/runtime/org.freedesktop.Platform/x86_64/26.08/active/metadata"
+                },
+                {
+                  "str": "application: /home/user/.local/share/flatpak/app/io.lamco.rdp-server/x86_64/master/active/metadata"
+                }
+              ]
+            }
+          ],
+          [
+            "escapes",
+            {
+              "list": []
+            }
+          ],
+          [
+            "session_reach",
+            {
+              "str": "filtered"
+            }
+          ],
+          [
+            "session_options",
+            {
+              "list": [
+                {
+                  "str": "--filter"
+                },
+                {
+                  "str": "--own=io.lamco.rdp-server.*"
+                },
+                {
+                  "str": "--own=org.mpris.MediaPlayer2.io.lamco.rdp-server.*"
+                },
+                {
+                  "str": "--own=io.lamco.RdpServer"
+                },
+                {
+                  "str": "--call=org.freedesktop.portal.*=*"
+                },
+                {
+                  "str": "--broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*"
+                }
+              ]
+            }
+          ],
+          [
+            "system_reach",
+            {
+              "str": "filtered"
+            }
+          ],
+          [
+            "system_options",
+            {
+              "list": [
+                {
+                  "str": "--filter"
+                },
+                {
+                  "str": "--talk=org.freedesktop.login1"
+                }
+              ]
+            }
+          ],
+          [
+            "reading",
+            {
+              "map": [
+                [
+                  "arch",
+                  {
+                    "str": "x86_64"
+                  }
+                ],
+                [
+                  "branch",
+                  {
+                    "str": "master"
+                  }
+                ],
+                [
+                  "effective",
+                  {
+                    "map": [
+                      [
+                        "session",
+                        {
+                          "map": [
+                            [
+                              "io.lamco.RdpServer",
+                              {
+                                "str": "own"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "sockets",
+                        {
+                          "map": [
+                            [
+                              "fallback-x11",
+                              {
+                                "bool": true
+                              }
+                            ],
+                            [
+                              "pulseaudio",
+                              {
+                                "bool": true
+                              }
+                            ],
+                            [
+                              "wayland",
+                              {
+                                "bool": true
+                              }
+                            ],
+                            [
+                              "x11",
+                              {
+                                "bool": true
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "system",
+                        {
+                          "map": [
+                            [
+                              "org.freedesktop.login1",
+                              {
+                                "str": "talk"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "id",
+                  {
+                    "str": "io.lamco.rdp-server"
+                  }
+                ],
+                [
+                  "installation",
+                  {
+                    "str": "user"
+                  }
+                ],
+                [
+                  "layers",
+                  {
+                    "list": [
+                      {
+                        "map": [
+                          [
+                            "context",
+                            {
+                              "map": [
+                                [
+                                  "session",
+                                  {
+                                    "map": []
+                                  }
+                                ],
+                                [
+                                  "sockets",
+                                  {
+                                    "map": []
+                                  }
+                                ],
+                                [
+                                  "system",
+                                  {
+                                    "map": []
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "path",
+                            {
+                              "str": "/home/user/.local/share/flatpak/runtime/org.freedesktop.Platform/x86_64/26.08/active/metadata"
+                            }
+                          ],
+                          [
+                            "source",
+                            {
+                              "str": "runtime"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "context",
+                            {
+                              "map": [
+                                [
+                                  "session",
+                                  {
+                                    "map": [
+                                      [
+                                        "io.lamco.RdpServer",
+                                        {
+                                          "str": "own"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "sockets",
+                                  {
+                                    "map": [
+                                      [
+                                        "fallback-x11",
+                                        {
+                                          "bool": true
+                                        }
+                                      ],
+                                      [
+                                        "pulseaudio",
+                                        {
+                                          "bool": true
+                                        }
+                                      ],
+                                      [
+                                        "wayland",
+                                        {
+                                          "bool": true
+                                        }
+                                      ],
+                                      [
+                                        "x11",
+                                        {
+                                          "bool": true
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "system",
+                                  {
+                                    "map": [
+                                      [
+                                        "org.freedesktop.login1",
+                                        {
+                                          "str": "talk"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "path",
+                            {
+                              "str": "/home/user/.local/share/flatpak/app/io.lamco.rdp-server/x86_64/master/active/metadata"
+                            }
+                          ],
+                          [
+                            "source",
+                            {
+                              "str": "application"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "runtime",
+                  {
+                    "str": "org.freedesktop.Platform/x86_64/26.08"
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "sandbox-grants",
+      "finding_prefix": "sandbox.grants",
+      "member": "flatpak_app",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 5941575009659,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 5941575009659,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "id",
+            {
+              "str": "org.gnome.Calculator"
+            }
+          ],
+          [
+            "installation",
+            {
+              "str": "user"
+            }
+          ],
+          [
+            "layers",
+            {
+              "list": [
+                {
+                  "str": "runtime: /home/user/.local/share/flatpak/runtime/org.gnome.Platform/x86_64/51/active/metadata"
+                },
+                {
+                  "str": "application: /home/user/.local/share/flatpak/app/org.gnome.Calculator/x86_64/stable/active/metadata"
+                }
+              ]
+            }
+          ],
+          [
+            "escapes",
+            {
+              "list": []
+            }
+          ],
+          [
+            "session_reach",
+            {
+              "str": "filtered"
+            }
+          ],
+          [
+            "session_options",
+            {
+              "list": [
+                {
+                  "str": "--filter"
+                },
+                {
+                  "str": "--own=org.gnome.Calculator.*"
+                },
+                {
+                  "str": "--own=org.mpris.MediaPlayer2.org.gnome.Calculator.*"
+                },
+                {
+                  "str": "--call=org.freedesktop.portal.*=*"
+                },
+                {
+                  "str": "--broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*"
+                }
+              ]
+            }
+          ],
+          [
+            "system_reach",
+            {
+              "str": "none"
+            }
+          ],
+          [
+            "system_options",
+            "null"
+          ],
+          [
+            "reading",
+            {
+              "map": [
+                [
+                  "arch",
+                  {
+                    "str": "x86_64"
+                  }
+                ],
+                [
+                  "branch",
+                  {
+                    "str": "stable"
+                  }
+                ],
+                [
+                  "effective",
+                  {
+                    "map": [
+                      [
+                        "session",
+                        {
+                          "map": []
+                        }
+                      ],
+                      [
+                        "sockets",
+                        {
+                          "map": [
+                            [
+                              "fallback-x11",
+                              {
+                                "bool": true
+                              }
+                            ],
+                            [
+                              "wayland",
+                              {
+                                "bool": true
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "system",
+                        {
+                          "map": []
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "id",
+                  {
+                    "str": "org.gnome.Calculator"
+                  }
+                ],
+                [
+                  "installation",
+                  {
+                    "str": "user"
+                  }
+                ],
+                [
+                  "layers",
+                  {
+                    "list": [
+                      {
+                        "map": [
+                          [
+                            "context",
+                            {
+                              "map": [
+                                [
+                                  "session",
+                                  {
+                                    "map": []
+                                  }
+                                ],
+                                [
+                                  "sockets",
+                                  {
+                                    "map": []
+                                  }
+                                ],
+                                [
+                                  "system",
+                                  {
+                                    "map": []
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "path",
+                            {
+                              "str": "/home/user/.local/share/flatpak/runtime/org.gnome.Platform/x86_64/51/active/metadata"
+                            }
+                          ],
+                          [
+                            "source",
+                            {
+                              "str": "runtime"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "map": [
+                          [
+                            "context",
+                            {
+                              "map": [
+                                [
+                                  "session",
+                                  {
+                                    "map": []
+                                  }
+                                ],
+                                [
+                                  "sockets",
+                                  {
+                                    "map": [
+                                      [
+                                        "fallback-x11",
+                                        {
+                                          "bool": true
+                                        }
+                                      ],
+                                      [
+                                        "wayland",
+                                        {
+                                          "bool": true
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "system",
+                                  {
+                                    "map": []
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "path",
+                            {
+                              "str": "/home/user/.local/share/flatpak/app/org.gnome.Calculator/x86_64/stable/active/metadata"
+                            }
+                          ],
+                          [
+                            "source",
+                            {
+                              "str": "application"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "runtime",
+                  {
+                    "str": "org.gnome.Platform/x86_64/51"
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "sandbox-instances",
+      "finding_prefix": "sandbox.instances",
+      "member": "flatpak_instance",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 5941575018565,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 5941575018565,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "id",
+            {
+              "str": "3714290007"
+            }
+          ],
+          [
+            "app",
+            {
+              "str": "org.gnome.Calculator"
+            }
+          ],
+          [
+            "running",
+            {
+              "bool": true
+            }
+          ],
+          [
+            "child_pid",
+            {
+              "u64": 35186
+            }
+          ],
+          [
+            "proxy_pids",
+            {
+              "list": [
+                {
+                  "u64": 35182
+                }
+              ]
+            }
+          ],
+          [
+            "session_options_live",
+            {
+              "list": [
+                {
+                  "str": "--filter"
+                },
+                {
+                  "str": "--own=org.gnome.Calculator.*"
+                },
+                {
+                  "str": "--own=org.mpris.MediaPlayer2.org.gnome.Calculator.*"
+                },
+                {
+                  "str": "--call=org.freedesktop.portal.*=*"
+                },
+                {
+                  "str": "--broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*"
+                }
+              ]
+            }
+          ],
+          [
+            "session_options_files",
+            {
+              "list": [
+                {
+                  "str": "--filter"
+                },
+                {
+                  "str": "--own=org.gnome.Calculator.*"
+                },
+                {
+                  "str": "--own=org.mpris.MediaPlayer2.org.gnome.Calculator.*"
+                },
+                {
+                  "str": "--call=org.freedesktop.portal.*=*"
+                },
+                {
+                  "str": "--broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*"
+                }
+              ]
+            }
+          ],
+          [
+            "same_as_files",
+            {
+              "bool": true
+            }
+          ],
+          [
+            "unread",
+            {
+              "list": []
+            }
+          ],
+          [
+            "connections",
+            {
+              "list": [
+                {
+                  "str": ":1.657"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

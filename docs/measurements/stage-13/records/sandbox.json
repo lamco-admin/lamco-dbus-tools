@@ -1,0 +1,91 @@
+{
+  "schema_version": "v1",
+  "tool": "dbussee",
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-01T15:45:41.556179433+00:00",
+  "host": "workstation",
+  "clock": {
+    "machine_id": "adc4382c5ba8c955edb88cff6ddebb61",
+    "boot_id": "52228215-12da-3c14-62bb-0438df3dc2b1",
+    "instrument_clock_id": 1
+  },
+  "window": {
+    "start": {
+      "clock": "instrument_arrival",
+      "value_ns": 641259289518264,
+      "role": "started"
+    },
+    "end": {
+      "clock": "instrument_arrival",
+      "value_ns": 641259316415891,
+      "role": "ended"
+    },
+    "spans_two_clocks": false,
+    "uncertainty_ns": null
+  },
+  "instrument": {
+    "process_cpu_ns": 1262563
+  },
+  "environment": null,
+  "dissectors": [
+    {
+      "mechanism_id": "sandbox-grants",
+      "finding_prefix": "sandbox.grants",
+      "function": "bus",
+      "transport": "host",
+      "observability": "polled, layer 0 (files)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 0,
+      "detail": "0 Flatpak applications, 0 Snap profiles, 0 Firejail profiles, read from their files.",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 641259289518264,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 641259316430401,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    },
+    {
+      "mechanism_id": "sandbox-instances",
+      "finding_prefix": "sandbox.instances",
+      "function": "bus",
+      "transport": "host",
+      "observability": "polled, layer 1 (ask the bus)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 0,
+      "detail": "0 Flatpak instances, each proxy's connections found by asking the bus for each connection's process.",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 641259289518264,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 641259316431211,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    }
+  ],
+  "records": []
+}

@@ -1,0 +1,49 @@
+# lamco-dbus-tools: The kernel-level part. It loads hooks on every local
+# stream socket and keeps, for the buses it's told of, each message's stamps
+# at each socket it crosses, for dbussee record --kernel. It runs with exactly
+# two capabilities, CAP_BPF and CAP_PERFMON, and answers over
+# /run/lamco-dbus-tools/keep/kernel.sock: The system bus's events to root and
+# the group lamco-dbus-monitor, any other bus's to the user whose socket it
+# is. Needs a build with the kernel feature. Install in
+# /usr/lib/systemd/system, then: systemctl enable --now dbuskeep-kernel
+#
+# To refuse a cgroup's connections to a bus, add --refuse CGROUP=SOCKET to
+# the command with `systemctl edit dbuskeep-kernel`. That needs bpf among the
+# kernel's active security modules (cat /sys/kernel/security/lsm).
+[Unit]
+Description=lamco-dbus-tools: Stamp each bus message at every socket it crosses
+Documentation=man:dbuskeep(1)
+
+[Service]
+ExecStart=/usr/bin/dbuskeep kernel
+Restart=on-failure
+RestartSec=5
+# dbuskeep.service uses the same directory: Neither stopping takes the
+# other's socket away.
+RuntimeDirectory=lamco-dbus-tools
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+# Read-only, not hidden: A user's bus socket is checked for its owner before
+# that user is given its events, and many are under /run/user.
+ProtectHome=read-only
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_BPF CAP_PERFMON
+AmbientCapabilities=CAP_BPF CAP_PERFMON
+
+[Install]
+WantedBy=multi-user.target

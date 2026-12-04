@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dbustell drift" tests="1" failures="1">
+  <testcase name="DRIFT-005 com.example.Catalog method Lookup">
+    <failure message="it takes (su) where it took (s)">it takes (su) where it took (s)</failure>
+  </testcase>
+</testsuite>

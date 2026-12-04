@@ -1,0 +1,8 @@
+== an old client, as written for version 1
+('found widget',)
+== the interface held to the stored one
+capture written to live-v2b.json
+New clients only, 1:
+  DRIFT-011 com.example.Catalog method LookupWithFlags: added
+1 changes, 0 breaking. Interfaces were compared by name; --objects compares the objects of two live trees too.
+dbustell drift exit 0

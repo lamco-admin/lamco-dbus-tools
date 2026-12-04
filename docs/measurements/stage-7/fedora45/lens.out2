@@ -1,0 +1,5 @@
+SBX-004 A grant the application wasn't seen to use: io.lamco.rdp-server, instance 1357985569: Granted io.lamco.RdpServer and not seen calling it, or taking it, in the recording's 20 s. A grant used only now and then looks the same; a longer recording settles it.
+
+io.lamco.rdp-server (instance 1357985569), connections :1.129:
+      12 calls to org.freedesktop.DBus
+       1 calls to org.freedesktop.portal.Desktop

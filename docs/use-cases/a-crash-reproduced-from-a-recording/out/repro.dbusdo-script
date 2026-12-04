@@ -1,0 +1,4 @@
+# dbusdo script, from repro.dbusdo
+soft retry 2 set com.example.Settings /settings com.example.Settings.Theme s dark
+pause 0.2
+soft call com.example.Settings /settings com.example.Settings.Apply

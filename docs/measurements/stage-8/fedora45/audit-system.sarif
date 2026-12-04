@@ -1,0 +1,3021 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///etc/dbus-1/system.d/com.redhat.NewPrinterNotification.conf"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/etc/dbus-1/system.d/com.redhat.NewPrinterNotification.conf:11: <allow own=\"com.redhat.NewPrinterNotification\"/> lets every user take the name, and so stand in for the service to whoever calls it by name."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-003|/etc/dbus-1/system.d/com.redhat.NewPrinterNotification.conf|<allow own=\"com.redhat.NewPrinterNotification\"/>"
+          },
+          "ruleId": "POL-003"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///etc/dbus-1/system.d/com.redhat.PrinterDriversInstaller.conf"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/etc/dbus-1/system.d/com.redhat.PrinterDriversInstaller.conf:11: <allow own=\"com.redhat.PrinterDriversInstaller\"/> lets every user take the name, and so stand in for the service to whoever calls it by name."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-003|/etc/dbus-1/system.d/com.redhat.PrinterDriversInstaller.conf|<allow own=\"com.redhat.PrinterDriversInstaller\"/>"
+          },
+          "ruleId": "POL-003"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///etc/dbus-1/system.d/com.redhat.NewPrinterNotification.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/etc/dbus-1/system.d/com.redhat.NewPrinterNotification.conf: line 11: <allow own=\"com.redhat.NewPrinterNotification\"/> also grants the names below it on dbus-broker; line 13: <deny send_destination=\"com.redhat.NewPrinterNotification\" send_interface=\"com.redhat.NewPrinterNotification\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/etc/dbus-1/system.d/com.redhat.NewPrinterNotification.conf|2"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///etc/dbus-1/system.d/com.redhat.PrinterDriversInstaller.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/etc/dbus-1/system.d/com.redhat.PrinterDriversInstaller.conf: line 11: <allow own=\"com.redhat.PrinterDriversInstaller\"/> also grants the names below it on dbus-broker; line 13: <deny send_destination=\"com.redhat.PrinterDriversInstaller\" send_interface=\"com.redhat.PrinterDriversInstaller\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/etc/dbus-1/system.d/com.redhat.PrinterDriversInstaller.conf|2"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///etc/dbus-1/system.d/org.selinux.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/etc/dbus-1/system.d/org.selinux.conf: line 10: <allow own=\"org.selinux\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/etc/dbus-1/system.d/org.selinux.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/FirewallD.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/FirewallD.conf: line 10: <allow own=\"org.fedoraproject.FirewallD1\"/> also grants the names below it on dbus-broker; line 11: <allow own=\"org.fedoraproject.FirewallD1.config\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/FirewallD.conf|2"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/avahi-dbus.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/avahi-dbus.conf: line 8: <allow own=\"org.freedesktop.Avahi\"/> also grants the names below it on dbus-broker; line 11: <allow own=\"org.freedesktop.Avahi\"/> also grants the names below it on dbus-broker; line 19: <deny send_destination=\"org.freedesktop.Avahi\" send_interface=\"org.freedesktop.Avahi.Server\" send_member=\"SetHostName\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 21: <deny send_destination=\"org.freedesktop.Avahi\" send_interface=\"org.freedesktop.Avahi.Server2\" send_member=\"SetHostName\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/avahi-dbus.conf|4"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/bluetooth.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/bluetooth.conf: line 11: <allow own=\"org.bluez\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/bluetooth.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/com.redhat.tuned.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/com.redhat.tuned.conf: line 13: <allow own=\"com.redhat.tuned\" /> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/com.redhat.tuned.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/dnsmasq.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/dnsmasq.conf: line 6: <allow own=\"uk.org.thekelleys.dnsmasq\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/dnsmasq.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/gdm.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/gdm.conf: line 8: <allow own=\"org.gnome.DisplayManager\"/> also grants the names below it on dbus-broker; line 30: <deny send_destination=\"org.gnome.DisplayManager\" send_interface=\"org.gnome.DisplayManager.Display\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 32: <deny send_destination=\"org.gnome.DisplayManager\" send_interface=\"org.gnome.DisplayManager.RemoteDisplay\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 34: <deny send_destination=\"org.gnome.DisplayManager\" send_interface=\"org.gnome.DisplayManager.LocalDisplayFactory\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 36: <deny send_destination=\"org.gnome.DisplayManager\" send_interface=\"org.gnome.DisplayManager.RemoteDisplayFactory\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 38: <deny send_destination=\"org.gnome.DisplayManager\" send_interface=\"org.gnome.DisplayManager.Settings\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 40: <deny send_destination=\"org.gnome.DisplayManager\" send_interface=\"org.gnome.DisplayManager.Session\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/gdm.conf|7"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/net.hadess.PowerProfiles.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/net.hadess.PowerProfiles.conf: line 7: <allow own=\"net.hadess.PowerProfiles\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/net.hadess.PowerProfiles.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/net.hadess.SensorProxy.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/net.hadess.SensorProxy.conf: line 10: <allow own=\"net.hadess.SensorProxy\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/net.hadess.SensorProxy.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/net.hadess.SwitcherooControl.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/net.hadess.SwitcherooControl.conf: line 10: <allow own=\"net.hadess.SwitcherooControl\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/net.hadess.SwitcherooControl.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/net.reactivated.Fprint.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/net.reactivated.Fprint.conf: line 10: <allow own=\"net.reactivated.Fprint\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/net.reactivated.Fprint.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/nm-dispatcher.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/nm-dispatcher.conf: line 6: <allow own=\"org.freedesktop.nm_dispatcher\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/nm-dispatcher.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/nm-priv-helper.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/nm-priv-helper.conf: line 6: <allow own=\"org.freedesktop.nm_priv_helper\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/nm-priv-helper.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/obex.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/obex.conf: line 11: <allow own=\"org.bluez.obex\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/obex.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.Accounts.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.Accounts.conf: line 9: <allow own=\"org.freedesktop.Accounts\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.Accounts.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.ColorManager.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.ColorManager.conf: line 13: <allow own=\"org.freedesktop.ColorManager\"/> also grants the names below it on dbus-broker; line 16: <allow own=\"org.freedesktop.ColorManager\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.ColorManager.conf|2"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.Flatpak.SystemHelper.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.Flatpak.SystemHelper.conf: line 12: <allow own=\"org.freedesktop.Flatpak.SystemHelper\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.Flatpak.SystemHelper.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.GeoClue2.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.GeoClue2.conf: line 13: <allow own=\"org.freedesktop.GeoClue2\"/> also grants the names below it on dbus-broker; line 38: <allow own=\"org.freedesktop.GeoClue2\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.GeoClue2.conf|2"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.MalcontentTimer1.ExtensionAgent.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.MalcontentTimer1.ExtensionAgent.conf: line 13: <allow own=\"org.freedesktop.MalcontentTimer1.ExtensionAgent\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.MalcontentTimer1.ExtensionAgent.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.MalcontentTimer1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.MalcontentTimer1.conf: line 13: <allow own=\"org.freedesktop.MalcontentTimer1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.MalcontentTimer1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.MalcontentWeb1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.MalcontentWeb1.conf: line 13: <allow own=\"org.freedesktop.MalcontentWeb1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.MalcontentWeb1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.ModemManager1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.ModemManager1.conf: line 364: <allow own=\"org.freedesktop.ModemManager1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.ModemManager1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.NetworkManager.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.NetworkManager.conf: line 6: <allow own=\"org.freedesktop.NetworkManager\"/> also grants the names below it on dbus-broker; line 37: <allow own=\"org.freedesktop.NetworkManager.dnsmasq\"/> also grants the names below it on dbus-broker; line 100: <deny send_destination=\"org.freedesktop.NetworkManager\" send_interface=\"org.freedesktop.NetworkManager\" send_member=\"SetLogging\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 101: <deny send_destination=\"org.freedesktop.NetworkManager\" send_interface=\"org.freedesktop.NetworkManager\" send_member=\"Sleep\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 102: <deny send_destination=\"org.freedesktop.NetworkManager\" send_interface=\"org.freedesktop.NetworkManager.Settings\" send_member=\"LoadConnections\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 103: <deny send_destination=\"org.freedesktop.NetworkManager\" send_interface=\"org.freedesktop.NetworkManager.Settings\" send_member=\"ReloadConnections\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.NetworkManager.conf|6"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.PackageKit.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.PackageKit.conf: line 13: <allow own=\"org.freedesktop.PackageKit\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.PackageKit.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.Passim.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.Passim.conf: line 13: <allow own=\"org.freedesktop.Passim\"/> also grants the names below it on dbus-broker; line 16: <allow own=\"org.freedesktop.Passim\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.Passim.conf|2"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.PolicyKit1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.PolicyKit1.conf: line 8: <allow own=\"org.freedesktop.PolicyKit1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.PolicyKit1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.RealtimeKit1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.RealtimeKit1.conf: line 8: <allow own=\"org.freedesktop.RealtimeKit1\"/> also grants the names below it on dbus-broker; line 12: <allow own=\"org.freedesktop.RealtimeKit1\"/> also grants the names below it on dbus-broker; line 19: <deny send_destination=\"org.freedesktop.RealtimeKit1\" send_interface=\"org.freedesktop.RealtimeKit1\" send_member=\"Exit\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 21: <deny send_destination=\"org.freedesktop.RealtimeKit1\" send_interface=\"org.freedesktop.RealtimeKit1\" send_member=\"ResetKnown\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 23: <deny send_destination=\"org.freedesktop.RealtimeKit1\" send_interface=\"org.freedesktop.RealtimeKit1\" send_member=\"ResetAll\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 25: <deny send_destination=\"org.freedesktop.RealtimeKit1\" send_interface=\"org.freedesktop.RealtimeKit1\" send_member=\"Suspend\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker; line 27: <deny send_destination=\"org.freedesktop.RealtimeKit1\" send_interface=\"org.freedesktop.RealtimeKit1\" send_member=\"Resume\"/> also refuses a call with no interface on dbus-daemon, and not on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.RealtimeKit1.conf|7"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.UDisks2.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.UDisks2.conf: line 9: <allow own=\"org.freedesktop.UDisks2\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.UDisks2.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.UPower.PowerProfiles.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.UPower.PowerProfiles.conf: line 7: <allow own=\"org.freedesktop.UPower.PowerProfiles\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.UPower.PowerProfiles.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.UPower.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.UPower.conf: line 9: <allow own=\"org.freedesktop.UPower\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.UPower.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.UResourced.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.UResourced.conf: line 10: <allow own=\"org.freedesktop.UResourced\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.UResourced.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.bolt.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.bolt.conf: line 10: <allow own=\"org.freedesktop.bolt\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.bolt.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.fwupd.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.fwupd.conf: line 13: <allow own=\"org.freedesktop.fwupd\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.fwupd.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.home1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.home1.conf: line 10: <allow own=\"org.freedesktop.home1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.home1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf: line 19: <allow own=\"org.freedesktop.hostname1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.import1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.import1.conf: line 19: <allow own=\"org.freedesktop.import1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.import1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.intel_lpmd.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.intel_lpmd.conf: line 8: <allow own=\"org.freedesktop.intel_lpmd\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.intel_lpmd.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.locale1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.locale1.conf: line 19: <allow own=\"org.freedesktop.locale1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.locale1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.login1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.login1.conf: line 19: <allow own=\"org.freedesktop.login1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.login1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.machine1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.machine1.conf: line 17: <allow own=\"org.freedesktop.machine1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.machine1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.network1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.network1.conf: line 17: <allow own=\"org.freedesktop.network1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.network1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.oom1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.oom1.conf: line 10: <allow own=\"org.freedesktop.oom1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.oom1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.portable1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.portable1.conf: line 10: <allow own=\"org.freedesktop.portable1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.portable1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.realmd.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.realmd.conf: line 8: <allow own=\"org.freedesktop.realmd\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.realmd.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.resolve1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.resolve1.conf: line 17: <allow own=\"org.freedesktop.resolve1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.resolve1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf: line 19: <allow own=\"org.freedesktop.systemd1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.sysupdate1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.sysupdate1.conf: line 19: <allow own=\"org.freedesktop.sysupdate1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.sysupdate1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.thermald.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.thermald.conf: line 8: <allow own=\"org.freedesktop.thermald\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.thermald.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf: line 19: <allow own=\"org.freedesktop.timedate1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.freedesktop.timesync1.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.freedesktop.timesync1.conf: line 17: <allow own=\"org.freedesktop.timesync1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.freedesktop.timesync1.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.gnome.RemoteDesktop.Pcscd.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.gnome.RemoteDesktop.Pcscd.conf: line 8: <allow own=\"org.gnome.RemoteDesktop.Pcscd\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.gnome.RemoteDesktop.Pcscd.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.gnome.RemoteDesktop.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.gnome.RemoteDesktop.conf: line 9: <allow own=\"org.gnome.RemoteDesktop\"/> also grants the names below it on dbus-broker; line 10: <allow own=\"org.gnome.RemoteDesktop.Configuration\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.gnome.RemoteDesktop.conf|2"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.opensuse.CupsPkHelper.Mechanism.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.opensuse.CupsPkHelper.Mechanism.conf: line 10: <allow own=\"org.opensuse.CupsPkHelper.Mechanism\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.opensuse.CupsPkHelper.Mechanism.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.rpm.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.rpm.conf: line 7: <allow own=\"org.rpm.announce\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.rpm.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/org.rpm.dnf.v0.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/org.rpm.dnf.v0.conf: line 5: <allow own=\"org.rpm.dnf.v0\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/org.rpm.dnf.v0.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system.d/wpa_supplicant.conf"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "/usr/share/dbus-1/system.d/wpa_supplicant.conf: line 6: <allow own=\"fi.w1.wpa_supplicant1\"/> also grants the names below it on dbus-broker."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "POL-004|/usr/share/dbus-1/system.d/wpa_supplicant.conf|1"
+          },
+          "ruleId": "POL-004"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system-services/org.freedesktop.Avahi.service"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.Avahi: Every user may call every method, it runs as root, and its unit avahi-daemon.service scores 9.4 UNSAFE."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-001|org.freedesktop.Avahi"
+          },
+          "ruleId": "AUD-001"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system-services/org.freedesktop.UDisks2.service"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.UDisks2: Every user may call every method, it runs as root, and its unit udisks2.service scores 9.4 UNSAFE."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-001|org.freedesktop.UDisks2"
+          },
+          "ruleId": "AUD-001"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/dbus-1/system-services/org.rpm.dnf.v0.service"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.rpm.dnf.v0: Every user may call every method, it runs as root, and its unit dnf5daemon-server.service scores 9.4 UNSAFE."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-001|org.rpm.dnf.v0"
+          },
+          "ruleId": "AUD-001"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.endlessm.ParentalControls.policy"
+                },
+                "region": {
+                  "startLine": 666
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.endlessm.ParentalControls.AccountInfo.ReadAny: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.endlessm.ParentalControls.AccountInfo.ReadAny"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.endlessm.ParentalControls.policy"
+                },
+                "region": {
+                  "startLine": 548
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.endlessm.ParentalControls.AccountInfo.ReadOwn: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.endlessm.ParentalControls.AccountInfo.ReadOwn"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.endlessm.ParentalControls.policy"
+                },
+                "region": {
+                  "startLine": 70
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.endlessm.ParentalControls.AppFilter.ReadOwn: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.endlessm.ParentalControls.AppFilter.ReadOwn"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.endlessm.ParentalControls.policy"
+                },
+                "region": {
+                  "startLine": 312
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.endlessm.ParentalControls.SessionLimits.ReadOwn: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.endlessm.ParentalControls.SessionLimits.ReadOwn"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.active_profile: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.active_profile"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 230
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.get_instances: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.get_instances"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 240
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.instance_get_devices: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.instance_get_devices"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.is_running: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.is_running"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.post_loaded_profile: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.post_loaded_profile"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 60
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.profile_info: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.profile_info"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.profile_mode: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.profile_mode"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 70
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.profiles: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.profiles"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 80
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.profiles2: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.profiles2"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 90
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.recommend_profile: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.recommend_profile"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 170
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.verify_profile: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.verify_profile"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.redhat.tuned.policy"
+                },
+                "region": {
+                  "startLine": 180
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "com.redhat.tuned.verify_profile_ignore_missing: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|com.redhat.tuned.verify_profile_ignore_missing"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.sysext.policy"
+                },
+                "region": {
+                  "startLine": 51
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.confext.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.confext.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.mount-file-system.policy"
+                },
+                "region": {
+                  "startLine": 121
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.mount-file-system.make-directory: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.mount-file-system.make-directory"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.mount-file-system.policy"
+                },
+                "region": {
+                  "startLine": 98
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.mount-file-system.mount-directory-privately: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.mount-file-system.mount-directory-privately"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.mount-file-system.policy"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.mount-file-system.mount-image-privately: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.mount-file-system.mount-image-privately"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.namespace-resource.policy"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.namespace-resource.allocate-user-namespace: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.namespace-resource.allocate-user-namespace"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.namespace-resource.policy"
+                },
+                "region": {
+                  "startLine": 57
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.namespace-resource.delegate-cgroup: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.namespace-resource.delegate-cgroup"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.namespace-resource.policy"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.namespace-resource.delegate-mount: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.namespace-resource.delegate-mount"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.namespace-resource.policy"
+                },
+                "region": {
+                  "startLine": 68
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.namespace-resource.delegate-network-interface: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.namespace-resource.delegate-network-interface"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.namespace-resource.policy"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.namespace-resource.register-user-namespace: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.namespace-resource.register-user-namespace"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/io.systemd.sysext.policy"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "io.systemd.sysext.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|io.systemd.sysext.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.fedoraproject.FirewallD1.policy"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.fedoraproject.FirewallD1.config.info: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.fedoraproject.FirewallD1.config.info"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.fedoraproject.FirewallD1.policy"
+                },
+                "region": {
+                  "startLine": 63
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.fedoraproject.FirewallD1.direct.info: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.fedoraproject.FirewallD1.direct.info"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.fedoraproject.FirewallD1.policy"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.fedoraproject.FirewallD1.info: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.fedoraproject.FirewallD1.info"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.fedoraproject.FirewallD1.policy"
+                },
+                "region": {
+                  "startLine": 84
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.fedoraproject.FirewallD1.policies.info: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.fedoraproject.FirewallD1.policies.info"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/com.endlessm.ParentalControls.policy"
+                },
+                "region": {
+                  "startLine": 754
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.Malcontent.WebFilter.ReadOwn: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.freedesktop.Malcontent.WebFilter.ReadOwn"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.freedesktop.accounts.policy"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.accounts.change-own-user-data: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.freedesktop.accounts.change-own-user-data"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.freedesktop.login1.policy"
+                },
+                "region": {
+                  "startLine": 64
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.login1.inhibit-block-idle: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.freedesktop.login1.inhibit-block-idle"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.freedesktop.login1.policy"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.login1.inhibit-delay-shutdown: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.freedesktop.login1.inhibit-delay-shutdown"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.freedesktop.login1.policy"
+                },
+                "region": {
+                  "startLine": 54
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.login1.inhibit-delay-sleep: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.freedesktop.login1.inhibit-delay-sleep"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.freedesktop.login1.policy"
+                },
+                "region": {
+                  "startLine": 127
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.login1.set-self-linger: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.freedesktop.login1.set-self-linger"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.freedesktop.realmd.policy"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.freedesktop.realmd.discover-realm: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.freedesktop.realmd.discover-realm"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 126
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 155
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.search-domains: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.search-domains"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 185
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.search-interfaces: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.search-interfaces"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 214
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.search-networks: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.search-networks"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 244
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.search-node-devices: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.search-node-devices"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 273
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.search-nwfilter-bindings: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.search-nwfilter-bindings"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 302
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.search-nwfilters: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.search-nwfilters"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 331
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.search-secrets: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.search-secrets"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 360
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.connect.search-storage-pools: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.connect.search-storage-pools"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 623
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.domain.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.domain.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 916
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.domain.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.domain.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 1351
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.interface.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.interface.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 1382
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.interface.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.interface.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 1827
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.network-port.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.network-port.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 1858
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.network-port.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.network-port.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 1558
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.network.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.network.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 1589
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.network.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.network.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 1974
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.node-device.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.node-device.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2005
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.node-device.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.node-device.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2355
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.nwfilter-binding.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.nwfilter-binding.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2386
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.nwfilter-binding.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.nwfilter-binding.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2179
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.nwfilter.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.nwfilter.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2210
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.nwfilter.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.nwfilter.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2444
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.secret.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.secret.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2475
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.secret.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.secret.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2651
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.storage-pool.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.storage-pool.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 2684
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.storage-pool.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.storage-pool.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 3034
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.storage-vol.getattr: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.storage-vol.getattr"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.api.policy"
+                },
+                "region": {
+                  "startLine": 3065
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.api.storage-vol.read: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.api.storage-vol.read"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///usr/share/polkit-1/actions/org.libvirt.unix.policy"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "org.libvirt.unix.monitor: Granted to any client, without a prompt, from any session or none."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-002|org.libvirt.unix.monitor"
+          },
+          "ruleId": "AUD-002"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "com.redhat.tuned: 19 of its actions are granted to an active local user without a prompt: com.redhat.tuned.active_profile, com.redhat.tuned.auto_profile, com.redhat.tuned.get_all_plugins, com.redhat.tuned.get_instances, com.redhat.tuned.get_plugin_documentation, com.redhat.tuned.get_plugin_hints, com.redhat.tuned.instance_get_devices, com.redhat.tuned.is_running, com.redhat.tuned.log_capture_finish, com.redhat.tuned.log_capture_start, com.redhat.tuned.post_loaded_profile, com.redhat.tuned.profile_info, com.redhat.tuned.profile_mode, com.redhat.tuned.profiles, com.redhat.tuned.profiles2, com.redhat.tuned.recommend_profile, com.redhat.tuned.switch_profile, com.redhat.tuned.verify_profile, com.redhat.tuned.verify_profile_ignore_missing."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|com.redhat.tuned|19"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "net.hadess.PowerProfiles: 3 of its actions are granted to an active local user without a prompt: net.hadess.PowerProfiles.hold-profile, net.hadess.PowerProfiles.release-profile, net.hadess.PowerProfiles.switch-profile."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|net.hadess.PowerProfiles|3"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "net.hadess.SensorProxy: 1 of its actions are granted to an active local user without a prompt: net.hadess.SensorProxy.claim-sensor."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|net.hadess.SensorProxy|1"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "net.reactivated.Fprint: 1 of its actions are granted to an active local user without a prompt: net.reactivated.fprint.device.verify."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|net.reactivated.Fprint|1"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.fedoraproject.FirewallD1: 4 of its actions are granted to an active local user without a prompt: org.fedoraproject.FirewallD1.config.info, org.fedoraproject.FirewallD1.direct.info, org.fedoraproject.FirewallD1.info, org.fedoraproject.FirewallD1.policies.info."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.fedoraproject.FirewallD1|4"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.fedoraproject.FirewallD1.config: 1 of its actions are granted to an active local user without a prompt: org.fedoraproject.FirewallD1.config.info."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.fedoraproject.FirewallD1.config|1"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.Accounts: 1 of its actions are granted to an active local user without a prompt: org.freedesktop.accounts.change-own-user-data."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.Accounts|1"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.ModemManager1: 8 of its actions are granted to an active local user without a prompt: org.freedesktop.ModemManager1.CellBroadcast, org.freedesktop.ModemManager1.Contacts, org.freedesktop.ModemManager1.Device.Control, org.freedesktop.ModemManager1.Location, org.freedesktop.ModemManager1.Messaging, org.freedesktop.ModemManager1.Time, org.freedesktop.ModemManager1.USSD, org.freedesktop.ModemManager1.Voice."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.ModemManager1|8"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.NetworkManager: 11 of its actions are granted to an active local user without a prompt: org.freedesktop.NetworkManager.enable-disable-connectivity-check, org.freedesktop.NetworkManager.enable-disable-network, org.freedesktop.NetworkManager.enable-disable-statistics, org.freedesktop.NetworkManager.enable-disable-wifi, org.freedesktop.NetworkManager.enable-disable-wimax, org.freedesktop.NetworkManager.enable-disable-wwan, org.freedesktop.NetworkManager.network-control, org.freedesktop.NetworkManager.settings.modify.own, org.freedesktop.NetworkManager.wifi.scan, org.freedesktop.NetworkManager.wifi.share.open, org.freedesktop.NetworkManager.wifi.share.protected."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.NetworkManager|11"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.PackageKit: 6 of its actions are granted to an active local user without a prompt: org.freedesktop.packagekit.clear-offline-update, org.freedesktop.packagekit.package-eula-accept, org.freedesktop.packagekit.system-network-proxy-configure, org.freedesktop.packagekit.system-sources-refresh, org.freedesktop.packagekit.system-update, org.freedesktop.packagekit.trigger-offline-update."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.PackageKit|6"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.RealtimeKit1: 2 of its actions are granted to an active local user without a prompt: org.freedesktop.RealtimeKit1.acquire-high-priority, org.freedesktop.RealtimeKit1.acquire-real-time."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.RealtimeKit1|2"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.UDisks2: 13 of its actions are granted to an active local user without a prompt: org.freedesktop.udisks2.ata-check-power, org.freedesktop.udisks2.ata-smart-update, org.freedesktop.udisks2.ata-standby, org.freedesktop.udisks2.cancel-job, org.freedesktop.udisks2.eject-media, org.freedesktop.udisks2.encrypted-change-passphrase, org.freedesktop.udisks2.encrypted-unlock, org.freedesktop.udisks2.filesystem-mount, org.freedesktop.udisks2.loop-setup, org.freedesktop.udisks2.modify-device, org.freedesktop.udisks2.nvme-smart-update, org.freedesktop.udisks2.power-off-drive, org.freedesktop.udisks2.rescan."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.UDisks2|13"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.UPower: 4 of its actions are granted to an active local user without a prompt: org.freedesktop.UPower.PowerProfiles.hold-profile, org.freedesktop.UPower.PowerProfiles.release-profile, org.freedesktop.UPower.PowerProfiles.switch-profile, org.freedesktop.UPower.enable-charging-limit."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.UPower|4"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.UPower.PowerProfiles: 3 of its actions are granted to an active local user without a prompt: org.freedesktop.UPower.PowerProfiles.hold-profile, org.freedesktop.UPower.PowerProfiles.release-profile, org.freedesktop.UPower.PowerProfiles.switch-profile."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.UPower.PowerProfiles|3"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.fwupd: 7 of its actions are granted to an active local user without a prompt: org.freedesktop.fwupd.clear-results, org.freedesktop.fwupd.get-remotes, org.freedesktop.fwupd.modify-device, org.freedesktop.fwupd.refresh-remote, org.freedesktop.fwupd.update-hotplug-trusted, org.freedesktop.fwupd.update-internal-trusted, org.freedesktop.fwupd.verify."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.fwupd|7"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.home1: 1 of its actions are granted to an active local user without a prompt: org.freedesktop.home1.update-home-by-owner."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.home1|1"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.login1: 24 of its actions are granted to an active local user without a prompt: org.freedesktop.login1.chvt, org.freedesktop.login1.hibernate, org.freedesktop.login1.hibernate-multiple-sessions, org.freedesktop.login1.inhibit-block-idle, org.freedesktop.login1.inhibit-block-shutdown, org.freedesktop.login1.inhibit-block-sleep, org.freedesktop.login1.inhibit-delay-shutdown, org.freedesktop.login1.inhibit-delay-sleep, org.freedesktop.login1.inhibit-handle-hibernate-key, org.freedesktop.login1.inhibit-handle-lid-switch, org.freedesktop.login1.inhibit-handle-power-key, org.freedesktop.login1.inhibit-handle-reboot-key, org.freedesktop.login1.inhibit-handle-suspend-key, org.freedesktop.login1.power-off, org.freedesktop.login1.power-off-multiple-sessions, org.freedesktop.login1.reboot, org.freedesktop.login1.reboot-multiple-sessions, org.freedesktop.login1.set-reboot-parameter, org.freedesktop.login1.set-reboot-to-boot-loader-entry, org.freedesktop.login1.set-reboot-to-boot-loader-menu, org.freedesktop.login1.set-reboot-to-firmware-setup, org.freedesktop.login1.set-self-linger, org.freedesktop.login1.suspend, org.freedesktop.login1.suspend-multiple-sessions."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.login1|24"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.machine1: 2 of its actions are granted to an active local user without a prompt: org.freedesktop.machine1.host-login, org.freedesktop.machine1.register-machine."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.machine1|2"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.realmd: 1 of its actions are granted to an active local user without a prompt: org.freedesktop.realmd.discover-realm."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.realmd|1"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.freedesktop.sysupdate1: 6 of its actions are granted to an active local user without a prompt: org.freedesktop.sysupdate1.cancel-check, org.freedesktop.sysupdate1.cancel-update, org.freedesktop.sysupdate1.cancel-update-to-version, org.freedesktop.sysupdate1.cancel-vacuum, org.freedesktop.sysupdate1.check, org.freedesktop.sysupdate1.update."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.freedesktop.sysupdate1|6"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "org.opensuse.CupsPkHelper.Mechanism: 1 of its actions are granted to an active local user without a prompt: org.opensuse.cupspkhelper.mechanism.job-edit."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-003|org.opensuse.CupsPkHelper.Mechanism|1"
+          },
+          "ruleId": "AUD-003"
+        },
+        {
+          "level": "note",
+          "message": {
+            "text": "Not readable here, so the audit doesn't know what they grant: /etc/polkit-1/rules.d (Permission denied (os error 13)). Local rules there tend to loosen the defaults; run as root to read them."
+          },
+          "partialFingerprints": {
+            "lamcoDbusTools/v1": "AUD-005|unreadable"
+          },
+          "ruleId": "AUD-005"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "dbustell",
+          "rules": [
+            {
+              "id": "POL-001",
+              "shortDescription": {
+                "text": "An allow with no destination opens an interface to every service"
+              }
+            },
+            {
+              "id": "POL-002",
+              "shortDescription": {
+                "text": "Every user may send to every name on the system bus"
+              }
+            },
+            {
+              "id": "POL-003",
+              "shortDescription": {
+                "text": "Every user may own a name on the system bus"
+              }
+            },
+            {
+              "id": "POL-004",
+              "shortDescription": {
+                "text": "A policy file reads differently on the two bus implementations"
+              }
+            },
+            {
+              "id": "POL-005",
+              "shortDescription": {
+                "text": "A policy block for a user or group this machine lacks is dropped whole"
+              }
+            },
+            {
+              "id": "POL-006",
+              "shortDescription": {
+                "text": "An at_console block, decided only at run time"
+              }
+            },
+            {
+              "id": "POL-007",
+              "shortDescription": {
+                "text": "A bus refuses its configuration, or a file isn't well-formed"
+              }
+            },
+            {
+              "id": "AUD-001",
+              "shortDescription": {
+                "text": "A root service every user may call, with little hardening"
+              }
+            },
+            {
+              "id": "AUD-002",
+              "shortDescription": {
+                "text": "A permission action any client is granted without a prompt"
+              }
+            },
+            {
+              "id": "AUD-003",
+              "shortDescription": {
+                "text": "A root service's actions granted to active local users without a prompt"
+              }
+            },
+            {
+              "id": "AUD-004",
+              "shortDescription": {
+                "text": "A system service file whose name isn't its bus name"
+              }
+            },
+            {
+              "id": "AUD-005",
+              "shortDescription": {
+                "text": "Permission files the audit couldn't read"
+              }
+            },
+            {
+              "id": "AUD-006",
+              "shortDescription": {
+                "text": "Session bus names that amount to running code or reading files as the user"
+              }
+            },
+            {
+              "id": "AUD-007",
+              "shortDescription": {
+                "text": "A name owned by another unit than the files give"
+              }
+            }
+          ],
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

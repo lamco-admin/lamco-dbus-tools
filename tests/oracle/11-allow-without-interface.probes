@@ -1,0 +1,2 @@
+call com.example.Svc com.example.Svc Echo
+call com.example.Svc - Echo

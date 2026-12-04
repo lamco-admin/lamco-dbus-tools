@@ -1,0 +1,500 @@
+.\" Generated from the help registry. Do not edit: Change the registry and regenerate.
+.TH DBUSDO 1 "" "lamco\-dbus\-tools 0.4.0" "lamco\-dbus\-tools"
+.SH NAME
+dbusdo \- Drives a D\-Bus bus, and records everything it does.
+.SH SYNOPSIS
+dbusdo [FLAGS] <command> [arguments] [<command> [arguments]]...
+.SH DESCRIPTION
+Drives a D\-Bus bus, and records everything it does.
+.PP
+It may hold commands of these layers: wake, drive, interpose.
+.SH OPTIONS
+.TP
+\fB\-\-json\fR
+Write output as JSON. An error is then a JSON object on standard output as well
+.TP
+\fB\-v, \-\-verbose\fR
+Say more about what is being done, on standard error
+.TP
+\fB\-q, \-\-quiet\fR
+Say nothing but results and errors
+.TP
+\fB\-\-no\-color\fR
+Never color the output
+.TP
+\fB\-\-timeout\fR SECONDS
+The time limit for the whole run, in seconds. 0 is no limit
+.TP
+\fB\-\-junit\fR PATH
+Write a JUnit report of the chain to this file
+.TP
+\fB\-\-record\fR PATH
+Write the commands of this run, each with the moment it started, to this file (`.dbusdo`)
+.TP
+\fB\-\-bus\fR BUS
+Which bus the acts go to
+.TP
+\fB\-\-address\fR ADDRESS
+A bus by its address, in place of \-\-bus
+.TP
+\fB\-\-out\fR PATH
+Write the acts as a capture to this file, each with its stamps at the caller
+.TP
+\fB\-h, \-\-help\fR
+The program's terse help.
+.TP
+\fB\-V, \-\-version\fR
+The program's version.
+.SH COMMANDS
+.SS policy
+Give a bus policy file to each real daemon, probe it, and hold every answer to the evaluator
+.PP
+\fBpolicy probe [\-\-base <open|system>] [\-\-implementation <daemon|broker|both>] [\-\-probe <probe>]... [\-\-probes <file>] <policy file>\fR
+.TP
+\fI<policy file>\fR
+A <busconfig> file with <policy> blocks, such as one from /usr/share/dbus\-1/system.d.
+.TP
+\fI\-\-probe <probe>\fR
+One probe: call DEST INTERFACE|\- MEMBER [PATH], \- for a call with no interface; or own NAME. Repeat it for more.
+.TP
+\fI\-\-probes <file>\fR
+Probes, one on each line; # starts a comment.
+.TP
+\fI\-\-base <open|system>\fR
+The rules the file is included after: open, every send and receive allowed, owning only as the file allows; or system, the stock system bus's rules. Default: open.
+.TP
+\fI\-\-implementation <daemon|broker|both>\fR
+Which daemons to give it. Default: both, each where it's installed.
+.PP
+Needs: dbus\-daemon, or dbus\-broker's launcher with systemd\-socket\-activate. Each runs privately; nothing on the machine's buses is touched.
+.PP
+Layer: drive.
+.PP
+Maturity: beta.
+.PP
+Each daemon is started on a private bus with the base and the file included. A call probe goes to a stand\-in that owns its destination, which a mandatory rule lets it take; requests to own run on a second bus without that rule. Each answer, allowed, denied or another error, is set beside the evaluator's verdict for that implementation and the rule it named. A daemon that refuses to start on the file is a result too, held to whether the evaluator said it would. Fails when any answer differs. The cases in tests/oracle of the source tree are the toolkit's own, run on every daemon version tested.
+.PP
+Examples:
+.nf
+    dbusdo policy probe \-\-probe "call com.example.Svc \- Echo" mine.conf
+    dbusdo \-\-out oracle.json policy probe \-\-base system \-\-probes probes.txt /usr/share/dbus\-1/system.d/org.freedesktop.hostname1.conf
+.fi
+.SS sandbox
+Ask the host's own xdg\-dbus\-proxy what a grant allows, and test it for its known flaws
+.PP
+\fBsandbox probe [\-\-app <id> | \-\-instance <id>] [\-\-no\-names] [\-\-stand\-in <name,name...>]... [\-\-proxy <path>] [\-\-] [<proxy options>...]\fR
+.TP
+\fI<proxy options>...\fR
+The grant, as the proxy takes it: \-\-filter, \-\-see=, \-\-talk=, \-\-own=, \-\-call=NAME=RULE, \-\-broadcast=NAME=RULE, \-\-sloppy\-names. The rest of the chain.
+.TP
+\fI\-\-app <id>\fR
+Take the grant from an installed Flatpak application's files, as Flatpak would run it.
+.TP
+\fI\-\-instance <id>\fR
+Take the grant from a running Flatpak instance: The options its proxy enforces, read back.
+.TP
+\fI\-\-no\-names\fR
+Don't mirror the bus's names; stand in only for the names the grant itself names.
+.TP
+\fI\-\-stand\-in <name,name...>\fR
+A stand\-in connection owning these names. Repeat it for more.
+.TP
+\fI\-\-proxy <path>\fR
+The proxy to ask. Default: xdg\-dbus\-proxy on PATH.
+.TP
+\fI\-\-on\-bus\fR
+Run the stand\-ins and the proxy on the chain's own bus, given by \-\-address, whose names they take. For tests.
+.PP
+Needs: xdg\-dbus\-proxy and dbus\-daemon on this machine. No service is called: The probes go to stand\-ins.
+.PP
+Layer: interpose.
+.PP
+Maturity: beta.
+.PP
+Reads each well\-known name of the chain's bus and its owner, and starts a private dbus\-daemon with a stand\-in for each connection, owning the same names, so names share an owner as they do on the real bus: The proxy lets a client reach every name of a connection through any one it was granted. Every name the grant names gets a stand\-in too. Then the host's proxy is started in front of that bus with the grant and \-\-log, and probes are sent through it: A ping to every name and every owner, each rule's own call and calls just outside it, the bus's questions about each name, requests and starts, match rules, the bus's other methods, the names it shows, and the broadcasts each stand\-in sends. The proxy's log gives its decision on each, which is held to the toolkit's own evaluator of the filter. Then three behavior probes on a second private bus, for the flaws fixed in 2026: CVE\-2026\-34080, an eavesdrop match with a space; CVE\-2026\-93676, broadcasts leaking past a call rule; CVE\-2026\-94422, a method call passed as a reply. A proxy's version doesn't say which it carries, since distributions backport the fixes. Fails when any probe disagrees or a flaw is found.
+.PP
+Examples:
+.nf
+    dbusdo sandbox probe \-\-filter \-\-talk=org.freedesktop.Notifications \-\-own=org.example.App.*
+    dbusdo \-\-out probe.json sandbox probe \-\-proxy ./xdg\-dbus\-proxy \-\-no\-names \-\-filter \-\-talk=org.example.Name
+.fi
+.SS relay
+Run one program behind a recording relay, for its own send and receive moments
+.PP
+\fBrelay [\-\-bodies <length|hash|decoded|raw>] [\-\-] <program> [<arguments>...]\fR
+.TP
+\fI<program> [<arguments>...]\fR
+The program to run, with the rest of the chain as its arguments. relay is the last link of a chain.
+.TP
+\fI\-\-bodies <length|hash|decoded|raw>\fR
+How much of each message's body to keep, as for dbussee record. Default: length.
+.PP
+Needs: A bus this user can connect to. The program connects to its bus through the address variable the relay sets.
+.PP
+Layer: interpose.
+.PP
+Maturity: beta.
+.PP
+The relay listens on a socket in a directory only this user can enter, runs the program with DBUS_SESSION_BUS_ADDRESS, or DBUS_SYSTEM_BUS_ADDRESS with \-\-bus system, set to it, and joins each connection the program makes to the real bus. Bytes pass unchanged, and file descriptors with the bytes they came with. Beside that it reads the stream back: The authentication lines, which a monitor never sees, with the contents of DATA lines left out, and each message, stamped when the relay read it and when it had passed it on. dbustell reads the capture with every lens; a call's figure there runs from the relay reading the call to the relay reading its answer, a different figure from a monitor's and named so. A relay adds about 20 to 30 microseconds to a call (measured, release build). The bus sees the relay's process, not the program's. The relay starts the program, so the two share the user, the login session and the cgroup: A service that asks the bus who called gets the relay's pid and executable, and polkit and the portals, which go by the session, the user and the cgroup, see the program's own. Behind the relay a program is on the bus as the relay's user, whatever user it runs as: One that changes user with sudo gets in when its library lets the bus read the socket's credentials, as sd\-bus and GLib do, and is refused when it names its own uid, as libdbus does. The relay act states this, with both pids, and says when the bus refused the program and which uid it had named. It suits a program started for the purpose. The program's exit status is the act's: Fails when the program does.
+.PP
+Examples:
+.nf
+    dbusdo \-\-out relayed.json relay busctl \-\-user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetId
+    dbusdo \-\-bus system \-\-out relayed.json relay \-\-bodies decoded \-\- ./my\-client \-\-verbose
+.fi
+.SS replay
+Send a recording's calls again, and say which ended differently
+.PP
+\fBreplay [\-\-speed <factor>] [\-\-service <name>] <capture>\fR
+.TP
+\fI<capture>\fR
+A recording made with \-\-bodies raw, so each call's arguments were kept.
+.TP
+\fI\-\-speed <factor>\fR
+Keep the recording's gaps between calls, divided by this. Default: One after another.
+.TP
+\fI\-\-service <name>\fR
+Only the calls to this name.
+.PP
+Needs: A bus, and the services the calls went to.
+.PP
+Layer: drive.
+.PP
+Maturity: beta.
+.PP
+Each method call to a well\-known name is built again from its recorded header and body and sent with a new serial on this connection, and its answer is found by that serial. Calls to the bus itself are left out, and so are calls to a unique name, which belonged to a connection that has gone. Each sending is an act: The recorded call it repeats, how that call ended then, and how it ends now. Fails when any call ends differently or gets no answer. The calls are sent as this user, whoever sent them in the recording, so a call that changes something changes it again.
+.PP
+Examples:
+.nf
+    dbusdo \-\-out again.json replay \-\-service org.freedesktop.Notifications rec.json
+.fi
+.SS load
+Broadcast signals at a stated rate and size, to load a bus
+.PP
+\fBload [\-\-size <bytes>] <per\-second> <seconds>\fR
+.TP
+\fI<per\-second>\fR
+How many signals a second, up to 1000000.
+.TP
+\fI<seconds>\fR
+For how long.
+.TP
+\fI\-\-size <bytes>\fR
+Bytes in each signal's body besides its count, up to 1048576. Default: 0.
+.PP
+Needs: A bus. Every connection with a match on the signal gets each one, so on a shared bus this loads them too.
+.PP
+Layer: drive.
+.PP
+Maturity: beta.
+.PP
+Broadcasts io.lamco.DbusTools.Load.Tick from /io/lamco/DbusTools/Load, each with its count and a body of the stated size, each due at its own moment. Recorded as one act: The rate asked, the rate achieved, how many were sent and how many went out more than a gap late, which is the sender falling behind. dbussee record beside it shows what the bus did with them.
+.PP
+Examples:
+.nf
+    dbusdo load 1000 5
+    dbusdo load \-\-size 4096 200 10
+.fi
+.SS call
+Call a method, once or repeated, timed at the caller
+.PP
+\fBcall [\-\-repeat <n>] [\-\-interval <seconds>] [\-\-timeout <seconds>] [\-\-no\-auto\-start] [\-\-max\-p99 <ms>] <destination> <path> <interface.member> [<signature> <values>...]\fR
+.TP
+\fI<destination> <path> <interface.member>\fR
+Where the call goes, and what it calls.
+.TP
+\fI<signature> <values>...\fR
+The arguments, as busctl call takes them: s hello, u 7, as 2 a b, a{sv} 1 key s value, v i 3, (si) x 1. None when the method takes none.
+.TP
+\fI\-\-repeat <n>\fR
+Send it this many times, one after another, and give the distribution. Default: 1.
+.TP
+\fI\-\-interval <seconds>\fR
+Wait between repeats. Default: none.
+.TP
+\fI\-\-timeout <seconds>\fR
+How long to wait for each answer. Default: 25.
+.TP
+\fI\-\-no\-auto\-start\fR
+Send with the flag that forbids starting a service: Then a name nobody owns is an error, not a start.
+.TP
+\fI\-\-max\-p99 <ms>\fR
+Fail when the 99th percentile at the caller is over this many milliseconds, which is how a CI job catches a regression. With few repeats the 99th percentile is the slowest call.
+.PP
+Needs: A bus, and the service. A call may start a service that wasn't running, unless given \-\-no\-auto\-start.
+.PP
+Layer: wake.
+.PP
+Maturity: beta.
+.PP
+The call is built and sent on the connection the chain keeps, and its answer is found by its serial. Each sending is an act in \-\-out's capture, with the caller's name and the serial, which join it to a recording of the same call, and two stamps: Just before it was sent, and just after its answer was read. That figure at the caller holds both trips across the socket as well as the bus's and the service's work, and is never pooled with a monitor's; dbustell timing \-\-caller joins the two. A reply is printed; a repeated call prints its distribution at the caller. A call to a service that asks a person for permission can raise a dialog. Fails when the answer is an error or doesn't come, which soft allows.
+.PP
+Examples:
+.nf
+    dbusdo call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.GetNameOwner s org.freedesktop.Notifications
+    dbusdo \-\-out acts.json call \-\-repeat 500 org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.GetServerInformation
+    dbusdo call \-\-repeat 500 \-\-max\-p99 5 com.example.Service /com/example/Service com.example.Service.Get
+.fi
+.SS emit
+Send a signal
+.PP
+\fBemit <destination|\-> <path> <interface.member> [<signature> <values>...]\fR
+.TP
+\fI<destination|\->\fR
+One connection to send it to, or \- to broadcast it.
+.TP
+\fI<path> <interface.member>\fR
+The signal's path and name.
+.TP
+\fI<signature> <values>...\fR
+Its arguments, as for call.
+.PP
+Needs: A bus. Whoever listens for the signal acts on it.
+.PP
+Layer: drive.
+.PP
+Maturity: beta.
+.PP
+Recorded as an act with its serial and the moment it was sent. A signal has no answer.
+.PP
+Examples:
+.nf
+    dbusdo emit \- /org/example com.example.Iface.Changed s hello
+.fi
+.SS set
+Set a property
+.PP
+\fBset <destination> <path> <interface.property> <signature> <value>\fR
+.TP
+\fI<destination> <path> <interface.property>\fR
+The property.
+.TP
+\fI<signature> <value>\fR
+Its new value, as for call: u 7, s text, as 2 a b.
+.PP
+Needs: A bus, and a service whose property may be set.
+.PP
+Layer: drive.
+.PP
+Maturity: beta.
+.PP
+Calls org.freedesktop.DBus.Properties.Set, recorded as an act like call. Fails when the service answers with an error.
+.PP
+Examples:
+.nf
+    dbusdo set com.example.App /com/example/App com.example.App.Level u 7
+.fi
+.SS own
+Hold a name for a time, then give it up
+.PP
+\fBown [\-\-replace] <name> <seconds>\fR
+.TP
+\fI<name>\fR
+The well\-known name to take.
+.TP
+\fI<seconds>\fR
+How long to hold it.
+.TP
+\fI\-\-replace\fR
+Ask to take it from an owner that allows it.
+.PP
+Needs: A bus whose policy lets this user own the name. The system bus mostly doesn't.
+.PP
+Layer: drive.
+.PP
+Maturity: beta.
+.PP
+Calls RequestName without queueing, holds the name, then ReleaseName. Callers of the name reach this connection meanwhile and get no answer, which is a way to test how a program behaves when its service doesn't answer. Recorded with the bus's reply: primary_owner, exists, and so on. Fails when the name wasn't taken.
+.PP
+Examples:
+.nf
+    dbusdo own com.example.Test 5
+    dbusdo own \-\-replace org.freedesktop.Notifications 10
+.fi
+.SS start
+Start a service by its name, and time it until its name has an owner
+.PP
+\fBstart <name>\fR
+.TP
+\fI<name>\fR
+The name of a service the bus can start.
+.PP
+Needs: A bus that can start the service.
+.PP
+Layer: wake.
+.PP
+Maturity: beta.
+.PP
+Calls StartServiceByName, then waits for the name's owner to change, within the run's time limit. Records the time to the bus's answer and to the name having an owner. A service already running answers at once. dbussee record beside it, with its journal, gives dbustell activation the rest.
+.PP
+Examples:
+.nf
+    dbusdo start org.freedesktop.Notifications
+.fi
+.SS pause
+Wait before the next command of the chain
+.PP
+\fBpause <seconds>\fR
+.TP
+\fI<seconds>\fR
+How long to wait. A fraction is allowed: 0.25.
+.PP
+Needs: Nothing.
+.PP
+Maturity: stable.
+.PP
+The wait counts against the run's time limit (`\-\-timeout`).
+.PP
+Examples:
+.nf
+    dbusdo pause 2
+    dbusdo pause 0.5 help pause
+.fi
+.SS retry
+Run the next command up to N times until it succeeds
+.PP
+\fBretry <count> <command...>\fR
+.TP
+\fI<count>\fR
+The most attempts, the first included. At least 1.
+.PP
+Needs: Nothing of its own.
+.PP
+Maturity: stable.
+.PP
+It applies to the next command of the chain and to no other. Half a second passes between attempts. With `soft`, the chain goes on even when every attempt failed.
+.PP
+Examples:
+.nf
+    dbusdo retry 3 pause 1
+    dbusdo soft retry 3 pause 1
+.fi
+.SS soft
+Let the next command fail without ending the chain
+.PP
+\fBsoft <command...>\fR
+.PP
+Needs: Nothing of its own.
+.PP
+Maturity: stable.
+.PP
+It applies to the next command of the chain and to no other. The failure is still reported, and still written to the JUnit file, marked as allowed.
+.PP
+Examples:
+.nf
+    dbusdo soft pause 1 pause 2
+    dbusdo soft retry 2 help no\-such\-command
+.fi
+.SS session
+Read commands from standard input, a chain on each line
+.PP
+\fBsession\fR
+.PP
+Also: repl, interactive.
+.PP
+Needs: Standard input.
+.PP
+Maturity: beta.
+.PP
+Each line is a chain, run when the line is entered. A chain that fails ends that line and not the session. `exit`, `quit` or the end of input ends the session. The run's time limit doesn't apply while the session waits for a line.
+.PP
+Examples:
+.nf
+    dbusdo session
+    dbusdo pause 1 session
+.fi
+.SS run
+Run a script: A file of chains, one on each line
+.PP
+\fBrun <script>\fR
+.TP
+\fI<script>\fR
+A text file. By convention its name ends in `.dbusdo\-script`.
+.PP
+Needs: The file.
+.PP
+Maturity: beta.
+.PP
+Each line is a chain. Empty lines and lines that start with `#` are passed over. A part in double quotes is one word. `{env:NAME}` in a word is replaced with that environment variable, and a variable that isn't set is an error. The first line that fails ends the script. A script can't open a session, another script or a recording.
+.PP
+Examples:
+.nf
+    dbusdo run setup.dbusdo\-script
+    dbusdo retry 2 run setup.dbusdo\-script
+.fi
+.SS play
+Play a recording back with its timing
+.PP
+\fBplay <recording> [speed]\fR
+.TP
+\fI<recording>\fR
+A file `\-\-record` wrote. By convention its name ends in `.dbusdo`.
+.TP
+\fI[speed]\fR
+How many times faster than recorded. 2 is twice as fast, 0.5 half. Default: 1.
+.PP
+Needs: The file.
+.PP
+Maturity: beta.
+.PP
+Each command starts at the moment it started when recorded, divided by the speed, or as soon as the command before it has ended if that is later. The rules of `run` apply.
+.PP
+Examples:
+.nf
+    dbusdo play morning.dbusdo
+    dbusdo play morning.dbusdo 2
+.fi
+.SS convert
+Write a recording as a script, or a script as a recording
+.PP
+\fBconvert <input> <output>\fR
+.TP
+\fI<input>\fR
+A recording (`.dbusdo`) or a script (`.dbusdo\-script`).
+.TP
+\fI<output>\fR
+A file of the other kind. The direction is read from the two names.
+.PP
+Needs: The input file. It reads no bus.
+.PP
+Maturity: beta.
+.PP
+A script made from a recording loses the timing. A recording made from a script has every line at the start, so it plays back with no waits.
+.PP
+Examples:
+.nf
+    dbusdo convert morning.dbusdo morning.dbusdo\-script
+    dbusdo convert setup.dbusdo\-script setup.dbusdo
+.fi
+.SS help
+Every command in detail, or one command or group in full
+.PP
+\fBhelp [<command> | <group>]\fR
+.TP
+\fI[<command> | <group>]\fR
+A command or a group of commands. Without one, every command is listed.
+.PP
+Needs: Nothing. It reads no bus and no file.
+.PP
+Maturity: stable.
+.PP
+Three forms of help come from one registry: `\-\-help` gives the flags and a table of commands, `help` gives every command with its syntax, and `help <command>` gives one command in full. On a name it doesn't know, it says so and lists the names it does.
+.PP
+Examples:
+.nf
+    dbusdo help
+    dbusdo help retry
+    dbusdo help scripting
+.fi
+.SH EXIT STATUS
+.TP
+0
+The command did its job.
+.TP
+1
+The command failed.
+.TP
+2
+A usage error, or the time limit ran out.
+.SH SEE ALSO
+\fBdbussee\fR(1), \fBdbustell\fR(1), \fBdbuskeep\fR(1), \fBdbussee\-monitor\fR(1), \fBlamco\-dbus\-tools\fR(7)

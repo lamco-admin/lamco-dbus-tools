@@ -1,0 +1,10 @@
+41 calls asked for a reply: 41 replied, 0 answered with an error, 0 had no answer by the end. 0 asked for none.
+Each figure runs from the bus passing on the call to the bus passing on its answer, as the recorder read them: It holds the bus's queueing, the service waking and the service working. Times are the recorder's arrival times, on CLOCK_MONOTONIC.
+Floor: 7.11 µs, the shortest call the bus answered itself. A figure near it says only that the answer came at once.
+1 answers have no call in the capture: It was made before the recording began, or the rules didn't take it.
+
+All answered calls: 41, min 7.11 µs, median 6.46 ms, 95th 6.64 ms, 99th 7.10 ms, max 7.10 ms
+
+DESTINATION           METHOD                       CALLS    ERR        MIN     MEDIAN       95TH       99TH        MAX
+com.example.Catalog   com.example.Catalog.Find        40      0    6.33 ms    6.46 ms    6.64 ms    7.10 ms    7.10 ms
+org.freedesktop.DBus  org.freedesktop.DBus.Hello       1      0    7.11 µs    7.11 µs    7.11 µs    7.11 µs    7.11 µs

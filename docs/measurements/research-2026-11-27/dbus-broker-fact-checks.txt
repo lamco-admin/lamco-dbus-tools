@@ -1,0 +1,11 @@
+-- Debug.Stats GetConnectionStats s org.freedesktop.DBus
+Call failed: Unimplemented functionality
+-- Debug.Stats GetAllMatchRules
+Call failed: Unimplemented functionality
+-- Debug.Stats GetStats
+a{sv} 11 "org.bus1.DBus.Debug.Stats.PeerAccounting" a(sa{sv}a{su}) 2 ":1.0" 4 "UnixUserID" u 1000 "ProcessID" u 2442 "UnixGroupIDs" au 3 10 1000 1000 "LinuxSecurityLabel" ay 54 117 110 99 111 110 102 105 110 101 100 95 117 58 117 110 99 111 110 102 105 110 101 100 95 114 58 117 110 99 111 110 102 10
+-- Features/Interfaces
+as 1 "SELinux"
+as 1 "org.freedesktop.DBus.Monitoring"
+-- unowned name
+Call failed: The name is not activatable

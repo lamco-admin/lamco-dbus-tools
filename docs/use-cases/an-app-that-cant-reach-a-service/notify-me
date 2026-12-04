@@ -1,0 +1,5 @@
+#!/bin/sh
+# The whole test application: Tell the desktop a backup finished, by calling
+# the notification service directly.
+exec gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+  --method org.freedesktop.Notifications.Notify Notifier 0 "" "Backup done" "Nightly backup finished" "[]" "{}" 5000

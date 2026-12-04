@@ -1,0 +1,16 @@
+# lamco-dbus-tools: The rolling record of a user's session bus.
+# Install as ~/.config/systemd/user/dbuskeep.service, or for every user in
+# /usr/lib/systemd/user, then: systemctl --user enable --now dbuskeep
+[Unit]
+Description=lamco-dbus-tools: Keep the last minutes of the session bus
+Documentation=man:dbuskeep(1)
+After=dbus.socket
+Requires=dbus.socket
+
+[Service]
+ExecStart=/usr/bin/dbuskeep run
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,55 @@
+#!/bin/bash
+# Mirrors the capture format's code from lamco-dsi-tools (https://github.com/lamco-admin/lamco-dsi-tools), which owns it.
+#
+#   scripts/mirror-capture-format <dsi-repo> <commit>   copy the files at that commit and rewrite the table
+#   scripts/mirror-capture-format --check [<dsi-repo>]  fail if a mirrored file differs from the table
+#
+# The files are never edited here. A change to the format is made in lamco-dsi-tools and mirrored.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+FILES="record.rs timing.rs capture.rs capture_stream.rs fault.rs help_core.rs"
+TABLE=docs/reference/mirrored-sources.md
+
+if [ "${1:-}" = "--check" ]; then
+    status=0
+    commit=$(awk -F'`' '/^\*\*Commit:\*\*/{print $2}' "$TABLE")
+    for f in $FILES; do
+        want=$(awk -v f="src/$f" -F'|' '$2 ~ f {gsub(/[ `]/,"",$4); print $4}' "$TABLE")
+        have=$(sha256sum "src/$f" | cut -d' ' -f1)
+        if [ "$want" != "$have" ]; then echo "mirror: src/$f differs from the table (edited here?)"; status=1; fi
+        if [ -n "${2:-}" ] && ! git -C "$2" show "$commit:src/$f" | cmp -s - "src/$f"; then
+            echo "mirror: src/$f differs from $commit in $2"; status=1
+        fi
+    done
+    [ $status -eq 0 ] && echo "mirror: $(echo $FILES | wc -w) files match the table at $commit"
+    exit $status
+fi
+
+repo=${1:?usage: mirror-capture-format <dsi-repo> <commit>}; commit=$(git -C "$repo" rev-parse "${2:?commit}")
+{
+    echo "# Mirrored sources"
+    echo
+    echo "The capture format's code is owned by lamco-dsi-tools and mirrored here by"
+    echo "\`scripts/mirror-capture-format\`. These files are never edited in this repository: A change to the"
+    echo "format is made in lamco-dsi-tools and mirrored. \`scripts/mirror-capture-format --check\` fails"
+    echo "when a file here differs from this table."
+    echo
+    echo "**Canonical source:** lamco-dsi-tools, https://github.com/lamco-admin/lamco-dsi-tools."
+    echo
+    tag=$(git -C "$repo" describe --exact-match --tags "$commit" 2>/dev/null || true)
+    echo "**Commit:** \`$commit\`${tag:+, the release tag \`$tag\`}"
+    echo
+    echo "**Mirrored:** $(date -u +%Y-%m-%d)."
+    echo
+    echo "| File here | File there | SHA-256 |"
+    echo "|---|---|---|"
+    for f in $FILES; do
+        git -C "$repo" show "$commit:src/$f" > "src/$f"
+        echo "| \`src/$f\` | \`src/$f\` | \`$(sha256sum "src/$f" | cut -d' ' -f1)\` |"
+    done
+    echo
+    echo "A mirrored file may use another mirrored file and nothing else of the toolkit that owns it. That"
+    echo "toolkit holds the same list and a test that fails when one of these files gains a build-feature"
+    echo "condition, a path outside the list, or a name specific to the desktop."
+} > "$TABLE"
+echo "mirrored $(echo $FILES | wc -w) files at $commit"

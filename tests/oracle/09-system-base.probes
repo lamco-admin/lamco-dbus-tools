@@ -1,0 +1,6 @@
+# base: system
+call com.example.Svc com.example.Svc Echo
+call com.example.Svc com.example.Other Echo
+call com.example.Svc - Echo
+call com.example.Elsewhere com.example.Svc Echo
+own com.example.Svc

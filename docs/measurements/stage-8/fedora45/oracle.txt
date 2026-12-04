@@ -1,0 +1,119 @@
+=== 01-deny-interface
+/var/tmp/lamco/oracle/01-deny-interface.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+  dbus-broker  call com.example.Svc com.example.Svc Echo /          denied   
+      by /var/tmp/lamco/oracle/01-deny-interface.conf:4 <deny send_interface="com.example.Svc"/>
+  dbus-broker  call com.example.Svc - Echo /                        allowed  
+      by the base, line 7 <allow send_destination="*"/>
+  dbus-broker  call com.example.Svc com.example.Other Echo /        allowed  
+      by the base, line 7 <allow send_destination="*"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 02-deny-destination
+/var/tmp/lamco/oracle/02-deny-destination.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+  dbus-broker  call com.example.Svc com.example.Svc Echo /          denied   
+      by /var/tmp/lamco/oracle/02-deny-destination.conf:4 <deny send_destination="com.example.Svc"/>
+  dbus-broker  call com.example.Svc - Echo /                        denied   
+      by /var/tmp/lamco/oracle/02-deny-destination.conf:4 <deny send_destination="com.example.Svc"/>
+  dbus-broker  call com.example.Elsewhere com.example.Svc Echo /    allowed  
+      by the base, line 7 <allow send_destination="*"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 03-destination-prefix
+/var/tmp/lamco/oracle/03-destination-prefix.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+    /var/tmp/lamco/oracle/03-destination-prefix.conf:5: dbus-broker doesn't use send_destination_prefix, so the rest of the rule applies without it
+  dbus-broker  call com.example.Svc com.example.Svc Echo /          allowed  
+      by /var/tmp/lamco/oracle/03-destination-prefix.conf:5 <allow send_destination_prefix="com.other" send_interface="com.example.Svc"/>
+  dbus-broker  call com.example.Svc com.example.Other Echo /        denied   
+      by /var/tmp/lamco/oracle/03-destination-prefix.conf:4 <deny send_destination="com.example.Svc"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 04-error-only
+/var/tmp/lamco/oracle/04-error-only.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+    /var/tmp/lamco/oracle/04-error-only.conf:5: dbus-broker doesn't use send_error, so the rest of the rule applies without it
+  dbus-broker  call com.example.Svc com.example.Svc Echo /          allowed  
+      by /var/tmp/lamco/oracle/04-error-only.conf:5 <allow send_error="com.example.Err"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 05-own-exact
+/var/tmp/lamco/oracle/05-own-exact.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+  dbus-broker  own com.example.Svc                                  allowed  
+      by /var/tmp/lamco/oracle/05-own-exact.conf:3 <allow own="com.example.Svc"/>
+  dbus-broker  own com.example.Svc.Sub                              allowed  
+      by /var/tmp/lamco/oracle/05-own-exact.conf:3 <allow own="com.example.Svc"/>
+  dbus-broker  own com.example.SvcX                                 denied   
+  dbus-broker  own com.example.Other                                denied   
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 06-unknown-user
+/var/tmp/lamco/oracle/06-unknown-user.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+    /var/tmp/lamco/oracle/06-unknown-user.conf:5: a block for no user no-such-user-xyz here, dropped whole with its rules
+  dbus-broker  call com.example.Svc com.example.Svc Echo /          allowed  
+      by the base, line 7 <allow send_destination="*"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 07-own-prefix
+/var/tmp/lamco/oracle/07-own-prefix.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+  dbus-broker  own com.example                                      allowed  
+      by /var/tmp/lamco/oracle/07-own-prefix.conf:3 <allow own_prefix="com.example"/>
+  dbus-broker  own com.example.A                                    allowed  
+      by /var/tmp/lamco/oracle/07-own-prefix.conf:3 <allow own_prefix="com.example"/>
+  dbus-broker  own com.example.A.B                                  allowed  
+      by /var/tmp/lamco/oracle/07-own-prefix.conf:3 <allow own_prefix="com.example"/>
+  dbus-broker  own com.exampleX                                     denied   
+  dbus-broker  own com.example.Kept                                 denied   
+      by /var/tmp/lamco/oracle/07-own-prefix.conf:4 <deny own="com.example.Kept"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 08-member-without-interface
+/var/tmp/lamco/oracle/08-member-without-interface.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+  dbus-broker  call com.example.Svc com.example.Svc Echo /          denied   
+      by /var/tmp/lamco/oracle/08-member-without-interface.conf:4 <deny send_member="Echo"/>
+  dbus-broker  call com.example.Svc com.example.Svc Other /         allowed  
+      by the base, line 7 <allow send_destination="*"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 09-system-base
+/var/tmp/lamco/oracle/09-system-base.conf on a base of System, probed as user:
+  dbus-broker dbus-broker 37: started
+    /run/user/1000/dbusdo-relay-2638-27551453622/dbus-broker-owns/bus.conf:11: a rule on replies or errors, which dbus-broker drops
+    /run/user/1000/dbusdo-relay-2638-27551453622/dbus-broker-owns/bus.conf:12: a rule on replies or errors, which dbus-broker drops
+    /run/user/1000/dbusdo-relay-2638-27551453622/dbus-broker-owns/bus.conf:14: a rule on replies or errors, which dbus-broker drops
+    /run/user/1000/dbusdo-relay-2638-27551453622/dbus-broker-owns/bus.conf:15: a rule on replies or errors, which dbus-broker drops
+  dbus-broker  call com.example.Svc com.example.Svc Echo /          allowed  
+      by /var/tmp/lamco/oracle/09-system-base.conf:6 <allow send_destination="com.example.Svc" send_interface="com.example.Svc"/>
+  dbus-broker  call com.example.Svc com.example.Other Echo /        denied   
+      by the base, line 9 <deny send_type="method_call"/>
+  dbus-broker  call com.example.Svc - Echo /                        denied   
+      by the base, line 9 <deny send_type="method_call"/>
+  dbus-broker  call com.example.Elsewhere com.example.Svc Echo /    denied   
+      by the base, line 9 <deny send_type="method_call"/>
+  dbus-broker  own com.example.Svc                                  denied   
+      by the base, line 8 <deny own="*"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 10-mandatory-last
+/var/tmp/lamco/oracle/10-mandatory-last.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+  dbus-broker  call com.example.Svc com.example.Svc Kill /          denied   
+      by /var/tmp/lamco/oracle/10-mandatory-last.conf:3 <deny send_destination="com.example.Svc" send_interface="com.example.Svc" send_member="Kill"/>
+  dbus-broker  call com.example.Svc com.example.Svc Look /          allowed  
+      by /var/tmp/lamco/oracle/10-mandatory-last.conf:7 <allow send_destination="com.example.Svc"/>
+The evaluator agrees with every daemon on every probe.
+exit 0
+=== 11-allow-without-interface
+/var/tmp/lamco/oracle/11-allow-without-interface.conf on a base of Open, probed as user:
+  dbus-broker dbus-broker 37: started
+  dbus-broker  call com.example.Svc com.example.Svc Echo /          allowed  
+      by /var/tmp/lamco/oracle/11-allow-without-interface.conf:5 <allow send_destination="com.example.Svc" send_interface="com.example.Svc"/>
+  dbus-broker  call com.example.Svc - Echo /                        denied   
+      by /var/tmp/lamco/oracle/11-allow-without-interface.conf:4 <deny send_destination="com.example.Svc"/>
+The evaluator agrees with every daemon on every probe.
+exit 0

@@ -1,0 +1,3 @@
+call com.example.Printer com.example.Printer.Admin Reset
+call com.example.Printer - Reset
+call com.example.Printer com.example.Printer Print

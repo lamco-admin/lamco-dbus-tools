@@ -1,0 +1,122 @@
+[package]
+name = "lamco-dbus-tools"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.89"
+# The crate goes to crates.io from the public repository only, and only when
+# that release is approved at the time. This line is the guard until then.
+publish = false
+license = "MIT OR Apache-2.0"
+description = "A toolkit that records, measures, diagnoses and audits D-Bus: dbussee watches, dbusdo drives, dbustell analyzes, dbuskeep keeps the last minutes."
+authors = ["Lamco Development LLC <office@lamco.io>"]
+repository = "https://github.com/lamco-admin/lamco-dbus-tools"
+homepage = "https://lamco.ai"
+readme = "README.md"
+keywords = ["dbus", "d-bus", "diagnostics", "tracing", "linux"]
+categories = ["command-line-utilities", "development-tools::debugging", "development-tools::profiling"]
+# What a package of this crate may hold, and nothing else. The repository also
+# has working documents that aren't for publication, and a list of what goes
+# in can't be outrun by a new directory the way a list of what stays out can.
+# `kernel` holds the in-kernel programs the `kernel` feature compiles,
+# `docs/reference` is here because tests read it, `doc` holds the man pages,
+# and `packaging` the systemd units the documentation installs.
+include = [
+    "/src/**",
+    "/tests/**",
+    "/kernel/**",
+    "/build.rs",
+    "/doc/**",
+    "/docs/reference/**",
+    "/packaging/**",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE-MIT",
+    "/LICENSE-APACHE",
+]
+# Every integration test is in one test program, so the private-bus harness
+# is built once and shared.
+autotests = false
+
+[features]
+# The kernel-level part: dbuskeep kernel loads hooks on local stream
+# sockets. Building it needs clang with the BPF target and libbpf's headers;
+# the in-kernel programs it carries are licensed GPL-2.0 OR MIT.
+kernel = ["dep:aya"]
+# Entry points for fuzzing the readers of input other people write (`fuzz/`).
+# Not for use otherwise.
+fuzzing = []
+
+[lib]
+name = "lamco_dbus_tools"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dbussee"
+path = "src/bin/dbussee.rs"
+
+[[bin]]
+name = "dbusdo"
+path = "src/bin/dbusdo.rs"
+
+[[bin]]
+name = "dbustell"
+path = "src/bin/dbustell.rs"
+
+# The optional service. Every other program works without it.
+[[bin]]
+name = "dbuskeep"
+path = "src/bin/dbuskeep.rs"
+
+# The helper that becomes a monitor on the system bus and hands its
+# connection over. It is the only program here that may need more rights
+# than the user has.
+[[bin]]
+name = "dbussee-monitor"
+path = "src/bin/dbussee-monitor.rs"
+
+[dependencies]
+# Pinned: 0.14.0 needs Rust 1.87 and 0.15.0 needs 1.98, above this
+# package's. It has every program kind the kernel part uses.
+aya = { version = "=0.14.0", optional = true }
+anyhow = "1"
+chrono = "0.4"
+# The clocks the mirrored timing module reads. Rust over the kernel interface; links nothing.
+rustix = { version = "1", features = ["time", "process", "thread", "net"] }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# One runtime thread: The programs ask a bus and wait.
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "time", "macros", "signal", "sync"] }
+# The hash a message body is recorded as when its content is to be kept out.
+sha2 = "0.10"
+futures-util = { version = "0.3", default-features = false }
+# Bus policy files, read with each element's position for the rule a verdict names.
+quick-xml = "0.41"
+zbus = { version = "6", default-features = false, features = ["tokio", "proxy"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"
+elided_lifetimes_in_paths = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { priority = -1, level = "deny" }
+allow_attributes = "deny"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_lossless = "allow"
+cast_precision_loss = "allow"
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dev-dependencies]
+# The test harness serves an echo service on the private bus it starts.
+zbus = { version = "6", default-features = false, features = ["tokio", "tokio-multithread", "proxy", "service"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }

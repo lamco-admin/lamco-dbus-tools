@@ -1,0 +1,6 @@
+{"form": "document-length", "exit": 0, "messages": 30007, "peak_rss_kib": 113116, "cpu_s": 0.552, "cpu_us_per_message": 18.4, "file_bytes": 82552422, "bytes_per_message": 2751.1}
+{"form": "document-hash", "exit": 0, "messages": 30001, "peak_rss_kib": 117376, "cpu_s": 0.556, "cpu_us_per_message": 18.53, "file_bytes": 87576081, "bytes_per_message": 2919.1}
+{"form": "document-decoded", "exit": 0, "messages": 30008, "peak_rss_kib": 123536, "cpu_s": 1.077, "cpu_us_per_message": 35.89, "file_bytes": 265106097, "bytes_per_message": 8834.5}
+{"form": "stream-length", "exit": 0, "messages": 30002, "peak_rss_kib": 11160, "cpu_s": 0.342, "cpu_us_per_message": 11.4, "file_bytes": 25879620, "bytes_per_message": 862.6}
+{"form": "stream-decoded", "exit": 0, "messages": 30008, "peak_rss_kib": 11140, "cpu_s": 0.608, "cpu_us_per_message": 20.26, "file_bytes": 42204444, "bytes_per_message": 1406.4}
+{"form": "ring-length", "exit": 1, "messages": 0, "peak_rss_kib": 38328, "cpu_s": 0.331, "cpu_us_per_message": 331000.0, "file_bytes": 26352, "bytes_per_message": 26352.0}

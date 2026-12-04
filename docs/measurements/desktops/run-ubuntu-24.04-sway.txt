@@ -1,0 +1,79 @@
+== no notification service runs on this desktop: the user's service manager is driven instead
+== Ubuntu 24.04.5 LTS; desktop: sway
+== the bus
+$ dbussee bus
+Bus (session): dbus-daemon 1.14.10
+    Read from the process behind the bus, and what its program prints for --version.
+Id: a12b88c957b588bea33685db6b10d200
+Process: pid 1179, /usr/bin/dbus-daemon
+Features the bus lists: ActivatableServicesChanged, AppArmor, HeaderFiltering, SystemdActivation
+Statistics: answered
+Names that can be started: 71
+(exit 0)
+$ dbussee check
+Bus (session): dbus-daemon 1.14.10
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 9 well-known, 8 connections, 71 names that can be started
+Instrument: 35 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 1 notices
+
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.14.10. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+(exit 0)
+names: 11 well-known names; org.freedesktop.systemd1: systemd init.scope
+== the accessibility bus
+$ dbussee check --bus a11y
+Bus (accessibility): Not examined.
+    org.a11y.Bus.GetAddress: org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.a11y.Bus" does not exist. The service that launches the accessibility bus isn't running, or refused; dbussee doesn't start it
+Findings: 0 problems, 1 notices
+
+BUS-001 (notice): No bus answered
+    org.a11y.Bus.GetAddress: org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.a11y.Bus" does not exist. The service that launches the accessibility bus isn't running, or refused; dbussee doesn't start it
+(exit 0)
+== a service recorded and read back
+(record exit 0)
+capture written to notify.json
+6 messages recorded. Stopped: the duration ran out.
+$ dbustell health notify.json
+Bus (session): dbus-daemon 1.14.10
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 9 well-known, 8 connections, 71 names that can be started
+Instrument: 35 questions, all to the bus itself and none able to start a service
+Traffic: 6 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 1 notices
+
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.14.10. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+(exit 0)
+messages by type: {'method_return': 2, 'signal': 3, 'method_call': 1}
+  Ping from :1.52 to org.freedesktop.systemd1
+== watched live
+(watch exit 124, 1 lines of the call)
+== a ring fired by an error
+Call failed: Could not get owner of name 'no.such.name': no such name
+(record exit 0)
+10 messages recorded. Stopped: the ring fired, and the time after it has passed.
+fired by: {'str': 'the error org.freedesktop.DBus.Error.NameHasNoOwner from org.freedesktop.DBus to :1.58'}
+== calls timed from both ends
+$ dbusdo call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.DBus.Peer.Ping
+[]
+answered in 122.05 µs at the caller
+(exit 0)
+200 calls, 200 answered, 0 not with a reply. At the caller: min 42.04 µs, median 54.36 µs, 95th 71.92 µs, 99th 111.74 µs, max 135.93 µs
+capture written to rec.json
+200 of the caller's 200 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min  42.04 µs  median  54.36 µs  95th  71.92 µs  99th 111.74 µs  max 135.93 µs
+  At the bus             min   2.23 µs  median  23.58 µs  95th  34.84 µs  99th   53.9 µs  max  62.72 µs
+  Both trips together    min  11.35 µs  median  30.75 µs  95th  45.67 µs  99th  62.84 µs  max  133.7 µs
+
+== replayed
+capture written to raw.json
+$ dbusdo replay raw.json
+5 calls sent again: 5 ended as they did, 0 differently, 0 had no answer.
+(exit 0)
+== a program behind the relay
+$ dbusdo --out relayed.json relay busctl --user call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.DBus.Peer Ping
+Relayed 2 messages to the bus and 3 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 2663, where the program is process 2665. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user and the cgroup, see the program's own. Behind the relay a program is on the bus as uid 1001, whatever user it runs as: One that changes user gets in when its library lets the bus read the socket's credentials, as sd-bus and GLib do, and is refused when it names its own uid, as libdbus does.
+(exit 0)
+2 calls asked for a reply: 2 replied, 0 answered with an error, 0 had no answer by the end. 0 asked for none.
+org.freedesktop.systemd1  org.freedesktop.DBus.Peer.Ping       1      0    69.6 µs    69.6 µs    69.6 µs    69.6 µs    69.6 µs

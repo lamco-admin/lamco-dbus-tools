@@ -1,0 +1,25 @@
+== /sys/fs/bpf before: 0 entries
+== the slice: /user.slice/user-1000.slice/user@1000.service/untrusted.slice
+dbuskeep kernel: hooks on local stream sockets loaded, refusing 1 connections, keeping 120.00 s of events, answering at /var/tmp/keepoff/kernel.sock
+== kernel-status
+dbuskeep kernel 0.1.0 (process 6188) at /var/tmp/keepoff/kernel.sock: 1 buses watched, refusing connections by its rules, 0 events held of 0 read, 0 let go past 120 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 0 times.
+== a program outside the slice
+exit 0
+[10bd45f589974339af55ea866b0fc2ec]
+answered in 120.86 µs at the caller
+== the same program inside it
+exit 1
+call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.GetId: no connection to the address unix:path=/var/tmp/keepoff/bus.sock bus: failed to connect to `unix:path=/var/tmp/keepoff/bus.sock`: Operation not permitted (os error 1)
+and the bus's own client:
+exit 1
+Failed to connect to system scope bus via local transport: Operation not permitted (consider using --machine=<user>@.host --user to connect to bus of other user)
+== a recording with the kernel's stamps, while both try
+capture written to /var/tmp/keepoff/rec.json
+kernel-sockets: ran - 480 events from the kernel's hooks on /var/tmp/keepoff/bus.sock, each stamped by the kernel at the end of the write or read on CLOCK_MONOTONIC; 4 times where a message was due the bytes weren't one, on any bus
+kernel-sockets records by member: {'lost': 4, 'message': 475, 'refused': 1}
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+== kernel-status after
+dbuskeep kernel 0.1.0 (process 6188) at /var/tmp/keepoff/kernel.sock: 1 buses watched, refusing connections by its rules, 492 events held of 492 read, 0 let go past 120 s. The ring was full 0 times; a message was due and not found 4 times, and a header was split across two buffers 4 times.
+== /sys/fs/bpf after: 0 entries
+== left: 0 processes

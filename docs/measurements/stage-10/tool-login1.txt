@@ -1,0 +1,6 @@
+New clients only, 4:
+  DRIFT-011 org.freedesktop.login1.Manager property NCurrentInhibitors: EmitsChangedSignal false to true: it started emitting PropertiesChanged: An old client that asks again still works
+  DRIFT-011 org.freedesktop.login1.User property Linger: EmitsChangedSignal false to true: it started emitting PropertiesChanged: An old client that asks again still works
+  DRIFT-011 org.freedesktop.login1.Session property ExtraDeviceAccess: added
+  DRIFT-011 org.freedesktop.login1.Session property LeaderPIDFDId: added
+4 changes, 0 breaking. Interfaces were compared by name; --objects compares the objects of two live trees too.

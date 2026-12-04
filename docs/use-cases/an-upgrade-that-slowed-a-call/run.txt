@@ -1,0 +1,61 @@
+$ dbusdo --quiet call --repeat 40 --interval 0.02 --timeout 2 --no-auto-start com.example.Catalog /catalog com.example.Catalog.Find s Middlemarch
+(exit 0)
+capture written to /home/user/lamco-dbus-tools/docs/use-cases/an-upgrade-that-slowed-a-call/out/v1.json
+$ dbusdo --quiet call --repeat 40 --interval 0.02 --timeout 2 --no-auto-start com.example.Catalog /catalog com.example.Catalog.Find s Middlemarch
+(exit 0)
+capture written to /home/user/lamco-dbus-tools/docs/use-cases/an-upgrade-that-slowed-a-call/out/v2.json
+$ dbustell compare v1.json v2.json --timing --junit compare.xml
+One machine, one boot. Compared: The bus, its well-known names and their owners' programs, who waits for them, the names that can be started, and the methods called and errors seen, and medians that moved by 2 times or more over 20 calls or more.
+Not compared, since they differ between any two readings: Unique names, process ids, connection counts.
+
+2 differences:
+  + name com.example.Catalog.Indexer
+  ~ timing com.example.Catalog com.example.Catalog.Find: median 2.36 ms over 40 calls -> median 6.46 ms over 40 calls
+(exit 0)
+$ grep -c <failure compare.xml
+2
+(exit 0)
+$ dbustell scrub v2.json --out v2-scrubbed.json
+capture written to v2-scrubbed.json
+Scrubbed: 86 bodies and 2 byte strings removed; the host name removed; 0 user names and 0 email addresses replaced in 0 strings; the machine's and boot's ids hashed.
+(exit 0)
+$ dbustell bundle v2-scrubbed.json --out bundle
+Bundle written to bundle: capture.json, health.txt, findings.json, timing.txt, pending.txt, names.txt, errors.txt, signals.txt, README.txt.
+Scrubbed: 86 bodies and 0 byte strings removed; the host name wasn't named; 0 user names and 0 email addresses replaced in 0 strings; the machine's and boot's ids hashed.
+(exit 0)
+$ ls bundle
+README.txt
+capture.json
+errors.txt
+findings.json
+health.txt
+names.txt
+pending.txt
+signals.txt
+timing.txt
+(exit 0)
+$ dbustell export v2.json --out v2.pcapng
+88 messages written to v2.pcapng.
+Stamps: Each message's arrival on the recorder's clock, turned into the wall clock with the one offset the capture's own end gives.
+(exit 0)
+$ dbustell export v2-scrubbed.json --out v2-scrubbed.pcapng
+2 messages written to v2-scrubbed.pcapng.
+86 left out: Their bodies weren't kept as bytes. Record with `--bodies raw` to export every message.
+Stamps: Each message's arrival on the recorder's clock, turned into the wall clock with the one offset the capture's own end gives.
+(exit 0)
+$ dbustell import v2.pcapng --bodies decoded --out v2-imported.json
+capture written to v2-imported.json
+Imported from v2.pcapng (pcapng, written by dbustell 0.1.0): 88 messages. Their stamps are that writer's wall clock, which can jump, and the file says nothing of which machine it ran on. It holds no snapshot of who owned which name and doesn't say what its writer was asked to record.
+(exit 0)
+$ dbustell timing v2-imported.json --top 3
+41 calls asked for a reply: 41 replied, 0 answered with an error, 0 had no answer by the end. 0 asked for none.
+Each figure runs from the bus passing on the call to the bus passing on its answer, as the recorder read them: It holds the bus's queueing, the service waking and the service working. Times are the wall clock of the tool that wrote the imported file, which can jump, so a figure across a jump is wrong.
+Floor: 7.11 µs, the shortest call the bus answered itself. A figure near it says only that the answer came at once.
+1 answers have no call in the capture: It was made before the recording began, or the rules didn't take it.
+
+All answered calls: 41, min 7.11 µs, median 6.46 ms, 95th 6.64 ms, 99th 7.10 ms, max 7.10 ms
+
+DESTINATION           METHOD                       CALLS    ERR        MIN     MEDIAN       95TH       99TH        MAX
+com.example.Catalog   com.example.Catalog.Find        40      0    6.33 ms    6.46 ms    6.64 ms    7.10 ms    7.10 ms
+org.freedesktop.DBus  org.freedesktop.DBus.Hello       1      0    7.11 µs    7.11 µs    7.11 µs    7.11 µs    7.11 µs
+(exit 0)

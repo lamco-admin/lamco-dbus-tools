@@ -1,0 +1,6 @@
+No sandbox findings.
+
+org.gnome.Calculator (instance 3714290007), connections :1.657:
+      16 calls to :1.55 (org.freedesktop.portal.Desktop)
+      32 calls to org.freedesktop.DBus
+       1 calls to org.freedesktop.portal.Flatpak

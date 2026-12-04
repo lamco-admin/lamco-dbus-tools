@@ -1,0 +1,24 @@
+{
+ "bus_pid": 957,
+ "bus": "dbus-daemon",
+ "bus_cpu_ms_per_s_without": 0.0,
+ "bus_cpu_ms_per_s_recording": 0.015,
+ "recorder_exit": 0,
+ "recorder_peak_rss_kib": 11292,
+ "recorder_cpu_s": 0.312,
+ "messages": 75,
+ "messages_per_s": 0.1,
+ "types": {
+  "method_return": 33,
+  "signal": 10,
+  "method_call": 32
+ },
+ "positions_missing": 0,
+ "stream_bytes": 148605,
+ "closed": true,
+ "ended": "ran_its_length",
+ "high_water_bytes": 1008,
+ "writer_lag_ms": 0.04667,
+ "budget_bytes": 16777216,
+ "ended_detail": "stopped"
+}

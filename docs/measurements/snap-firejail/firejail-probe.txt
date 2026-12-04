@@ -1,0 +1,141 @@
+xdg-dbus-proxy 0.1.5 with: --filter --talk=org.freedesktop.portal.Desktop
+81 probes, 14 names mirrored by stand-ins on a private bus. The proxy's own log gives each decision.
+
+36 of 81 calls as the evaluator said:
+! Ping org.a11y.Bus                                              passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! Ping org.freedesktop.StatusNotifierHost-1341                   passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.StatusNotifierWatcher                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.PermissionStore               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.gtk                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+! Ping org.freedesktop.portal.Desktop                            hidden         answered reply
+    the evaluator said passed
+  Ping org.freedesktop.portal.Documents                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+! Ping org.freedesktop.secrets                                   passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.systemd1                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.keyring                                         hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.Daemon                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.kde.StatusNotifierHost-1341                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.kde.StatusNotifierWatcher                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.pulseaudio.Server                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.0                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.1                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.2                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.3                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+! Ping :1.4                                                      hidden         answered reply
+    the evaluator said passed
+  Ping :1.5                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+! Ping :1.6                                                      passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.7                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.8                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.9                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping a unique name nobody has                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+! NameHasOwner io.lamco.DbusTools.Probe.NotGranted               hidden         answered false
+    the evaluator said made up, answered false
+! GetNameOwner io.lamco.DbusTools.Probe.NotGranted               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID io.lamco.DbusTools.Probe.NotGranted made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.a11y.Bus                                      made up        answered false
+! GetNameOwner org.a11y.Bus                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.a11y.Bus                        made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.StatusNotifierHost-1341           made up        answered false
+! GetNameOwner org.freedesktop.StatusNotifierHost-1341           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.freedesktop.StatusNotifierHost-1341 made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.StatusNotifierWatcher             made up        answered false
+! GetNameOwner org.freedesktop.StatusNotifierWatcher             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.freedesktop.StatusNotifierWatcher made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.PermissionStore       made up        answered false
+! GetNameOwner org.freedesktop.impl.portal.PermissionStore       hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.freedesktop.impl.portal.PermissionStore made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.gtk           made up        answered false
+! GetNameOwner org.freedesktop.impl.portal.desktop.gtk           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.gtk made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+! NameHasOwner org.freedesktop.portal.Desktop                    made up        answered true
+    the evaluator said passed
+! GetNameOwner org.freedesktop.portal.Desktop                    hidden         answered reply
+    the evaluator said passed
+  GetConnectionUnixProcessID org.freedesktop.portal.Desktop      passed         answered reply
+! NameHasOwner org.freedesktop.portal.Documents                  passed         answered false
+    the evaluator said made up, answered false
+! GetNameOwner org.freedesktop.portal.Documents                  passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.freedesktop.portal.Documents    made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.secrets                           made up        answered false
+! GetNameOwner org.freedesktop.secrets                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.freedesktop.secrets             made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.systemd1                          made up        answered false
+! GetNameOwner org.freedesktop.systemd1                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.freedesktop.systemd1            made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.keyring                                 made up        answered false
+! GetNameOwner org.gnome.keyring                                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.gnome.keyring                   made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.Daemon                                made up        answered false
+! GetNameOwner org.gtk.vfs.Daemon                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.gtk.vfs.Daemon                  made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.kde.StatusNotifierHost-1341                   made up        answered false
+! GetNameOwner org.kde.StatusNotifierHost-1341                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.kde.StatusNotifierHost-1341     made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.kde.StatusNotifierWatcher                     made up        answered false
+! GetNameOwner org.kde.StatusNotifierWatcher                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.kde.StatusNotifierWatcher       made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.pulseaudio.Server                             made up        answered false
+! GetNameOwner org.pulseaudio.Server                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+    the evaluator said made up, answered org.freedesktop.DBus.Error.NameHasNoOwner
+! GetConnectionUnixProcessID org.pulseaudio.Server               made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+! RequestName a name not granted                                 made up        answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said hidden, answered org.freedesktop.DBus.Error.ServiceUnknown
+! StartServiceByName org.freedesktop.portal.Desktop              hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+    the evaluator said passed
+  StartServiceByName a name not granted                          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  AddMatch for signals                                           passed         answered reply
+! AddMatch eavesdrop=true                                        hidden         answered org.freedesktop.DBus.Error.AccessDenied
+    the evaluator said denied, answered org.freedesktop.DBus.Error.AccessDenied
+! AddMatch eavesdrop = 'true', with a space                      passed         answered org.freedesktop.DBus.Error.AccessDenied
+    the evaluator said denied, answered org.freedesktop.DBus.Error.AccessDenied
+! GetId                                                          denied         answered reply
+    the evaluator said passed
+  UpdateActivationEnvironment, empty                             denied         answered org.freedesktop.DBus.Error.AccessDenied
+! A bus method that doesn't exist                                passed         answered org.freedesktop.DBus.Error.AccessDenied
+    the evaluator said denied, answered org.freedesktop.DBus.Error.AccessDenied
+  Ping the bus                                                   denied         answered org.freedesktop.DBus.Error.AccessDenied
+! Introspect the bus                                             denied         answered reply
+    the evaluator said passed
+
+Names shown: 4 of the bus's, as the evaluator said
+Broadcasts: 1 of 10 reached the client
+
+The proxy's known flaws, by behavior:
+  CVE-2026-34080   not_known: Refused, but the proxy's log didn't say it was the filter An AddMatch with eavesdrop = 'true', a space before the equals sign, is refused
+  CVE-2026-93676   fixed      A broadcast from a name with only a call rule, on a path and member no broadcast rule names, is filtered
+  CVE-2026-94422   flawed     A method call carrying a reply serial, to a name not granted, isn't passed on as if it were a reply
+
+The evaluator and the proxy disagree on 45 probes, marked !.
+sandbox probe -- --filter --talk=org.freedesktop.portal.Desktop: 45 probes disagreed, 1 flaws found

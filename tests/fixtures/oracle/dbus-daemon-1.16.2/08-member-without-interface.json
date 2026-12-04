@@ -1,0 +1,7 @@
+{
+  "answers": [],
+  "base": "open",
+  "implementation": "daemon",
+  "started": false,
+  "version": "D-Bus Message Bus Daemon 1.16.2"
+}

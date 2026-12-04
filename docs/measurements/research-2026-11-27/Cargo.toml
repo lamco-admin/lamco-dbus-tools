@@ -1,0 +1,12 @@
+[package]
+name = "busbench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+zbus = { version = "6", default-features = false, features = ["tokio", "tokio-multithread", "proxy", "service"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+futures-util = "0.3"
+
+[profile.release]
+debug = false

@@ -1,0 +1,35 @@
+#!/bin/sh
+# Installs dbussee-monitor with the right to listen to the system bus, for
+# the members of one group, as dbus-daemon-launch-helper is installed: Owned
+# by root, setuid, and executable by the group alone (mode 4750).
+#
+# usage: sudo scripts/install-helper [path to dbussee-monitor]
+#        sudo scripts/install-helper --uninstall
+#
+# It doesn't add anyone to the group. Add a user with
+#   usermod -aG lamco-dbus-monitor NAME
+# and they log in again for it to count.
+set -eu
+GROUP=lamco-dbus-monitor
+DIR=/usr/libexec/lamco-dbus-tools
+if [ "$(id -u)" != 0 ]; then
+    echo "install-helper: run it as root, with sudo" >&2
+    exit 2
+fi
+if [ "${1:-}" = "--uninstall" ]; then
+    rm -f "$DIR/dbussee-monitor"
+    rmdir "$DIR" 2>/dev/null || true
+    echo "Removed $DIR/dbussee-monitor. The group $GROUP is kept: groupdel $GROUP removes it."
+    exit 0
+fi
+SRC=${1:-target/release/dbussee-monitor}
+if [ ! -x "$SRC" ]; then
+    echo "install-helper: $SRC isn't a program. Build it with cargo build --release, or name it." >&2
+    exit 2
+fi
+getent group "$GROUP" >/dev/null || groupadd --system "$GROUP"
+install -d -m 0755 "$DIR"
+install -o root -g "$GROUP" -m 4750 "$SRC" "$DIR/dbussee-monitor"
+echo "Installed $DIR/dbussee-monitor, setuid root and executable by the group $GROUP."
+echo "Members of $GROUP can now record the system bus: dbussee record --bus system --service NAME"
+echo "Add one with: usermod -aG $GROUP NAME (they log in again for it to count)."

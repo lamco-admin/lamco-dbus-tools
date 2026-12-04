@@ -1,0 +1,12 @@
+New clients only, 10:
+  DRIFT-011 org.freedesktop.hostname1 method SetTags: added
+  DRIFT-011 org.freedesktop.hostname1 method AddAndRemoveTags: added
+  DRIFT-011 org.freedesktop.hostname1 method GetMachineInfo: added
+  DRIFT-011 org.freedesktop.hostname1 property Tags: added
+  DRIFT-011 org.freedesktop.hostname1 property OperatingSystemFancyName: added
+  DRIFT-011 org.freedesktop.hostname1 property OperatingSystemImageID: added
+  DRIFT-011 org.freedesktop.hostname1 property OperatingSystemImageVersion: added
+  DRIFT-011 org.freedesktop.hostname1 property HardwareSKU: added
+  DRIFT-011 org.freedesktop.hostname1 property HardwareVersion: added
+  DRIFT-011 org.freedesktop.hostname1 property ChassisAssetTag: added
+10 changes, 0 breaking. Interfaces were compared by name; --objects compares the objects of two live trees too.

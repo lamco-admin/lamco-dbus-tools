@@ -1,0 +1,46 @@
+== the helper installed, and the user in its group
+Installed /usr/libexec/lamco-dbus-tools/dbussee-monitor, setuid root and executable by the group lamco-dbus-monitor.
+Members of lamco-dbus-monitor can now record the system bus: dbussee record --bus system --service NAME
+Add one with: usermod -aG lamco-dbus-monitor NAME (they log in again for it to count).
+-rwsr-x--- root lamco-dbus-monitor 01:04
+== the symptom
+timedatectl status: 77 ms
+timedatectl status: 12 ms
+timedatectl status: 12 ms
+== recorded through the helper
+timedatectl status: 87 ms
+timedatectl status: 13 ms
+capture written to /var/tmp/slowfirst/first.json
+1 activations. Request to name taken is on the recorder's clock, not known: The longest the bus took to answer a call to itself, which it answers at once. Request to started is to journald's receipt of the bus's or the service manager's line, on the same monotonic clock, and also holds however long journald took to receive it.
+
+org.freedesktop.timedate1: started, requested by :1.437 with a call to org.freedesktop.DBus.Properties.GetAll
+    name taken 73.89 ms after the request, not known
+4 calls asked for a reply: 4 replied, 0 answered with an error, 0 had no answer by the end. 0 asked for none.
+Each figure runs from the bus passing on the call to the bus passing on its answer, as the recorder read them: It holds the bus's queueing, the service waking and the service working. Times are the recorder's arrival times, on CLOCK_MONOTONIC.
+Floor: Not known. No call the bus answered itself is in this capture.
+2 calls to services allowed the service to ask a person, as for a password. They're in the figures: The flag allows a prompt and doesn't say one happened, and some callers, busctl among them, set it on every call. Whether a person was asked is in the permission log, which a later version reads.
+2 answers have no call in the capture: It was made before the recording began, or the rules didn't take it.
+
+All answered calls: 4, min 3.31 ms, median 3.58 ms, 95th 78.41 ms, 99th 78.41 ms, max 78.41 ms
+
+DESTINATION                METHOD                                   CALLS    ERR        MIN     MEDIAN       95TH       99TH        MAX
+org.freedesktop.timedate1  org.freedesktop.DBus.Properties.GetAll       2      0    4.01 ms    4.01 ms   78.41 ms   78.41 ms   78.41 ms
+org.freedesktop.systemd1   org.freedesktop.DBus.Properties.GetAll       2      0    3.31 ms    3.31 ms    3.58 ms    3.58 ms    3.58 ms
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+== the helper by itself
+frames: 1473 bytes, starting LDTM1 
+== after the fact, from the system's service
+timedatectl status: 81 ms
+capture written to /var/tmp/slowfirst/after.json
+dbuskeep 0.1.0 (process 6450) keeps bus 25a3d605432e5ed7943ff1776b0fbd81 (system), at /run/lamco-dbus-tools/keep/25a3d605432e5ed7943ff1776b0fbd81.sock: 709 messages, 193539 bytes, the oldest from 34.08 s ago; 709 read since it began, 0 readers now. It keeps 300 s.
+1 activations. Request to name taken is on the recorder's clock, ± 204.23 µs: The longest the bus took to answer a call to itself, which it answers at once. Request to started is to journald's receipt of the bus's or the service manager's line, on the same monotonic clock, and also holds however long journald took to receive it.
+
+org.freedesktop.timedate1: started, requested by :1.477 with a call to org.freedesktop.DBus.Properties.GetAll
+    name taken 67.95 ms after the request, ± 204.23 µs
+refused to a process outside the group (groups: user cdrom floppy audio dip video plugdev users netdev scanner bluetooth lpadmin):
+dbuskeep status: the service at /run/lamco-dbus-tools/keep/25a3d605432e5ed7943ff1776b0fbd81.sock refused: the system service answers root and the group lamco-dbus-monitor, which this process isn't in
+== taken away
+Removed /usr/libexec/lamco-dbus-tools/dbussee-monitor. The group lamco-dbus-monitor is kept: groupdel lamco-dbus-monitor removes it.
+Removing user user from group lamco-dbus-monitor
+left: 0 processes, helper 0, group 0

@@ -1,0 +1,29 @@
+the host's load at start: 4.58 4.40 3.53 1/970 129103
+== Debian GNU/Linux 13 (trixie), kernel 6.12.118+deb13-amd64, 3 CPUs
+== /sys/fs/bpf before: 0 entries
+rep 1 before off: 1338 ns unnamed (a pair), 1483 ns named (bound to a path)
+rep 1 before on:  1740 ns unnamed (a pair), 2069 ns named (bound to a path)
+rep 1 after off: 1335 ns unnamed (a pair), 1341 ns named (bound to a path)
+rep 1 after on:  1761 ns unnamed (a pair), 1808 ns named (bound to a path)
+rep 2 before off: 1340 ns unnamed (a pair), 1334 ns named (bound to a path)
+rep 2 before on:  1735 ns unnamed (a pair), 1893 ns named (bound to a path)
+rep 2 after off: 1339 ns unnamed (a pair), 1336 ns named (bound to a path)
+rep 2 after on:  1759 ns unnamed (a pair), 1951 ns named (bound to a path)
+rep 3 before off: 1471 ns unnamed (a pair), 1332 ns named (bound to a path)
+rep 3 before on:  1728 ns unnamed (a pair), 1882 ns named (bound to a path)
+rep 3 after off: 1338 ns unnamed (a pair), 1474 ns named (bound to a path)
+rep 3 after on:  1745 ns unnamed (a pair), 1780 ns named (bound to a path)
+rep 4 before off: 1340 ns unnamed (a pair), 1332 ns named (bound to a path)
+rep 4 before on:  1743 ns unnamed (a pair), 1894 ns named (bound to a path)
+rep 4 after off: 1352 ns unnamed (a pair), 1341 ns named (bound to a path)
+rep 4 after on:  1774 ns unnamed (a pair), 1799 ns named (bound to a path)
+rep 5 before off: 1334 ns unnamed (a pair), 1336 ns named (bound to a path)
+rep 5 before on:  1765 ns unnamed (a pair), 1902 ns named (bound to a path)
+rep 5 after off: 1473 ns unnamed (a pair), 1335 ns named (bound to a path)
+rep 5 after on:  1761 ns unnamed (a pair), 1820 ns named (bound to a path)
+== before: the split at every socket
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 111 filtered out; finished in 16.53s
+== after: the split at every socket
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 111 filtered out; finished in 16.53s
+== /sys/fs/bpf after: 0 entries; left: 0 processes
+the host's load at end: 2.12 3.62 3.34 1/958 129760

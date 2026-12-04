@@ -1,0 +1,5 @@
+Bus (address unix:path=/var/tmp/WORK/bus.sock): dbus-broker
+    Read from the process behind the bus. Its version could not be read: The program named for it printed none, or couldn't be run from here.
+Names: 1 well-known, 0 connections, 1 names that can be started
+Instrument: 10 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 0 notices

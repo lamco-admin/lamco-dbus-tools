@@ -1,0 +1,24 @@
+300 of the caller's 300 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min 274.56 µs  median 353.71 µs  95th  15.53 ms  99th  15.67 ms  max  15.71 ms
+  At the bus             min   82.7 µs  median    248 µs  95th  15.43 ms  99th  15.53 ms  max  15.71 ms
+  Both trips together    min      0 ns  median 101.72 µs  95th 159.06 µs  99th 220.02 µs  max 277.92 µs
+
+At the caller is from sending the call to reading its answer; at the bus, from the bus passing the call on to it passing the answer on, as the recorder saw them, each good to ± 7.67 µs. Both trips together are the first less the second: The call's way to the bus and the answer's way back.
+The distributions agree: At each percentile, minimum to the 95th, the span at the bus is no longer than at the caller, within that. A percentile is judged with at least ten calls above it, so a few late stamps can't decide it: The 99th needs 1,000 calls, these are 300. 156 calls' answers the recorder read after the caller did, by up to 83.76 µs: Each is judged by its span at the bus less that, the least its stamp was late by. The maximum is one call, and any error on it is that call's.
+How the trips split between the way out and the way back isn't known better than 91.43 µs: The recorder read some answers that long after the caller did, so its stamps run late by at least that.
+
+Split by the kernel's stamps at each socket: 300 of 300 calls followed through all eight.
+    in the bus, both ways: median 53.2 µs, 95th 68.82 µs, max 101.7 µs
+    in the service: median 183.99 µs, 95th 15.32 ms, max 15.44 ms
+    across the four sockets: median 80.5 µs, 95th 128.63 µs, max 164.04 µs
+    the caller's own time: median 26.78 µs, 95th 51.52 µs, max 87.59 µs
+    the caller's figure: median 353.71 µs, 95th 15.53 ms, max 15.71 ms
+  Each gap:
+      caller to bus: median 18.38 µs, 95th 38.24 µs, max 53.06 µs
+      in the bus, the call: median 26.91 µs, 95th 38.63 µs, max 63.26 µs
+      bus to service: median 16.33 µs, 95th 33.83 µs, max 42.96 µs
+      in the service: median 183.99 µs, 95th 15.32 ms, max 15.44 ms
+      service to bus: median 19.64 µs, 95th 40.54 µs, max 54.44 µs
+      in the bus, the answer: median 24.95 µs, 95th 34.03 µs, max 60.63 µs
+      bus to caller: median 18.12 µs, 95th 40.27 µs, max 76.05 µs
+  Every call's eight stamps lie inside its span at the caller, which sums its own time and the kernel's span. A gap from a write to its read is known to within that write's length, at most 20.98 µs here.

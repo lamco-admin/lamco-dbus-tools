@@ -1,0 +1,28 @@
+/run/user/1000/bus
+== Fedora Linux 44 (Cloud Edition), kernel 6.19.10-300.fc44.aarch64
+== active security modules: lockdown,capability,yama,selinux,bpf,landlock,ipe,ima,evm
+== SELinux: Enforcing
+== /sys/fs/bpf before: 0 entries
+== the unit: active
+     Active: active (running) since Thu 2026-12-03 03:02:35 UTC; 2s ago
+   Main PID: 2284 (dbuskeep)
+== the process: root     system_u:system_r:unconfined_service_t:s0 CapEff:	000000c000000000
+== the system bus, as root
+capture written to /var/tmp/kunit-d/sys.json
+-- logind:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 1.38 ms, 95th 1.97 ms, max 3.44 ms
+    in the service: median 475.31 µs, 95th 752.88 µs, max 1.02 ms
+    across the four sockets: median 982.01 µs, 95th 1.38 ms, max 1.66 ms
+== the user's session bus
+-- no notification service runs on this desktop
+capture written to /var/tmp/kunit-d/rec.json
+-- the user's service manager:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 1.55 ms, 95th 2.10 ms, max 5.24 ms
+    in the service: median 6.56 ms, 95th 8.26 ms, max 10.23 ms
+    across the four sockets: median 1.29 ms, 95th 2.50 ms, max 37.39 ms
+== kernel-status
+dbuskeep kernel 0.1.0 (process 2284) at /run/lamco-dbus-tools/keep/kernel.sock: 2 buses watched, 3386 events held of 3386 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 4 times, and a header was split across two buffers 1 times.
+== SELinux denials in the last ten minutes: 0
+== after: /sys/fs/bpf 0 entries, unit 0, /usr/bin/dbuskeep 0, process 0

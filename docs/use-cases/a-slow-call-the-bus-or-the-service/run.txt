@@ -1,0 +1,22 @@
+== a slow service
+capture written to /var/tmp/slowcall/slow-service-rec.json
+== a busy bus
+capture written to /var/tmp/slowcall/busy-bus-rec.json
+== slow-service
+Split by the kernel's stamps at each socket: 300 of 300 calls followed through all eight.
+    in the bus, both ways: median 53.2 µs, 95th 68.82 µs, max 101.7 µs
+    in the service: median 183.99 µs, 95th 15.32 ms, max 15.44 ms
+    across the four sockets: median 80.5 µs, 95th 128.63 µs, max 164.04 µs
+    the caller's own time: median 26.78 µs, 95th 51.52 µs, max 87.59 µs
+    the caller's figure: median 353.71 µs, 95th 15.53 ms, max 15.71 ms
+  Each gap:
+== busy-bus
+Split by the kernel's stamps at each socket: 300 of 300 calls followed through all eight.
+    in the bus, both ways: median 51.59 µs, 95th 341.87 µs, max 1.73 ms
+    in the service: median 188.36 µs, 95th 1.06 ms, max 4.62 ms
+    across the four sockets: median 98.21 µs, 95th 982.64 µs, max 3.85 ms
+    the caller's own time: median 17.61 µs, 95th 33.66 µs, max 1.37 ms
+    the caller's figure: median 451.52 µs, 95th 2.03 ms, max 5.50 ms
+  Each gap:
+flood: 198800 signals sent, each to 20 listeners
+== left: 0 processes

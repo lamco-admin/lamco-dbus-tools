@@ -1,0 +1,32 @@
+== Fedora Linux 44 (Workstation Edition), kernel 7.3.4-200.fc44.x86_64
+== active security modules: lockdown,capability,yama,selinux,bpf,landlock,ipe,ima,evm
+== SELinux: Enforcing
+== /sys/fs/bpf before: 0 entries
+== the unit: active
+     Active: active (running) since Wed 2026-12-02 18:00:09 CST; 2s ago
+   Main PID: 1406 (dbuskeep)
+Dec 02 18:00:10 fedora-gnome dbuskeep[1406]: dbuskeep kernel: hooks on local stream sockets loaded, keeping 600.00 s of events, answering at /run/lamco-dbus-tools/keep/kernel.sock
+== the process: root     system_u:system_r:unconfined_service_t:s0 CapEff:	000000c000000000
+== the system bus, as root
+capture written to /var/tmp/kunit-d/sys.json
+-- logind:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 24.43 µs, 95th 39.5 µs, max 51.41 µs
+    in the service: median 8.06 µs, 95th 10.9 µs, max 22.94 µs
+    across the four sockets: median 30.7 µs, 95th 45.64 µs, max 108.65 µs
+== the user's session bus
+capture written to /var/tmp/kunit-d/rec.json
+-- the user's service manager:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 24.71 µs, 95th 46.09 µs, max 59.92 µs
+    in the service: median 124.77 µs, 95th 1.41 s, max 1.47 s
+    across the four sockets: median 36.22 µs, 95th 136.16 µs, max 54.55 ms
+-- the notification service:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 30.45 µs, 95th 83.27 µs, max 517.75 µs
+    in the service: median 38.46 µs, 95th 58.87 µs, max 250.6 µs
+    across the four sockets: median 73.6 µs, 95th 521.78 µs, max 1.51 ms
+== kernel-status
+dbuskeep kernel 0.1.0 (process 1406) at /run/lamco-dbus-tools/keep/kernel.sock: 2 buses watched, 18024 events held of 18024 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 402 times, and a header was split across two buffers 348 times.
+== SELinux denials in the last ten minutes: 0
+== after: /sys/fs/bpf 0 entries, unit 0, /usr/bin/dbuskeep 0, process 0

@@ -1,0 +1,47 @@
+# lamco-dbus-tools: The rolling record of the system bus. It runs as root,
+# which alone may monitor the system bus, and answers root and the group
+# lamco-dbus-monitor, which the helper trusts already, over
+# /run/lamco-dbus-tools/keep. Install in /usr/lib/systemd/system, then:
+# systemctl enable --now dbuskeep
+#
+# On dbus-daemon before 1.16.4, which has the monitoring flaw of finding
+# BUS-003, the service refuses to start. To run it anyway, decide that and
+# add --accept-known-flaw with `systemctl edit dbuskeep`.
+[Unit]
+Description=lamco-dbus-tools: Keep the last minutes of the system bus
+Documentation=man:dbuskeep(1)
+After=dbus.service
+Requires=dbus.service
+
+[Service]
+ExecStart=/usr/bin/dbuskeep --bus system run
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=lamco-dbus-tools
+RuntimeDirectoryMode=0755
+# dbuskeep-kernel.service uses the same directory: Neither stopping takes
+# the other's socket away.
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

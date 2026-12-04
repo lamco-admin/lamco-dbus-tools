@@ -1,0 +1,167 @@
+name: CI
+
+# The checks a change has to pass, as CONTRIBUTING.md lists them: The format,
+# the tests and lints without the kernel part and with it, and the static
+# build for two architectures with it, as the release tarballs are built.
+#
+# The tests start private buses of their own, dbus-daemon and dbus-broker, and
+# touch no bus of the machine's. Nothing here needs a secret or a desktop, so
+# the same file serves the development tree and its public mirror.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  # The Rust release every job builds, tests and lints with. It's pinned
+  # because the lints are errors here (clippy's pedantic group is denied, and
+  # every warning with -D warnings) and each clippy release adds lints. The
+  # code is held to two releases while it's written, 1.93.0 and 1.100.0, and
+  # the newer one raises lints the older doesn't, so the newer one is the pin.
+  # Raising it is a change like any other: Fix what the new clippy and rustfmt
+  # find in the same commit. The oldest release that builds the code is
+  # `rust-version` in Cargo.toml.
+  RUSTUP_TOOLCHAIN: "1.100.0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  format:
+    name: Format
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt
+      - name: cargo fmt
+        run: cargo fmt --check
+
+  test:
+    name: Test and lint (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: default
+            set: ""
+          - name: kernel part
+            set: --features kernel
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: lamco-dsi-tools at the release the capture format is mirrored from
+        # A test reads its reference captures, which this toolkit's reader
+        # must read as that toolkit's own does.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: lamco-admin/lamco-dsi-tools
+          ref: v0.4.0
+          path: lamco-dsi-tools
+          persist-credentials: false
+      - name: Install the buses the tests start, and what the kernel part builds with
+        run: |
+          # dbus-daemon and dbus-broker for the private buses; clang and
+          # libbpf's headers compile the kernel part's in-kernel programs.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dbus-daemon dbus-broker dbus-user-session clang libbpf-dev
+          dbus-daemon --version | head -1
+          dbus-broker --version | head -1
+      - name: Start the user's service manager and bus
+        run: |
+          # dbus-broker's launcher, in user scope, connects to the user's
+          # own bus and starts every service through the user's systemd
+          # manager. A runner has no login session, so neither exists until
+          # lingering starts them. Without them Ubuntu 24.04's dbus-broker 35
+          # launcher exits at once, and no service can be started on
+          # dbus-broker.
+          sudo loginctl enable-linger "$USER"
+          runtime="/run/user/$(id -u)"
+          for _ in $(seq 100); do [ -S "$runtime/bus" ] && break; sleep 0.1; done
+          [ -S "$runtime/bus" ] || { echo "::error::no user bus at $runtime/bus"; exit 1; }
+          echo "XDG_RUNTIME_DIR=$runtime" >> "$GITHUB_ENV"
+          echo "DBUS_SESSION_BUS_ADDRESS=unix:path=$runtime/bus" >> "$GITHUB_ENV"
+          XDG_RUNTIME_DIR="$runtime" systemctl --user is-system-running || true
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.name }}
+      - name: Test
+        run: |
+          # A test the runner can't run says NOT RUN and passes, so the lines
+          # are shown: The kernel part's own tests need CAP_BPF, which a
+          # runner hasn't.
+          export LAMCO_DSI_TOOLS_DIR="$GITHUB_WORKSPACE/lamco-dsi-tools"
+          cargo test --locked ${{ matrix.set }} -- --nocapture 2>&1 | tee test.log
+          grep -h -o -E 'NOT RUN: .*' test.log | sort -u | while read -r line; do echo "::notice::$line"; done
+      - name: Clippy, warnings as errors
+        run: cargo clippy --locked ${{ matrix.set }} --all-targets -- -D warnings
+
+  static:
+    name: Static build (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - x86_64-unknown-linux-musl
+          - aarch64-unknown-linux-musl
+    env:
+      # The aarch64 build is linked on an x86_64 runner by the linker the Rust
+      # toolchain ships. The in-kernel programs are compiled for the BPF
+      # target, which is the same on both architectures.
+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install clang and libbpf's headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang libbpf-dev
+      - name: Install Rust and the target
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          rustup target add --toolchain "$RUSTUP_TOOLCHAIN" "${{ matrix.target }}"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.target }}
+      - name: Build with the kernel part
+        run: cargo build --locked --release --features kernel --target "${{ matrix.target }}"
+      - name: Each program is statically linked
+        run: |
+          for program in dbussee dbusdo dbustell dbuskeep dbussee-monitor; do
+            described=$(file "target/${{ matrix.target }}/release/$program")
+            echo "$described"
+            if ! grep -Eq 'static(ally|-pie) linked' <<<"$described"; then
+              echo "::error::$program is not statically linked"
+              exit 1
+            fi
+          done
+      - name: Each program starts
+        # Only the build for the runner's own architecture can be run here.
+        # --version prints and exits: It reaches no bus.
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: |
+          for program in dbussee dbusdo dbustell dbuskeep dbussee-monitor; do
+            "target/${{ matrix.target }}/release/$program" --version
+          done

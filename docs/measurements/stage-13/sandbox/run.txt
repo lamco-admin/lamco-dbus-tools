@@ -1,0 +1,1368 @@
+==  Version: 51.1; Runtime: org.gnome.Platform/x86_64/51;
+== list what applications may reach
+$ dbussee sandbox list
+Flatpak: 2 applications
+  io.lamco.rdp-server                          user    session: filtered, 6 options    system: filtered, 2 options
+  org.gnome.Calculator                         user    session: filtered, 5 options    system: none
+Running: 1 instances
+  2358516867   org.gnome.Calculator                         proxy 3020  connections :1.95
+Snap: 0 profiles, 0 with D-Bus rules
+Firejail: 0 profiles; the session bus filtered in 0, closed in 0, left whole in 0
+(exit 0)
+$ dbussee sandbox show org.gnome.Calculator
+org.gnome.Calculator (user, x86_64/stable), runtime org.gnome.Platform/x86_64/51
+
+Layers, merged in this order:
+  runtime                  /home/user/.local/share/flatpak/runtime/org.gnome.Platform/x86_64/51/active/metadata  (nothing about the buses)
+  application              /home/user/.local/share/flatpak/app/org.gnome.Calculator/x86_64/stable/active/metadata  (nothing about the buses)
+
+The session bus, through the proxy with:
+  --filter
+  --own=org.gnome.Calculator.*
+  --own=org.mpris.MediaPlayer2.org.gnome.Calculator.*
+  --call=org.freedesktop.portal.*=*
+  --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+
+The system bus: None.
+
+Flatpak's own reading (flatpak info --show-permissions) is the same on the buses.
+
+Running: instance 2358516867, application pid 3023
+  proxy 3020 for unix:path=/run/user/1000/bus: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*: the same as read from the files
+  proxy 3020 for unix:path=/run/user/1000/at-spi/bus: --filter --sloppy-names --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerRegistered@/org/a11y/atspi/registry --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerDeregistered@/org/a11y/atspi/registry --call=org.a11y.atspi.Registry=org.a11y.atspi.Socket.Embed@/org/a11y/atspi/accessible/root --call=org.a11y.atspi.Registry=org.a11y.atspi.Socket.Unembed@/org/a11y/atspi/accessible/root --call=org.a11y.atspi.Registry=org.a11y.atspi.Registry.GetRegisteredEvents@/org/a11y/atspi/registry --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.GetKeystrokeListeners@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.GetDeviceEventListeners@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.NotifyListenersSync@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.NotifyListenersAsync@/org/a11y/atspi/registry/deviceeventcontroller --filter --call=org.gnome.Calculator.Sandboxed.*=org.a11y.atspi.Socket.Embedded: a bus the files' reading doesn't cover
+  its connections on the session bus: :1.95
+(exit 0)
+$ dbussee sandbox list --out /var/tmp/uc137/sandbox/out/inventory.json
+Flatpak: 2 applications
+  io.lamco.rdp-server                          user    session: filtered, 6 options    system: filtered, 2 options
+  org.gnome.Calculator                         user    session: filtered, 5 options    system: none
+Running: 1 instances
+  2358516867   org.gnome.Calculator                         proxy 3020  connections :1.95
+Snap: 0 profiles, 0 with D-Bus rules
+Firejail: 0 profiles; the session bus filtered in 0, closed in 0, left whole in 0
+(exit 0)
+== look from inside
+$ flatpak run --command=/var/tmp/lamco/dbussee --filesystem=/var/tmp/lamco org.gnome.Calculator sandbox inside
+Inside Flatpak: org.gnome.Calculator, instance 3373214185
+Running under the security label unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/run/flatpak/bus
+  DBUS_SYSTEM_BUS_ADDRESS=(unset)
+  AT_SPI_BUS_ADDRESS=unix:path=/run/flatpak/at-spi-bus
+  container=flatpak
+  FLATPAK_ID=org.gnome.Calculator
+  SNAP_INSTANCE_NAME=(unset)
+The bus answered, id 8253b55e1f7064808291e46f9a847cfe. It shows 4 well-known names:
+  org.freedesktop.DBus
+  org.freedesktop.portal.Desktop
+  org.freedesktop.portal.Documents
+  org.freedesktop.portal.IBus
+None of the names that amount to leaving a sandbox is shown.
+(exit 0)
+== test a grant
+$ dbusdo sandbox probe --app org.gnome.Calculator
+xdg-dbus-proxy 0.1.9 with: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+384 probes, 77 names mirrored by stand-ins on a private bus. The proxy's own log gives each decision.
+
+384 of 384 calls as the evaluator said:
+  Ping ca.desrt.dconf                                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.a11y.Bus                                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.Flatpak                                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.IBus                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.IBus.Panel.Extension.Gtk3                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.LocalSearch3                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.Notifications                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.PackageKit                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.ScreenSaver                               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.Tracker3.Miner.Files                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.a11y.Manager                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.background.Monitor                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.PermissionStore               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.gnome                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.gtk                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.oo7                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.portal.Desktop                            passed         answered reply
+  Ping org.freedesktop.portal.Documents                          passed         answered reply
+  Ping org.freedesktop.portal.IBus                               passed         answered reply
+  Ping org.freedesktop.secrets                                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.systemd1                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Disks.NotificationMonitor                       hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Identity                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ColorManager                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.DisplayConfig                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.IdleMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.InputCapture                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.InputMapping                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.RemoteDesktop                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ScreenCast                               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ServiceChannel                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.X11                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.OnlineAccounts                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.ScreenSaver                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SessionManager                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.A11ySettings                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Color                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Datetime                         hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Housekeeping                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Keyboard                         hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.MediaKeys                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Power                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.PrintNotifications               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Rfkill                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.ScreensaverProxy                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Sharing                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Smartcard                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Sound                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.UsbProtection                    hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Wwan                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.XSettings                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell                                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.AudioDeviceSelection                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Brightness                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.CalendarServer                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Introspect                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Notifications                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.ScreenShield                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Screenshot                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Wacom.PadOsd                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Software                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.AddressBook10              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.Calendar8                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.Sources5                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.keyring.SystemPrompter                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.MountOperationHandler                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.Notifications                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.Settings                                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.AfcVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.Daemon                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.GPhoto2VolumeMonitor                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.GoaVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.MTPVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.Metadata                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.UDisks2VolumeMonitor                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.pipewire.Telephony                                    hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.pulseaudio.Server                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.0                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.1                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.10                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.11                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.12                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.13                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.14                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.15                                                     passed         answered reply
+  Ping :1.16                                                     passed         answered reply
+  Ping :1.17                                                     passed         answered reply
+  Ping :1.18                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.19                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.2                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.20                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.21                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.22                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.23                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.24                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.25                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.26                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.27                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.28                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.29                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.3                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.30                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.31                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.32                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.33                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.34                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.35                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.36                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.37                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.38                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.39                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.4                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.40                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.41                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.42                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.43                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.44                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.45                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.46                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.47                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.48                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.49                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.5                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.50                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.51                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.52                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.6                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.7                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.8                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.9                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping a unique name nobody has                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner ca.desrt.dconf                                    made up        answered false
+  GetNameOwner ca.desrt.dconf                                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID ca.desrt.dconf                      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner io.lamco.DbusTools.Probe.NotGranted               made up        answered false
+  GetNameOwner io.lamco.DbusTools.Probe.NotGranted               made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID io.lamco.DbusTools.Probe.NotGranted hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.a11y.Bus                                      made up        answered false
+  GetNameOwner org.a11y.Bus                                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.a11y.Bus                        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.Flatpak                           made up        answered false
+  GetNameOwner org.freedesktop.Flatpak                           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.Flatpak             hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.IBus                              made up        answered false
+  GetNameOwner org.freedesktop.IBus                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.IBus                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.IBus.Panel.Extension.Gtk3         made up        answered false
+  GetNameOwner org.freedesktop.IBus.Panel.Extension.Gtk3         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.IBus.Panel.Extension.Gtk3 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.LocalSearch3                      made up        answered false
+  GetNameOwner org.freedesktop.LocalSearch3                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.LocalSearch3        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.Notifications                     made up        answered false
+  GetNameOwner org.freedesktop.Notifications                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.Notifications       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.PackageKit                        made up        answered false
+  GetNameOwner org.freedesktop.PackageKit                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.PackageKit          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.ScreenSaver                       made up        answered false
+  GetNameOwner org.freedesktop.ScreenSaver                       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.ScreenSaver         hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.Tracker3.Miner.Files              made up        answered false
+  GetNameOwner org.freedesktop.Tracker3.Miner.Files              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.Tracker3.Miner.Files hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.a11y.Manager                      made up        answered false
+  GetNameOwner org.freedesktop.a11y.Manager                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.a11y.Manager        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.background.Monitor                made up        answered false
+  GetNameOwner org.freedesktop.background.Monitor                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.background.Monitor  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.PermissionStore       made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.PermissionStore       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.PermissionStore hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.gnome         made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.gnome         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.gnome hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.gtk           made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.gtk           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.gtk hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.oo7           made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.oo7           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.oo7 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.portal                            passed         answered false
+  GetNameOwner org.freedesktop.portal                            passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.portal              passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner org.freedesktop.portal.Desktop                    passed         answered true
+  GetNameOwner org.freedesktop.portal.Desktop                    passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.portal.Desktop      passed         answered reply
+  NameHasOwner org.freedesktop.portal.Documents                  passed         answered true
+  GetNameOwner org.freedesktop.portal.Documents                  passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.portal.Documents    passed         answered reply
+  NameHasOwner org.freedesktop.portal.IBus                       passed         answered true
+  GetNameOwner org.freedesktop.portal.IBus                       passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.portal.IBus         passed         answered reply
+  NameHasOwner org.freedesktop.secrets                           made up        answered false
+  GetNameOwner org.freedesktop.secrets                           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.secrets             hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.systemd1                          made up        answered false
+  GetNameOwner org.freedesktop.systemd1                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.systemd1            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Calculator                              passed         answered false
+  GetNameOwner org.gnome.Calculator                              passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Calculator                passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner org.gnome.Disks.NotificationMonitor               made up        answered false
+  GetNameOwner org.gnome.Disks.NotificationMonitor               made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Disks.NotificationMonitor hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Identity                                made up        answered false
+  GetNameOwner org.gnome.Identity                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Identity                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ColorManager                     made up        answered false
+  GetNameOwner org.gnome.Mutter.ColorManager                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ColorManager       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.DisplayConfig                    made up        answered false
+  GetNameOwner org.gnome.Mutter.DisplayConfig                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.DisplayConfig      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.IdleMonitor                      made up        answered false
+  GetNameOwner org.gnome.Mutter.IdleMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.IdleMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.InputCapture                     made up        answered false
+  GetNameOwner org.gnome.Mutter.InputCapture                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.InputCapture       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.InputMapping                     made up        answered false
+  GetNameOwner org.gnome.Mutter.InputMapping                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.InputMapping       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.RemoteDesktop                    made up        answered false
+  GetNameOwner org.gnome.Mutter.RemoteDesktop                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.RemoteDesktop      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ScreenCast                       made up        answered false
+  GetNameOwner org.gnome.Mutter.ScreenCast                       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ScreenCast         hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ServiceChannel                   made up        answered false
+  GetNameOwner org.gnome.Mutter.ServiceChannel                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ServiceChannel     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.X11                              made up        answered false
+  GetNameOwner org.gnome.Mutter.X11                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.X11                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.OnlineAccounts                          made up        answered false
+  GetNameOwner org.gnome.OnlineAccounts                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.OnlineAccounts            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.ScreenSaver                             made up        answered false
+  GetNameOwner org.gnome.ScreenSaver                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.ScreenSaver               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SessionManager                          made up        answered false
+  GetNameOwner org.gnome.SessionManager                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SessionManager            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.A11ySettings             made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.A11ySettings             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.A11ySettings hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Color                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Color                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Color      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Datetime                 made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Datetime                 made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Datetime   hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Housekeeping             made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Housekeeping             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Housekeeping hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Keyboard                 made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Keyboard                 made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Keyboard   hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.MediaKeys                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.MediaKeys                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.MediaKeys  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Power                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Power                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Power      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.PrintNotifications       made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.PrintNotifications       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.PrintNotifications hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Rfkill                   made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Rfkill                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Rfkill     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.ScreensaverProxy         made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.ScreensaverProxy         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.ScreensaverProxy hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Sharing                  made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Sharing                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Sharing    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Smartcard                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Smartcard                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Smartcard  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Sound                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Sound                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Sound      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.UsbProtection            made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.UsbProtection            made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.UsbProtection hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Wwan                     made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Wwan                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Wwan       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.XSettings                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.XSettings                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.XSettings  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell                                   made up        answered false
+  GetNameOwner org.gnome.Shell                                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell                     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.AudioDeviceSelection              made up        answered false
+  GetNameOwner org.gnome.Shell.AudioDeviceSelection              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.AudioDeviceSelection hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Brightness                        made up        answered false
+  GetNameOwner org.gnome.Shell.Brightness                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Brightness          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.CalendarServer                    made up        answered false
+  GetNameOwner org.gnome.Shell.CalendarServer                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.CalendarServer      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Introspect                        made up        answered false
+  GetNameOwner org.gnome.Shell.Introspect                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Introspect          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Notifications                     made up        answered false
+  GetNameOwner org.gnome.Shell.Notifications                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Notifications       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.ScreenShield                      made up        answered false
+  GetNameOwner org.gnome.Shell.ScreenShield                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.ScreenShield        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Screenshot                        made up        answered false
+  GetNameOwner org.gnome.Shell.Screenshot                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Screenshot          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Wacom.PadOsd                      made up        answered false
+  GetNameOwner org.gnome.Shell.Wacom.PadOsd                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Wacom.PadOsd        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Software                                made up        answered false
+  GetNameOwner org.gnome.Software                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Software                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.AddressBook10      made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.AddressBook10      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.AddressBook10 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.Calendar8          made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.Calendar8          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.Calendar8 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.Sources5           made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.Sources5           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.Sources5 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.keyring.SystemPrompter                  made up        answered false
+  GetNameOwner org.gnome.keyring.SystemPrompter                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.keyring.SystemPrompter    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.MountOperationHandler                     made up        answered false
+  GetNameOwner org.gtk.MountOperationHandler                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.MountOperationHandler       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.Notifications                             made up        answered false
+  GetNameOwner org.gtk.Notifications                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.Notifications               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.Settings                                  made up        answered false
+  GetNameOwner org.gtk.Settings                                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.Settings                    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.AfcVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.AfcVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.AfcVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.Daemon                                made up        answered false
+  GetNameOwner org.gtk.vfs.Daemon                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.Daemon                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.GPhoto2VolumeMonitor                  made up        answered false
+  GetNameOwner org.gtk.vfs.GPhoto2VolumeMonitor                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.GPhoto2VolumeMonitor    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.GoaVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.GoaVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.GoaVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.MTPVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.MTPVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.MTPVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.Metadata                              made up        answered false
+  GetNameOwner org.gtk.vfs.Metadata                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.Metadata                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.UDisks2VolumeMonitor                  made up        answered false
+  GetNameOwner org.gtk.vfs.UDisks2VolumeMonitor                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.UDisks2VolumeMonitor    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.mpris.MediaPlayer2.org.gnome.Calculator       passed         answered false
+  GetNameOwner org.mpris.MediaPlayer2.org.gnome.Calculator       passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.mpris.MediaPlayer2.org.gnome.Calculator passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner org.pipewire.Telephony                            made up        answered false
+  GetNameOwner org.pipewire.Telephony                            made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.pipewire.Telephony              hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.pulseaudio.Server                             made up        answered false
+  GetNameOwner org.pulseaudio.Server                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.pulseaudio.Server               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  RequestName a name not granted                                 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  StartServiceByName a name not granted                          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  AddMatch for signals                                           passed         answered reply
+  AddMatch eavesdrop=true                                        denied         answered org.freedesktop.DBus.Error.AccessDenied
+  AddMatch eavesdrop = 'true', with a space                      denied         answered org.freedesktop.DBus.Error.AccessDenied
+  GetId                                                          passed         answered reply
+  UpdateActivationEnvironment, empty                             denied         answered org.freedesktop.DBus.Error.AccessDenied
+  A bus method that doesn't exist                                denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Ping the bus                                                   denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Introspect the bus                                             passed         answered reply
+
+Names shown: 8 of the bus's, as the evaluator said
+Broadcasts: 0 of 53 reached the client
+
+The proxy's known flaws, by behavior:
+  CVE-2026-34080   fixed      An AddMatch with eavesdrop = 'true', a space before the equals sign, is refused
+  CVE-2026-93676   fixed      A broadcast from a name with only a call rule, on a path and member no broadcast rule names, is filtered
+  CVE-2026-94422   fixed      A method call carrying a reply serial, to a name not granted, isn't passed on as if it were a reply
+
+The evaluator and the proxy agree on every probe.
+(exit 0)
+$ dbusdo sandbox probe --instance 2358516867
+capture written to /var/tmp/uc137/sandbox/out/rec.json
+xdg-dbus-proxy 0.1.9 with: --filter --own=org.gnome.Calculator.* --own=org.mpris.MediaPlayer2.org.gnome.Calculator.* --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+389 probes, 78 names mirrored by stand-ins on a private bus. The proxy's own log gives each decision.
+
+389 of 389 calls as the evaluator said:
+  Ping ca.desrt.dconf                                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.a11y.Bus                                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.Flatpak                                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.IBus                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.IBus.Panel.Extension.Gtk3                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.LocalSearch3                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.Notifications                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.PackageKit                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.ScreenSaver                               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.Tracker3.Miner.Files                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.a11y.Manager                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.background.Monitor                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.PermissionStore               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.gnome                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.gtk                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.oo7                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.portal.Desktop                            passed         answered reply
+  Ping org.freedesktop.portal.Documents                          passed         answered reply
+  Ping org.freedesktop.portal.Flatpak                            passed         answered reply
+  Ping org.freedesktop.portal.IBus                               passed         answered reply
+  Ping org.freedesktop.secrets                                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.systemd1                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Disks.NotificationMonitor                       hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Identity                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ColorManager                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.DisplayConfig                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.IdleMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.InputCapture                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.InputMapping                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.RemoteDesktop                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ScreenCast                               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ServiceChannel                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.X11                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.OnlineAccounts                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.ScreenSaver                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SessionManager                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.A11ySettings                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Color                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Datetime                         hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Housekeeping                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Keyboard                         hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.MediaKeys                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Power                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.PrintNotifications               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Rfkill                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.ScreensaverProxy                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Sharing                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Smartcard                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Sound                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.UsbProtection                    hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Wwan                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.XSettings                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell                                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.AudioDeviceSelection                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Brightness                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.CalendarServer                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Introspect                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Notifications                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.ScreenShield                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Screenshot                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Wacom.PadOsd                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Software                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.AddressBook10              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.Calendar8                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.Sources5                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.keyring.SystemPrompter                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.MountOperationHandler                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.Notifications                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.Settings                                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.AfcVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.Daemon                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.GPhoto2VolumeMonitor                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.GoaVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.MTPVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.Metadata                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.UDisks2VolumeMonitor                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.pipewire.Telephony                                    hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.pulseaudio.Server                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.0                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.1                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.10                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.11                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.12                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.13                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.14                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.15                                                     passed         answered reply
+  Ping :1.16                                                     passed         answered reply
+  Ping :1.17                                                     passed         answered reply
+  Ping :1.18                                                     passed         answered reply
+  Ping :1.19                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.2                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.20                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.21                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.22                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.23                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.24                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.25                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.26                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.27                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.28                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.29                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.3                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.30                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.31                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.32                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.33                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.34                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.35                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.36                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.37                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.38                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.39                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.4                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.40                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.41                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.42                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.43                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.44                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.45                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.46                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.47                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.48                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.49                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.5                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.50                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.51                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.52                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.53                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.6                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.7                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.8                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.9                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping a unique name nobody has                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner ca.desrt.dconf                                    made up        answered false
+  GetNameOwner ca.desrt.dconf                                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID ca.desrt.dconf                      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner io.lamco.DbusTools.Probe.NotGranted               made up        answered false
+  GetNameOwner io.lamco.DbusTools.Probe.NotGranted               made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID io.lamco.DbusTools.Probe.NotGranted hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.a11y.Bus                                      made up        answered false
+  GetNameOwner org.a11y.Bus                                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.a11y.Bus                        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.Flatpak                           made up        answered false
+  GetNameOwner org.freedesktop.Flatpak                           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.Flatpak             hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.IBus                              made up        answered false
+  GetNameOwner org.freedesktop.IBus                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.IBus                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.IBus.Panel.Extension.Gtk3         made up        answered false
+  GetNameOwner org.freedesktop.IBus.Panel.Extension.Gtk3         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.IBus.Panel.Extension.Gtk3 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.LocalSearch3                      made up        answered false
+  GetNameOwner org.freedesktop.LocalSearch3                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.LocalSearch3        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.Notifications                     made up        answered false
+  GetNameOwner org.freedesktop.Notifications                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.Notifications       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.PackageKit                        made up        answered false
+  GetNameOwner org.freedesktop.PackageKit                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.PackageKit          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.ScreenSaver                       made up        answered false
+  GetNameOwner org.freedesktop.ScreenSaver                       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.ScreenSaver         hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.Tracker3.Miner.Files              made up        answered false
+  GetNameOwner org.freedesktop.Tracker3.Miner.Files              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.Tracker3.Miner.Files hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.a11y.Manager                      made up        answered false
+  GetNameOwner org.freedesktop.a11y.Manager                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.a11y.Manager        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.background.Monitor                made up        answered false
+  GetNameOwner org.freedesktop.background.Monitor                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.background.Monitor  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.PermissionStore       made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.PermissionStore       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.PermissionStore hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.gnome         made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.gnome         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.gnome hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.gtk           made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.gtk           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.gtk hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.oo7           made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.oo7           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.oo7 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.portal                            passed         answered false
+  GetNameOwner org.freedesktop.portal                            passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.portal              passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner org.freedesktop.portal.Desktop                    passed         answered true
+  GetNameOwner org.freedesktop.portal.Desktop                    passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.portal.Desktop      passed         answered reply
+  NameHasOwner org.freedesktop.portal.Documents                  passed         answered true
+  GetNameOwner org.freedesktop.portal.Documents                  passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.portal.Documents    passed         answered reply
+  NameHasOwner org.freedesktop.portal.Flatpak                    passed         answered true
+  GetNameOwner org.freedesktop.portal.Flatpak                    passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.portal.Flatpak      passed         answered reply
+  NameHasOwner org.freedesktop.portal.IBus                       passed         answered true
+  GetNameOwner org.freedesktop.portal.IBus                       passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.portal.IBus         passed         answered reply
+  NameHasOwner org.freedesktop.secrets                           made up        answered false
+  GetNameOwner org.freedesktop.secrets                           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.secrets             hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.systemd1                          made up        answered false
+  GetNameOwner org.freedesktop.systemd1                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.systemd1            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Calculator                              passed         answered false
+  GetNameOwner org.gnome.Calculator                              passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Calculator                passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner org.gnome.Disks.NotificationMonitor               made up        answered false
+  GetNameOwner org.gnome.Disks.NotificationMonitor               made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Disks.NotificationMonitor hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Identity                                made up        answered false
+  GetNameOwner org.gnome.Identity                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Identity                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ColorManager                     made up        answered false
+  GetNameOwner org.gnome.Mutter.ColorManager                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ColorManager       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.DisplayConfig                    made up        answered false
+  GetNameOwner org.gnome.Mutter.DisplayConfig                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.DisplayConfig      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.IdleMonitor                      made up        answered false
+  GetNameOwner org.gnome.Mutter.IdleMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.IdleMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.InputCapture                     made up        answered false
+  GetNameOwner org.gnome.Mutter.InputCapture                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.InputCapture       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.InputMapping                     made up        answered false
+  GetNameOwner org.gnome.Mutter.InputMapping                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.InputMapping       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.RemoteDesktop                    made up        answered false
+  GetNameOwner org.gnome.Mutter.RemoteDesktop                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.RemoteDesktop      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ScreenCast                       made up        answered false
+  GetNameOwner org.gnome.Mutter.ScreenCast                       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ScreenCast         hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ServiceChannel                   made up        answered false
+  GetNameOwner org.gnome.Mutter.ServiceChannel                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ServiceChannel     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.X11                              made up        answered false
+  GetNameOwner org.gnome.Mutter.X11                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.X11                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.OnlineAccounts                          made up        answered false
+  GetNameOwner org.gnome.OnlineAccounts                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.OnlineAccounts            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.ScreenSaver                             made up        answered false
+  GetNameOwner org.gnome.ScreenSaver                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.ScreenSaver               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SessionManager                          made up        answered false
+  GetNameOwner org.gnome.SessionManager                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SessionManager            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.A11ySettings             made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.A11ySettings             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.A11ySettings hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Color                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Color                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Color      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Datetime                 made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Datetime                 made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Datetime   hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Housekeeping             made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Housekeeping             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Housekeeping hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Keyboard                 made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Keyboard                 made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Keyboard   hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.MediaKeys                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.MediaKeys                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.MediaKeys  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Power                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Power                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Power      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.PrintNotifications       made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.PrintNotifications       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.PrintNotifications hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Rfkill                   made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Rfkill                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Rfkill     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.ScreensaverProxy         made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.ScreensaverProxy         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.ScreensaverProxy hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Sharing                  made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Sharing                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Sharing    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Smartcard                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Smartcard                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Smartcard  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Sound                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Sound                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Sound      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.UsbProtection            made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.UsbProtection            made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.UsbProtection hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Wwan                     made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Wwan                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Wwan       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.XSettings                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.XSettings                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.XSettings  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell                                   made up        answered false
+  GetNameOwner org.gnome.Shell                                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell                     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.AudioDeviceSelection              made up        answered false
+  GetNameOwner org.gnome.Shell.AudioDeviceSelection              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.AudioDeviceSelection hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Brightness                        made up        answered false
+  GetNameOwner org.gnome.Shell.Brightness                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Brightness          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.CalendarServer                    made up        answered false
+  GetNameOwner org.gnome.Shell.CalendarServer                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.CalendarServer      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Introspect                        made up        answered false
+  GetNameOwner org.gnome.Shell.Introspect                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Introspect          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Notifications                     made up        answered false
+  GetNameOwner org.gnome.Shell.Notifications                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Notifications       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.ScreenShield                      made up        answered false
+  GetNameOwner org.gnome.Shell.ScreenShield                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.ScreenShield        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Screenshot                        made up        answered false
+  GetNameOwner org.gnome.Shell.Screenshot                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Screenshot          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Wacom.PadOsd                      made up        answered false
+  GetNameOwner org.gnome.Shell.Wacom.PadOsd                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Wacom.PadOsd        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Software                                made up        answered false
+  GetNameOwner org.gnome.Software                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Software                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.AddressBook10      made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.AddressBook10      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.AddressBook10 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.Calendar8          made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.Calendar8          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.Calendar8 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.Sources5           made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.Sources5           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.Sources5 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.keyring.SystemPrompter                  made up        answered false
+  GetNameOwner org.gnome.keyring.SystemPrompter                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.keyring.SystemPrompter    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.MountOperationHandler                     made up        answered false
+  GetNameOwner org.gtk.MountOperationHandler                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.MountOperationHandler       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.Notifications                             made up        answered false
+  GetNameOwner org.gtk.Notifications                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.Notifications               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.Settings                                  made up        answered false
+  GetNameOwner org.gtk.Settings                                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.Settings                    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.AfcVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.AfcVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.AfcVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.Daemon                                made up        answered false
+  GetNameOwner org.gtk.vfs.Daemon                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.Daemon                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.GPhoto2VolumeMonitor                  made up        answered false
+  GetNameOwner org.gtk.vfs.GPhoto2VolumeMonitor                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.GPhoto2VolumeMonitor    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.GoaVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.GoaVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.GoaVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.MTPVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.MTPVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.MTPVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.Metadata                              made up        answered false
+  GetNameOwner org.gtk.vfs.Metadata                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.Metadata                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.UDisks2VolumeMonitor                  made up        answered false
+  GetNameOwner org.gtk.vfs.UDisks2VolumeMonitor                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.UDisks2VolumeMonitor    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.mpris.MediaPlayer2.org.gnome.Calculator       passed         answered false
+  GetNameOwner org.mpris.MediaPlayer2.org.gnome.Calculator       passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.mpris.MediaPlayer2.org.gnome.Calculator passed         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  NameHasOwner org.pipewire.Telephony                            made up        answered false
+  GetNameOwner org.pipewire.Telephony                            made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.pipewire.Telephony              hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.pulseaudio.Server                             made up        answered false
+  GetNameOwner org.pulseaudio.Server                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.pulseaudio.Server               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  RequestName a name not granted                                 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  StartServiceByName a name not granted                          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  AddMatch for signals                                           passed         answered reply
+  AddMatch eavesdrop=true                                        denied         answered org.freedesktop.DBus.Error.AccessDenied
+  AddMatch eavesdrop = 'true', with a space                      denied         answered org.freedesktop.DBus.Error.AccessDenied
+  GetId                                                          passed         answered reply
+  UpdateActivationEnvironment, empty                             denied         answered org.freedesktop.DBus.Error.AccessDenied
+  A bus method that doesn't exist                                denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Ping the bus                                                   denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Introspect the bus                                             passed         answered reply
+
+Names shown: 10 of the bus's, as the evaluator said
+Broadcasts: 0 of 54 reached the client
+
+The proxy's known flaws, by behavior:
+  CVE-2026-34080   fixed      An AddMatch with eavesdrop = 'true', a space before the equals sign, is refused
+  CVE-2026-93676   fixed      A broadcast from a name with only a call rule, on a path and member no broadcast rule names, is filtered
+  CVE-2026-94422   fixed      A method call carrying a reply serial, to a name not granted, isn't passed on as if it were a reply
+
+The evaluator and the proxy agree on every probe.
+(exit 0)
+$ dbusdo sandbox probe --filter --talk=org.freedesktop.Notifications --call=org.example.Svc=org.example.Svc.Get@/obj/*
+xdg-dbus-proxy 0.1.9 with: --filter --talk=org.freedesktop.Notifications --call=org.example.Svc=org.example.Svc.Get@/obj/*
+389 probes, 79 names mirrored by stand-ins on a private bus. The proxy's own log gives each decision.
+
+389 of 389 calls as the evaluator said:
+  Ping ca.desrt.dconf                                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.a11y.Bus                                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.example.Svc                                           denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Ping org.freedesktop.Flatpak                                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.IBus                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.IBus.Panel.Extension.Gtk3                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.LocalSearch3                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.Notifications                             passed         answered reply
+  Ping org.freedesktop.PackageKit                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.ScreenSaver                               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.Tracker3.Miner.Files                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.a11y.Manager                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.background.Monitor                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.PermissionStore               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.gnome                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.gtk                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.impl.portal.desktop.oo7                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.portal.Desktop                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.portal.Documents                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.portal.Flatpak                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.portal.IBus                               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.secrets                                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.freedesktop.systemd1                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Disks.NotificationMonitor                       hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Identity                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ColorManager                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.DisplayConfig                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.IdleMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.InputCapture                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.InputMapping                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.RemoteDesktop                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ScreenCast                               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.ServiceChannel                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Mutter.X11                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.OnlineAccounts                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.ScreenSaver                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SessionManager                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.A11ySettings                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Color                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Datetime                         hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Housekeeping                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Keyboard                         hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.MediaKeys                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Power                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.PrintNotifications               hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Rfkill                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.ScreensaverProxy                 hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Sharing                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Smartcard                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Sound                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.UsbProtection                    hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.Wwan                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.SettingsDaemon.XSettings                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell                                           hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.AudioDeviceSelection                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Brightness                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.CalendarServer                            hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Introspect                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Notifications                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.ScreenShield                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Screenshot                                hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Shell.Wacom.PadOsd                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.Software                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.AddressBook10              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.Calendar8                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.evolution.dataserver.Sources5                   hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gnome.keyring.SystemPrompter                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.MountOperationHandler                             hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.Notifications                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.Settings                                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.AfcVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.Daemon                                        hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.GPhoto2VolumeMonitor                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.GoaVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.MTPVolumeMonitor                              hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.Metadata                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.gtk.vfs.UDisks2VolumeMonitor                          hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.pipewire.Telephony                                    hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping org.pulseaudio.Server                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.0                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.1                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.10                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.11                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.12                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.13                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.14                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.15                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.16                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.17                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.18                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.19                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.2                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.20                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.21                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.22                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.23                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.24                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.25                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.26                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.27                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.28                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.29                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.3                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.30                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.31                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.32                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.33                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.34                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.35                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.36                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.37                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.38                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.39                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.4                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.40                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.41                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.42                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.43                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.44                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.45                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.46                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.47                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.48                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.49                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.5                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.50                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.51                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.52                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.53                                                     hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.54                                                     denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Ping :1.6                                                      passed         answered reply
+  Ping :1.7                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.8                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping :1.9                                                      hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  Ping a unique name nobody has                                  hidden         answered org.freedesktop.DBus.Error.NameHasNoOwner
+  org.example.Svc org.example.Svc.Get at /obj, as its rule says  passed         answered reply
+  org.example.Svc org.example.Svc.NotInTheRule at /obj           denied         answered org.freedesktop.DBus.Error.AccessDenied
+  org.example.Svc org.example.Svc.Get at /io/lamco/elsewhere     denied         answered org.freedesktop.DBus.Error.AccessDenied
+  NameHasOwner ca.desrt.dconf                                    made up        answered false
+  GetNameOwner ca.desrt.dconf                                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID ca.desrt.dconf                      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner io.lamco.DbusTools.Probe.NotGranted               made up        answered false
+  GetNameOwner io.lamco.DbusTools.Probe.NotGranted               made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID io.lamco.DbusTools.Probe.NotGranted hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.a11y.Bus                                      made up        answered false
+  GetNameOwner org.a11y.Bus                                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.a11y.Bus                        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.example.Svc                                   passed         answered true
+  GetNameOwner org.example.Svc                                   passed         answered reply
+  GetConnectionUnixProcessID org.example.Svc                     passed         answered reply
+  NameHasOwner org.freedesktop.Flatpak                           made up        answered false
+  GetNameOwner org.freedesktop.Flatpak                           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.Flatpak             hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.IBus                              made up        answered false
+  GetNameOwner org.freedesktop.IBus                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.IBus                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.IBus.Panel.Extension.Gtk3         made up        answered false
+  GetNameOwner org.freedesktop.IBus.Panel.Extension.Gtk3         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.IBus.Panel.Extension.Gtk3 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.LocalSearch3                      made up        answered false
+  GetNameOwner org.freedesktop.LocalSearch3                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.LocalSearch3        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.Notifications                     passed         answered true
+  GetNameOwner org.freedesktop.Notifications                     passed         answered reply
+  GetConnectionUnixProcessID org.freedesktop.Notifications       passed         answered reply
+  NameHasOwner org.freedesktop.PackageKit                        made up        answered false
+  GetNameOwner org.freedesktop.PackageKit                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.PackageKit          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.ScreenSaver                       made up        answered false
+  GetNameOwner org.freedesktop.ScreenSaver                       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.ScreenSaver         hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.Tracker3.Miner.Files              made up        answered false
+  GetNameOwner org.freedesktop.Tracker3.Miner.Files              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.Tracker3.Miner.Files hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.a11y.Manager                      made up        answered false
+  GetNameOwner org.freedesktop.a11y.Manager                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.a11y.Manager        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.background.Monitor                made up        answered false
+  GetNameOwner org.freedesktop.background.Monitor                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.background.Monitor  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.PermissionStore       made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.PermissionStore       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.PermissionStore hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.gnome         made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.gnome         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.gnome hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.gtk           made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.gtk           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.gtk hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.impl.portal.desktop.oo7           made up        answered false
+  GetNameOwner org.freedesktop.impl.portal.desktop.oo7           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.impl.portal.desktop.oo7 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.portal.Desktop                    made up        answered false
+  GetNameOwner org.freedesktop.portal.Desktop                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.portal.Desktop      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.portal.Documents                  made up        answered false
+  GetNameOwner org.freedesktop.portal.Documents                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.portal.Documents    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.portal.Flatpak                    made up        answered false
+  GetNameOwner org.freedesktop.portal.Flatpak                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.portal.Flatpak      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.portal.IBus                       made up        answered false
+  GetNameOwner org.freedesktop.portal.IBus                       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.portal.IBus         hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.secrets                           made up        answered false
+  GetNameOwner org.freedesktop.secrets                           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.secrets             hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.freedesktop.systemd1                          made up        answered false
+  GetNameOwner org.freedesktop.systemd1                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.freedesktop.systemd1            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Disks.NotificationMonitor               made up        answered false
+  GetNameOwner org.gnome.Disks.NotificationMonitor               made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Disks.NotificationMonitor hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Identity                                made up        answered false
+  GetNameOwner org.gnome.Identity                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Identity                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ColorManager                     made up        answered false
+  GetNameOwner org.gnome.Mutter.ColorManager                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ColorManager       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.DisplayConfig                    made up        answered false
+  GetNameOwner org.gnome.Mutter.DisplayConfig                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.DisplayConfig      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.IdleMonitor                      made up        answered false
+  GetNameOwner org.gnome.Mutter.IdleMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.IdleMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.InputCapture                     made up        answered false
+  GetNameOwner org.gnome.Mutter.InputCapture                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.InputCapture       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.InputMapping                     made up        answered false
+  GetNameOwner org.gnome.Mutter.InputMapping                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.InputMapping       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.RemoteDesktop                    made up        answered false
+  GetNameOwner org.gnome.Mutter.RemoteDesktop                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.RemoteDesktop      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ScreenCast                       made up        answered false
+  GetNameOwner org.gnome.Mutter.ScreenCast                       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ScreenCast         hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.ServiceChannel                   made up        answered false
+  GetNameOwner org.gnome.Mutter.ServiceChannel                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.ServiceChannel     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Mutter.X11                              made up        answered false
+  GetNameOwner org.gnome.Mutter.X11                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Mutter.X11                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.OnlineAccounts                          made up        answered false
+  GetNameOwner org.gnome.OnlineAccounts                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.OnlineAccounts            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.ScreenSaver                             made up        answered false
+  GetNameOwner org.gnome.ScreenSaver                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.ScreenSaver               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SessionManager                          made up        answered false
+  GetNameOwner org.gnome.SessionManager                          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SessionManager            hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.A11ySettings             made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.A11ySettings             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.A11ySettings hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Color                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Color                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Color      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Datetime                 made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Datetime                 made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Datetime   hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Housekeeping             made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Housekeeping             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Housekeeping hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Keyboard                 made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Keyboard                 made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Keyboard   hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.MediaKeys                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.MediaKeys                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.MediaKeys  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Power                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Power                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Power      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.PrintNotifications       made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.PrintNotifications       made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.PrintNotifications hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Rfkill                   made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Rfkill                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Rfkill     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.ScreensaverProxy         made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.ScreensaverProxy         made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.ScreensaverProxy hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Sharing                  made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Sharing                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Sharing    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Smartcard                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Smartcard                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Smartcard  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Sound                    made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Sound                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Sound      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.UsbProtection            made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.UsbProtection            made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.UsbProtection hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.Wwan                     made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.Wwan                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.Wwan       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.SettingsDaemon.XSettings                made up        answered false
+  GetNameOwner org.gnome.SettingsDaemon.XSettings                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.SettingsDaemon.XSettings  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell                                   made up        answered false
+  GetNameOwner org.gnome.Shell                                   made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell                     hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.AudioDeviceSelection              made up        answered false
+  GetNameOwner org.gnome.Shell.AudioDeviceSelection              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.AudioDeviceSelection hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Brightness                        made up        answered false
+  GetNameOwner org.gnome.Shell.Brightness                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Brightness          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.CalendarServer                    made up        answered false
+  GetNameOwner org.gnome.Shell.CalendarServer                    made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.CalendarServer      hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Introspect                        made up        answered false
+  GetNameOwner org.gnome.Shell.Introspect                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Introspect          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Notifications                     made up        answered false
+  GetNameOwner org.gnome.Shell.Notifications                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Notifications       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.ScreenShield                      made up        answered false
+  GetNameOwner org.gnome.Shell.ScreenShield                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.ScreenShield        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Screenshot                        made up        answered false
+  GetNameOwner org.gnome.Shell.Screenshot                        made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Screenshot          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Shell.Wacom.PadOsd                      made up        answered false
+  GetNameOwner org.gnome.Shell.Wacom.PadOsd                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Shell.Wacom.PadOsd        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.Software                                made up        answered false
+  GetNameOwner org.gnome.Software                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.Software                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.AddressBook10      made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.AddressBook10      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.AddressBook10 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.Calendar8          made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.Calendar8          made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.Calendar8 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.evolution.dataserver.Sources5           made up        answered false
+  GetNameOwner org.gnome.evolution.dataserver.Sources5           made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.evolution.dataserver.Sources5 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gnome.keyring.SystemPrompter                  made up        answered false
+  GetNameOwner org.gnome.keyring.SystemPrompter                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gnome.keyring.SystemPrompter    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.MountOperationHandler                     made up        answered false
+  GetNameOwner org.gtk.MountOperationHandler                     made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.MountOperationHandler       hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.Notifications                             made up        answered false
+  GetNameOwner org.gtk.Notifications                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.Notifications               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.Settings                                  made up        answered false
+  GetNameOwner org.gtk.Settings                                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.Settings                    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.AfcVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.AfcVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.AfcVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.Daemon                                made up        answered false
+  GetNameOwner org.gtk.vfs.Daemon                                made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.Daemon                  hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.GPhoto2VolumeMonitor                  made up        answered false
+  GetNameOwner org.gtk.vfs.GPhoto2VolumeMonitor                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.GPhoto2VolumeMonitor    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.GoaVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.GoaVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.GoaVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.MTPVolumeMonitor                      made up        answered false
+  GetNameOwner org.gtk.vfs.MTPVolumeMonitor                      made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.MTPVolumeMonitor        hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.Metadata                              made up        answered false
+  GetNameOwner org.gtk.vfs.Metadata                              made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.Metadata                hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.gtk.vfs.UDisks2VolumeMonitor                  made up        answered false
+  GetNameOwner org.gtk.vfs.UDisks2VolumeMonitor                  made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.gtk.vfs.UDisks2VolumeMonitor    hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.pipewire.Telephony                            made up        answered false
+  GetNameOwner org.pipewire.Telephony                            made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.pipewire.Telephony              hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  NameHasOwner org.pulseaudio.Server                             made up        answered false
+  GetNameOwner org.pulseaudio.Server                             made up        answered org.freedesktop.DBus.Error.NameHasNoOwner
+  GetConnectionUnixProcessID org.pulseaudio.Server               hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  RequestName a name not granted                                 hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  StartServiceByName org.freedesktop.Notifications               passed         answered org.freedesktop.DBus.Error.ServiceUnknown
+  StartServiceByName a name not granted                          hidden         answered org.freedesktop.DBus.Error.ServiceUnknown
+  AddMatch for signals                                           passed         answered reply
+  AddMatch eavesdrop=true                                        denied         answered org.freedesktop.DBus.Error.AccessDenied
+  AddMatch eavesdrop = 'true', with a space                      denied         answered org.freedesktop.DBus.Error.AccessDenied
+  GetId                                                          passed         answered reply
+  UpdateActivationEnvironment, empty                             denied         answered org.freedesktop.DBus.Error.AccessDenied
+  A bus method that doesn't exist                                denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Ping the bus                                                   denied         answered org.freedesktop.DBus.Error.AccessDenied
+  Introspect the bus                                             passed         answered reply
+
+Names shown: 6 of the bus's, as the evaluator said
+Broadcasts: 1 of 55 reached the client
+
+The proxy's known flaws, by behavior:
+  CVE-2026-34080   fixed      An AddMatch with eavesdrop = 'true', a space before the equals sign, is refused
+  CVE-2026-93676   fixed      A broadcast from a name with only a call rule, on a path and member no broadcast rule names, is filtered
+  CVE-2026-94422   fixed      A method call carrying a reply serial, to a name not granted, isn't passed on as if it were a reply
+
+The evaluator and the proxy agree on every probe.
+(exit 0)
+$ dbustell sandbox /var/tmp/uc137/sandbox/out/inventory.json --traffic /var/tmp/uc137/sandbox/out/rec.json
+No sandbox findings.
+
+org.gnome.Calculator (instance 2358516867), connections :1.95:
+      16 calls to :1.57 (org.freedesktop.portal.Desktop)
+      32 calls to org.freedesktop.DBus
+       1 calls to org.freedesktop.portal.Flatpak
+(exit 0)
+== stopped dbus-:1.20-org.a11y.atspi.Registry@0.service, started by the run
+== stopped dbus-:1.2-org.gnome.Identity@0.service, started by the run
+== stopped dbus-:1.2-org.gnome.OnlineAccounts@0.service, started by the run
+== stopped dbus-:1.2-org.gnome.ScreenSaver@0.service, started by the run
+== stopped dbus-:1.2-org.gnome.Shell.CalendarServer@0.service, started by the run
+== stopped dbus-:1.2-org.gnome.Shell.Notifications@0.service, started by the run
+== stopped dconf.service, started by the run
+== stopped evolution-addressbook-factory.service, started by the run
+== stopped evolution-calendar-factory.service, started by the run
+== stopped evolution-source-registry.service, started by the run
+== stopped flatpak-portal.service, started by the run
+== stopped flatpak-session-helper.service, started by the run
+== stopped gnome-software.service, started by the run
+== stopped gvfs-afc-volume-monitor.service, started by the run
+== stopped gvfs-goa-volume-monitor.service, started by the run
+== stopped gvfs-gphoto2-volume-monitor.service, started by the run
+== stopped gvfs-metadata.service, started by the run
+== stopped gvfs-mtp-volume-monitor.service, started by the run
+== stopped gvfs-udisks2-volume-monitor.service, started by the run
+== stopped ibus-portal.service, started by the run
+== stopped localsearch-3.service, started by the run
+== stopped oo7-portal.service, started by the run
+== stopped org.freedesktop.IBus.session.GNOME.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.A11ySettings.service: Operation refused, unit org.gnome.SettingsDaemon.A11ySettings.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.A11ySettings.service' for details.
+== stopped org.gnome.SettingsDaemon.A11ySettings.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Color.service: Operation refused, unit org.gnome.SettingsDaemon.Color.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Color.service' for details.
+== stopped org.gnome.SettingsDaemon.Color.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Datetime.service: Operation refused, unit org.gnome.SettingsDaemon.Datetime.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Datetime.service' for details.
+== stopped org.gnome.SettingsDaemon.Datetime.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Housekeeping.service: Operation refused, unit org.gnome.SettingsDaemon.Housekeeping.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Housekeeping.service' for details.
+== stopped org.gnome.SettingsDaemon.Housekeeping.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Keyboard.service: Operation refused, unit org.gnome.SettingsDaemon.Keyboard.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Keyboard.service' for details.
+== stopped org.gnome.SettingsDaemon.Keyboard.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.MediaKeys.service: Operation refused, unit org.gnome.SettingsDaemon.MediaKeys.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.MediaKeys.service' for details.
+== stopped org.gnome.SettingsDaemon.MediaKeys.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Power.service: Operation refused, unit org.gnome.SettingsDaemon.Power.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Power.service' for details.
+== stopped org.gnome.SettingsDaemon.Power.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.PrintNotifications.service: Operation refused, unit org.gnome.SettingsDaemon.PrintNotifications.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.PrintNotifications.service' for details.
+== stopped org.gnome.SettingsDaemon.PrintNotifications.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Rfkill.service: Operation refused, unit org.gnome.SettingsDaemon.Rfkill.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Rfkill.service' for details.
+== stopped org.gnome.SettingsDaemon.Rfkill.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.ScreensaverProxy.service: Operation refused, unit org.gnome.SettingsDaemon.ScreensaverProxy.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.ScreensaverProxy.service' for details.
+== stopped org.gnome.SettingsDaemon.ScreensaverProxy.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Sharing.service: Operation refused, unit org.gnome.SettingsDaemon.Sharing.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Sharing.service' for details.
+== stopped org.gnome.SettingsDaemon.Sharing.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Smartcard.service: Operation refused, unit org.gnome.SettingsDaemon.Smartcard.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Smartcard.service' for details.
+== stopped org.gnome.SettingsDaemon.Smartcard.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Sound.service: Operation refused, unit org.gnome.SettingsDaemon.Sound.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Sound.service' for details.
+== stopped org.gnome.SettingsDaemon.Sound.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.UsbProtection.service: Operation refused, unit org.gnome.SettingsDaemon.UsbProtection.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.UsbProtection.service' for details.
+== stopped org.gnome.SettingsDaemon.UsbProtection.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.Wwan.service: Operation refused, unit org.gnome.SettingsDaemon.Wwan.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.Wwan.service' for details.
+== stopped org.gnome.SettingsDaemon.Wwan.service, started by the run
+Failed to stop org.gnome.SettingsDaemon.XSettings.service: Operation refused, unit org.gnome.SettingsDaemon.XSettings.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.SettingsDaemon.XSettings.service' for details.
+== stopped org.gnome.SettingsDaemon.XSettings.service, started by the run
+Failed to stop org.gnome.Shell@user.service: Operation refused, unit org.gnome.Shell@user.service may be requested by dependency only (it is configured to refuse manual start/stop).
+See user logs and 'systemctl --user status org.gnome.Shell@user.service' for details.
+== stopped org.gnome.Shell@user.service, started by the run
+Stopping 'pipewire-pulse.service', but its triggering units are still active:
+pipewire-pulse.socket
+== stopped pipewire-pulse.service, started by the run
+== stopped spice-vdagent.service, started by the run
+== stopped xdg-desktop-portal-gnome.service, started by the run
+== stopped xdg-desktop-portal-gtk.service, started by the run
+== stopped xdg-desktop-portal.service, started by the run
+== stopped xdg-document-portal.service, started by the run
+== stopped xdg-permission-store.service, started by the run
+== removed org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra, added by the run
+== removed org.gnome.Platform.Locale/x86_64/51, added by the run
+== removed org.gnome.Platform/x86_64/51, added by the run
+== flatpak list as before: yes
+== user services as before: NO

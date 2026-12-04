@@ -1,0 +1,14 @@
+<node>
+  <interface name="com.example.Catalog">
+    <method name="Find"><arg name="name" type="s" direction="in"/><arg name="id" type="u" direction="out"/></method>
+    <method name="Forget"><arg name="id" type="u" direction="in"/>
+      <annotation name="org.freedesktop.DBus.Method.NoReply" value="true"/>
+    </method>
+    <property name="Count" type="x" access="read"/>
+    <property name="Mode" type="s" access="read"/>
+    <property name="Shelf" type="s" access="read">
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="false"/>
+    </property>
+  </interface>
+  <node name="shelf1"/>
+</node>

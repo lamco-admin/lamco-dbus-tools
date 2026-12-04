@@ -1,0 +1,178 @@
+==== Your first recording
+== 2
+$ dbussee bus
+Bus (session): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Id: 875c04d76488595a99bbe9bdb84f33c9
+Process: pid 911, /usr/bin/dbus-broker-launch
+Features the bus lists: SELinux
+Statistics: answered
+Names that can be started: 89
+(exit 0)
+(names exit 0)
+NAME                                          OWNER         PID     UID  PROCESS           UNIT
+org.freedesktop.Notifications                 :1.28        1189    1000  gjs               dbus-:1.2-org.gnome.Shell.Notifications@0.service
+== 3
+$ notify-send Hello from my first recording
+(exit 0)
+(record exit 0)
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='org.freedesktop.Notifications'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+capture written to notify.json
+68 messages recorded. Stopped: the duration ran out.
+== 4
+$ dbustell health notify.json
+Bus (session): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 79 well-known, 74 connections, 89 names that can be started
+Instrument: 240 questions, all to the bus itself and none able to start a service
+Traffic: 68 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 2 notices
+
+BUS-004 (notice): dbus-broker took messages to anyone for a rule naming a destination
+    destination='org.freedesktop.Notifications': dbus-broker never applies a rule's destination, so each took every message the rest of it takes, sent to anyone. --service NAME is sender='NAME' or destination='NAME', so it takes everything here. With dbuskeep keeping the bus, --rules-as-specified has the service apply destination as the specification says.
+NAME-004 (notice): A name was lost and not retaken
+    2 names had an owner and had none at the end: org.gnome.Epiphany.WebAppProvider and org.gnome.Settings.GlobalShortcutsProvider.
+    Records: 227, 171
+(exit 0)
+{"type":"signal","sender":"org.freedesktop.DBus","destination":":1.91","member":"NameAcquired"}
+{"type":"signal","sender":"org.freedesktop.DBus","destination":":1.91","member":"NameLost"}
+{"type":"method_call","sender":":1.79","destination":"org.freedesktop.DBus","member":"ReleaseName"}
+{"type":"signal","sender":"org.freedesktop.DBus","destination":":1.79","member":"NameLost"}
+{"type":"signal","sender":"org.freedesktop.DBus","destination":":1.79","member":"NameLost"}
+{"type":"method_call","sender":":1.54","destination":"org.freedesktop.DBus","member":"AddMatch"}
+{"type":"method_call","sender":":1.54","destination":"org.freedesktop.DBus","member":"GetNameOwner"}
+{"type":"method_call","sender":":1.54","destination":"org.freedesktop.DBus","member":"GetNameOwner"}
+{"type":"method_call","sender":":1.54","destination":"org.freedesktop.DBus","member":"RemoveMatch"}
+{"type":"method_call","sender":":1.54","destination":"org.gtk.Notifications","member":"RemoveNotification"}
+{"type":"method_call","sender":":1.92","destination":"org.freedesktop.DBus","member":"Hello"}
+{"type":"signal","sender":"org.freedesktop.DBus","destination":":1.92","member":"NameAcquired"}
+{"type":"method_call","sender":":1.92","destination":"org.freedesktop.DBus","member":"AddMatch"}
+{"type":"method_call","sender":":1.92","destination":"org.freedesktop.DBus","member":"GetNameOwner"}
+{"type":"method_call","sender":":1.92","destination":"org.freedesktop.DBus","member":"AddMatch"}
+{"type":"method_call","sender":":1.92","destination":"org.freedesktop.DBus","member":"StartServiceByName"}
+{"type":"method_call","sender":":1.92","destination":"org.freedesktop.DBus","member":"GetNameOwner"}
+{"type":"method_call","sender":":1.92","destination":":1.28","member":"GetServerInformation"}
+{"type":"method_call","sender":":1.28","destination":":1.17","member":"GetServerInformation"}
+{"type":"method_call","sender":":1.28","destination":"org.freedesktop.DBus","member":"AddMatch"}
+{"type":"method_call","sender":":1.28","destination":"org.freedesktop.DBus","member":"GetNameOwner"}
+{"type":"method_call","sender":":1.92","destination":":1.28","member":"GetServerInformation"}
+{"type":"method_call","sender":":1.28","destination":":1.17","member":"GetServerInformation"}
+{"type":"method_call","sender":":1.92","destination":":1.28","member":"Notify"}
+{"type":"method_call","sender":":1.28","destination":"org.freedesktop.DBus","member":"GetConnectionUnixProcessID"}
+{"type":"method_call","sender":":1.28","destination":":1.17","member":"Notify"}
+{"type":"method_call","sender":":1.17","destination":"org.freedesktop.DBus","member":"AddMatch"}
+{"type":"method_call","sender":":1.17","destination":"org.freedesktop.DBus","member":"GetNameOwner"}
+{"type":"signal","sender":"org.freedesktop.DBus","destination":":1.92","member":"NameLost"}
+{"type":"method_call","sender":":1.28","destination":"org.freedesktop.DBus","member":"RemoveMatch"}
+{"type":"signal","sender":"org.freedesktop.DBus","destination":":1.85","member":"NameLost"}
+{"type":"signal","sender":"org.freedesktop.DBus","destination":":1.85","member":"NameLost"}
+text in the file without --bodies decoded: 0
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='org.freedesktop.Notifications'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+capture written to decoded.json
+text in the file with --bodies decoded: 2
+== 5
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='org.freedesktop.Notifications'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+     0.001  return  org.freedesktop.DBus -> :1.97  reply to 237
+     0.001  signal  org.freedesktop.DBus -> :1.97  /org/freedesktop/DBus org.freedesktop.DBus.NameLost(s)
+     1.961  call    :1.98 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.Hello(), serial 1
+     1.961  return  org.freedesktop.DBus -> :1.98  reply to 1
+     1.961  signal  org.freedesktop.DBus -> -  /org/freedesktop/DBus org.freedesktop.DBus.NameOwnerChanged(sss)  [:1.98, , :1.98]
+     1.961  signal  org.freedesktop.DBus -> :1.98  /org/freedesktop/DBus org.freedesktop.DBus.NameAcquired(s)
+     1.962  call    :1.98 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.AddMatch(s), serial 2
+     1.962  return  org.freedesktop.DBus -> :1.98  reply to 2
+     1.962  call    :1.98 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.GetNameOwner(s), serial 3
+     1.962  return  org.freedesktop.DBus -> :1.98  reply to 3
+     1.962  call    :1.98 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.AddMatch(s), serial 4
+     1.962  return  org.freedesktop.DBus -> :1.98  reply to 4
+     1.962  call    :1.98 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.StartServiceByName(su), serial 5  [org.freedesktop.Notifications, 0]
+     1.962  error   org.freedesktop.DBus -> :1.98  org.freedesktop.DBus.Error.ServiceUnknown, reply to 5
+     1.962  call    :1.98 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.GetNameOwner(s), serial 6
+     1.962  return  org.freedesktop.DBus -> :1.98  reply to 6
+     1.962  call    :1.98 -> :1.28  /org/freedesktop/Notifications org.freedesktop.Notifications.GetServerInformation(), serial 7
+     1.963  call    :1.28 -> :1.17  /org/freedesktop/Notifications org.freedesktop.Notifications.GetServerInformation(), serial 37
+     1.963  return  :1.17 -> :1.28  reply to 37
+     1.964  return  :1.28 -> :1.98  reply to 7
+     1.964  call    :1.28 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.AddMatch(s), serial 39
+     1.964  return  org.freedesktop.DBus -> :1.28  reply to 39
+     1.964  call    :1.28 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.GetNameOwner(s), serial 40
+     1.964  return  org.freedesktop.DBus -> :1.28  reply to 40
+     1.964  call    :1.98 -> :1.28  /org/freedesktop/Notifications org.freedesktop.Notifications.GetServerInformation(), serial 8
+     1.964  call    :1.28 -> :1.17  /org/freedesktop/Notifications org.freedesktop.Notifications.GetServerInformation(), serial 41
+     1.965  return  :1.17 -> :1.28  reply to 41
+     1.965  return  :1.28 -> :1.98  reply to 8
+     1.966  call    :1.98 -> :1.28  /org/freedesktop/Notifications org.freedesktop.Notifications.Notify(susssasa{sv}i), serial 9
+     1.966  call    :1.28 -> org.freedesktop.DBus  / org.freedesktop.DBus.GetConnectionUnixProcessID(s), serial 43
+     1.966  return  org.freedesktop.DBus -> :1.28  reply to 43
+     1.967  call    :1.28 -> :1.17  /org/freedesktop/Notifications org.freedesktop.Notifications.Notify(susssasa{sv}i), serial 44
+     1.968  call    :1.17 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.AddMatch(s), serial 486
+     1.968  return  org.freedesktop.DBus -> :1.17  reply to 486
+     1.968  call    :1.17 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.GetNameOwner(s), serial 487
+     1.968  return  org.freedesktop.DBus -> :1.17  reply to 487
+     1.972  return  :1.17 -> :1.28  reply to 44
+     1.972  return  :1.28 -> :1.98  reply to 9
+     1.973  signal  org.freedesktop.DBus -> :1.98  /org/freedesktop/DBus org.freedesktop.DBus.NameLost(s)
+     1.973  signal  org.freedesktop.DBus -> -  /org/freedesktop/DBus org.freedesktop.DBus.NameOwnerChanged(sss)  [:1.98, :1.98, ]
+     1.973  call    :1.28 -> org.freedesktop.DBus  /org/freedesktop/DBus org.freedesktop.DBus.RemoveMatch(s), serial 46
+     1.973  return  org.freedesktop.DBus -> :1.28  reply to 46
+42 messages shown. Stopped: it was interrupted (SIGINT or SIGTERM).
+(watch exit 124)
+== 6
+$ busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetNameOwner s no.such.name
+Call failed: The name does not have an owner
+(exit 1)
+(record exit 0)
+capture written to caught.json
+10 messages recorded. Stopped: the ring fired, and the time after it has passed.
+{"mechanism_id":"instrument","member":"monitor","payload":{"map":[["unique_name",{"str":":1.100"}],["rules",{"list":[]}],["queue_messages",{"u64":16384}],["budget_bytes",{"u64":16777216}],["budget_basis",{"str":"16 MiB; the bus's own limit was not read"}],["messages_read",{"u64":10}],["bytes_read",{"u64":1557}],["high_water_bytes",{"u64":597}],["writer_lag_ns",{"u64":232962}],["messages_kept",{"u6
+==== Driving a service
+== 2
+$ dbusdo call org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.GetServerInformation
+[gnome-shell, GNOME, 51.1, 1.2]
+answered in 2.55 ms at the caller
+(exit 0)
+== 3
+$ dbusdo --out acts.json call --repeat 200 org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.GetServerInformation
+200 calls, 200 answered, 0 not with a reply. At the caller: min 811.98 µs, median 911.94 µs, 95th 1.10 ms, 99th 1.33 ms, max 1.76 ms
+(exit 0)
+== 4
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='org.freedesktop.Notifications'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+capture written to rec.json
+$ dbustell timing rec.json --caller acts.json
+200 of the caller's 200 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min 795.45 µs  median    944 µs  95th   1.02 ms  99th   1.47 ms  max   2.67 ms
+  At the bus             min 697.79 µs  median  847.4 µs  95th 918.98 µs  99th   1.38 ms  max   2.53 ms
+  Both trips together    min  33.88 µs  median  90.84 µs  95th 134.05 µs  99th 147.15 µs  max 156.07 µs
+
+At the caller is from sending the call to reading its answer; at the bus, from the bus passing the call on to it passing the answer on, as the recorder saw them, each good to ± 56.66 µs. Both trips together are the first less the second: The call's way to the bus and the answer's way back.
+The distributions agree: At each percentile, minimum to the 95th, the span at the bus is no longer than at the caller, within that. A percentile is judged with at least ten calls above it, so a few late stamps can't decide it: The 99th needs 1,000 calls, these are 200. The maximum is one call, and any error on it is that call's.
+How the trips split between the way out and the way back isn't known better than 53.53 µs: The recorder read some answers that long after the caller did, so its stamps run late by at least that.
+(exit 0)
+== 5
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='org.freedesktop.Notifications'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+$ dbusdo call --repeat 5 org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.GetCapabilities
+5 calls, 5 answered, 0 not with a reply. At the caller: min 1.05 ms, median 1.16 ms, 95th 4.06 ms, 99th 4.06 ms, max 4.06 ms
+(exit 0)
+capture written to raw.json
+$ dbusdo replay raw.json
+5 calls sent again: 5 ended as they did, 0 differently, 0 had no answer.
+5 left out: They went to a unique name of the recording's, which no longer exists.
+(exit 0)
+== 6
+$ dbusdo --out relayed.json relay notify-send Relayed This went through the relay
+Relayed 9 messages to the bus and 10 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 2551, where the program is process 2553. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user and the cgroup, see the program's own. Behind the relay a program is on the bus as uid 1000, whatever user it runs as: One that changes user gets in when its library lets the bus read the socket's credentials, as sd-bus and GLib do, and is refused when it names its own uid, as libdbus does. The bus refused authentication once.
+(exit 0)
+$ dbustell timing relayed.json
+9 calls asked for a reply: 8 replied, 1 answered with an error, 0 had no answer by the end. 0 asked for none.
+Each figure runs from the relay reading the call from the program to the relay reading its answer from the bus: It holds the call's way to the bus, the bus's queueing, the service waking and working, and the answer's way back to the relay. A different figure from a monitor's, never pooled with one. Times are the recorder's arrival times, on CLOCK_MONOTONIC.
+Floor: 51.88 µs, the shortest call the bus answered itself. A figure near it says only that the answer came at once.
+
+All answered calls: 9, min 51.88 µs, median 164.73 µs, 95th 9.36 ms, 99th 9.36 ms, max 9.36 ms
+
+DESTINATION           METHOD                                               CALLS    ERR        MIN     MEDIAN       95TH       99TH        MAX
+:1.28                 org.freedesktop.Notifications.Notify                     1      0    9.36 ms    9.36 ms    9.36 ms    9.36 ms    9.36 ms
+:1.28                 org.freedesktop.Notifications.GetServerInformation       2      0   992.4 µs   992.4 µs    1.69 ms    1.69 ms    1.69 ms
+org.freedesktop.DBus  org.freedesktop.DBus.GetNameOwner                        2      0   51.88 µs   51.88 µs  190.06 µs  190.06 µs  190.06 µs
+org.freedesktop.DBus  org.freedesktop.DBus.AddMatch                            2      0  106.94 µs  106.94 µs  164.73 µs  164.73 µs  164.73 µs
+org.freedesktop.DBus  org.freedesktop.DBus.StartServiceByName                  1      1  144.41 µs  144.41 µs  144.41 µs  144.41 µs  144.41 µs
+org.freedesktop.DBus  org.freedesktop.DBus.Hello                               1      0   85.72 µs   85.72 µs   85.72 µs   85.72 µs   85.72 µs
+(exit 0)

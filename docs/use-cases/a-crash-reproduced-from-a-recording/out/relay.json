@@ -1,0 +1,1889 @@
+{
+  "schema_version": "v1",
+  "tool": "dbusdo",
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-01T16:23:04.913724113+00:00",
+  "host": "workstation",
+  "clock": {
+    "machine_id": "adc4382c5ba8c955edb88cff6ddebb61",
+    "boot_id": "52228215-12da-3c14-62bb-0438df3dc2b1",
+    "instrument_clock_id": 1
+  },
+  "window": {
+    "start": {
+      "clock": "instrument_arrival",
+      "value_ns": 643502576906582,
+      "role": "started"
+    },
+    "end": {
+      "clock": "instrument_arrival",
+      "value_ns": 643502673965550,
+      "role": "ended"
+    },
+    "spans_two_clocks": false,
+    "uncertainty_ns": null
+  },
+  "instrument": {
+    "process_cpu_ns": 2682635
+  },
+  "environment": null,
+  "dissectors": [
+    {
+      "mechanism_id": "driver-acts",
+      "finding_prefix": "driver.acts",
+      "function": "bus",
+      "transport": "dbus",
+      "observability": "polled, layer 5 (drive)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 18,
+      "detail": "18 acts on session, from no connection. Each figure at the caller runs from just before the act was sent to just after its answer was read.",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 643502576906582,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 643502673970050,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "function": "bus",
+      "transport": "dbus",
+      "observability": "polled, layer 6 (interpose)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 17,
+      "detail": "17 records read back from one program's own socket: Its authentication lines and its messages, each stamped when the relay read it and when it had passed it on. The relay act says what the bus saw instead of the program.",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 643502576906582,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 643502673971170,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    }
+  ],
+  "records": [
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620237540,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620245371,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620237540,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "(nul)"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620237540,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620245371,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620237540,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "AUTH"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620298719,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620305890,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620298719,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "REJECTED EXTERNAL"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_program"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620330579,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620334719,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620330579,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "AUTH EXTERNAL"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620359199,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620363538,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620359199,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "DATA (4 bytes, not kept)"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_program"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620381659,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620385519,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620381659,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "DATA (4 bytes, not kept)"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620412708,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620416998,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620412708,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "OK 22d8d08ddb0e02134b05a37b6b0ef468"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_program"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620433919,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620437958,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620433919,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "NEGOTIATE_UNIX_FD"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620465588,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620469798,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620465588,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "AGREE_UNIX_FD"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_program"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "auth",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620485417,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620489288,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620485417,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "line",
+            {
+              "str": "BEGIN"
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620614936,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620618136,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620614936,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "method_call"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 0
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": []
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            "null"
+          ],
+          [
+            "destination",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "Hello"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": ""
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 0
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 128
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 54
+            }
+          ],
+          [
+            "body",
+            {
+              "list": []
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "sender_by_relay",
+            {
+              "str": ":1.2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620757314,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620761244,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620757314,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 2
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "method_return"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "reply_serial",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            {
+              "str": ":1.2"
+            }
+          ],
+          [
+            "path",
+            "null"
+          ],
+          [
+            "interface",
+            "null"
+          ],
+          [
+            "member",
+            "null"
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "s"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 9
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 89
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 77
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.2"
+                }
+              ]
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_program"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620757314,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502620761244,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502620757314,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 2
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            {
+              "str": ":1.2"
+            }
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameAcquired"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "s"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 9
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 169
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 166
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.2"
+                }
+              ]
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_program"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502621247668,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502621254418,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502621247668,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "method_call"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 0
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": []
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 2
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            "null"
+          ],
+          [
+            "destination",
+            {
+              "str": "com.example.Settings"
+            }
+          ],
+          [
+            "path",
+            {
+              "str": "/settings"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus.Properties"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "Set"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "ssv"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 53
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 197
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 182
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": "com.example.Settings"
+                },
+                {
+                  "str": "Theme"
+                },
+                {
+                  "str": "dark"
+                }
+              ]
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "sender_by_relay",
+            {
+              "str": ":1.2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502661987527,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502661994128,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502661987527,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 2
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "method_return"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 3
+            }
+          ],
+          [
+            "reply_serial",
+            {
+              "u32": 2
+            }
+          ],
+          [
+            "sender",
+            {
+              "str": ":1.3"
+            }
+          ],
+          [
+            "destination",
+            {
+              "str": ":1.2"
+            }
+          ],
+          [
+            "path",
+            "null"
+          ],
+          [
+            "interface",
+            "null"
+          ],
+          [
+            "member",
+            "null"
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": ""
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 0
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 56
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 335
+            }
+          ],
+          [
+            "body",
+            {
+              "list": []
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_program"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502662262294,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502662269934,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502662262294,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "method_call"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 0
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": []
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 3
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            "null"
+          ],
+          [
+            "destination",
+            {
+              "str": "com.example.Settings"
+            }
+          ],
+          [
+            "path",
+            {
+              "str": "/settings"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "com.example.Settings"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "Apply"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": ""
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 0
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 120
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 379
+            }
+          ],
+          [
+            "body",
+            {
+              "list": []
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_bus"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "sender_by_relay",
+            {
+              "str": ":1.2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "relay-messages",
+      "finding_prefix": "relay.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502664062693,
+          "role": "read"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502664069253,
+          "role": "passed"
+        }
+      ],
+      "instrument_arrival_ns": 643502664062693,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 3
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "error"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 3
+            }
+          ],
+          [
+            "reply_serial",
+            {
+              "u32": 3
+            }
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            {
+              "str": ":1.2"
+            }
+          ],
+          [
+            "path",
+            "null"
+          ],
+          [
+            "interface",
+            "null"
+          ],
+          [
+            "member",
+            "null"
+          ],
+          [
+            "error_name",
+            {
+              "str": "org.freedesktop.DBus.Error.NoReply"
+            }
+          ],
+          [
+            "signature",
+            {
+              "str": "s"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 69
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 197
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 391
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": "Message recipient disconnected from message bus without replying"
+                }
+              ]
+            }
+          ],
+          [
+            "leg",
+            {
+              "str": "to_program"
+            }
+          ],
+          [
+            "connection",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "driver-acts",
+      "finding_prefix": "driver.acts",
+      "member": "relay",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502577050831,
+          "role": "started"
+        },
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643502673761423,
+          "role": "ended"
+        }
+      ],
+      "instrument_arrival_ns": 643502673888081,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "program",
+            {
+              "list": [
+                {
+                  "str": "python3"
+                },
+                {
+                  "str": "/home/user/lamco-dbus-tools/docs/use-cases/a-crash-reproduced-from-a-recording/app.py"
+                }
+              ]
+            }
+          ],
+          [
+            "program_pid",
+            {
+              "u64": 2605854
+            }
+          ],
+          [
+            "relay_pid",
+            {
+              "u64": 2605852
+            }
+          ],
+          [
+            "exit",
+            {
+              "i64": 0
+            }
+          ],
+          [
+            "bus",
+            {
+              "str": "unix:path=/var/tmp/crash.WbyPn8/bus.sock"
+            }
+          ],
+          [
+            "connections",
+            {
+              "u64": 1
+            }
+          ],
+          [
+            "auth_rejected",
+            {
+              "u64": 1
+            }
+          ],
+          [
+            "names",
+            {
+              "list": [
+                {
+                  "str": ":1.2"
+                }
+              ]
+            }
+          ],
+          [
+            "messages_to_bus",
+            {
+              "u64": 3
+            }
+          ],
+          [
+            "messages_to_program",
+            {
+              "u64": 4
+            }
+          ],
+          [
+            "fds_to_bus",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "fds_to_program",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "bodies",
+            {
+              "str": "decoded"
+            }
+          ],
+          [
+            "identity",
+            {
+              "str": "The bus saw this relay, process 2605852, where the program is process 2605854. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user and the cgroup, see the program's own. Behind the relay a program is on the bus as uid 1000, whatever user it runs as: One that changes user gets in when its library lets the bus read the socket's credentials, as sd-bus and GLib do, and is refused when it names its own uid, as libdbus does. The bus refused authentication once."
+            }
+          ],
+          [
+            "lost",
+            {
+              "list": []
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

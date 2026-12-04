@@ -1,0 +1,6 @@
+5 signals in 4.0 s, 3 kinds by sender, member and path. A storm is 100 or more of one kind in one second.
+
+SENDER                SIGNAL                                   COUNT     PER S    PEAK  PATH
+org.freedesktop.DBus  org.freedesktop.DBus.NameLost                2      0.50       1  /org/freedesktop/DBus
+org.freedesktop.DBus  org.freedesktop.DBus.NameOwnerChanged        2      0.50       1  /org/freedesktop/DBus
+org.freedesktop.DBus  org.freedesktop.DBus.NameAcquired            1      0.25       1  /org/freedesktop/DBus

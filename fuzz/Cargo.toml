@@ -1,0 +1,80 @@
+# The fuzz targets of the readers of input other people write. Run with
+# cargo-fuzz on a nightly toolchain, from the repository's top:
+#   cargo +nightly fuzz run capture
+# docs/how-to/build.md says how, and what each target reads.
+[package]
+name = "lamco-dbus-tools-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+lamco-dbus-tools = { path = "..", features = ["fuzzing"] }
+
+# Kept out of the toolkit's own build: The toolkit isn't a workspace, and this
+# package is built only by cargo-fuzz.
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "capture"
+path = "fuzz_targets/capture.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pcap"
+path = "fuzz_targets/pcap.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wire"
+path = "fuzz_targets/wire.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "helper_frames"
+path = "fuzz_targets/helper_frames.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "introspection"
+path = "fuzz_targets/introspection.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "keyfile"
+path = "fuzz_targets/keyfile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "policy"
+path = "fuzz_targets/policy.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "polkit_actions"
+path = "fuzz_targets/polkit_actions.rs"
+test = false
+doc = false
+bench = false

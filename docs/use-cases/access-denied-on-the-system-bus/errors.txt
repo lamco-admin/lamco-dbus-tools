@@ -1,0 +1,4 @@
+1 errors: 1 from the bus itself, 0 from services.
+
+From the bus, about calls to services: Refused, not delivered, or not answered in time:
+      1  org.freedesktop.DBus.Error.AccessDenied, answering com.example.Backup com.example.Backup.Start

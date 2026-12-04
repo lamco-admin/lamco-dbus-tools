@@ -1,0 +1,24 @@
+dbus-daemon[2617821]: [session uid=1000 pid=2617821 pidfd=5] Connection :1.4 (uid=1000 pid=2617833 comm="dbussee --quiet record --service com.example.Catal") became a monitor.
+500 calls, 500 answered, 0 not with a reply. At the caller: min 110.32 µs, median 145.27 µs, 95th 203.12 µs, 99th 30.30 ms, max 30.40 ms
+call --repeat 500 --max-p99 10 com.example.Catalog /com/example/Catalog com.example.Catalog.Lookup s widget: the 99th percentile at the caller, 30.30 ms, is over the limit of 10.00 ms (500 calls)
+dbus-daemon[2617821]: [session uid=1000 pid=2617821 pidfd=5] Monitoring connection :1.4 closed.
+capture written to rec-v2.json
+500 calls asked for a reply: 500 replied, 0 answered with an error, 0 had no answer by the end. 0 asked for none.
+Each figure runs from the bus passing on the call to the bus passing on its answer, as the recorder read them: It holds the bus's queueing, the service waking and the service working. Times are the recorder's arrival times, on CLOCK_MONOTONIC.
+Floor: Not known. No call the bus answered itself is in this capture.
+1 answers have no call in the capture: It was made before the recording began, or the rules didn't take it.
+
+All answered calls: 500, min 76.06 µs, median 102.18 µs, 95th 149.73 µs, 99th 30.28 ms, max 30.38 ms
+
+DESTINATION  METHOD                       CALLS    ERR        MIN     MEDIAN       95TH       99TH        MAX
+-            com.example.Catalog.Lookup     500      0   76.06 µs  102.18 µs  149.73 µs   30.28 ms   30.38 ms
+
+Over the limit of 10.00 ms at the 99th percentile, 1 of 1 group:
+  com.example.Catalog.Lookup: 30.28 ms (500 answered calls)
+3 signals in 4.3 s, 2 kinds by sender, member and path. A storm is 100 or more of one kind in one second.
+
+SENDER                SIGNAL                                   COUNT     PER S    PEAK  PATH
+org.freedesktop.DBus  org.freedesktop.DBus.NameOwnerChanged        2      0.46       2  /org/freedesktop/DBus
+org.freedesktop.DBus  org.freedesktop.DBus.NameLost                1      0.23       1  /org/freedesktop/DBus
+dbusdo exit 1, dbustell timing exit 1
+job exit 1

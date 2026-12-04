@@ -1,0 +1,3288 @@
+{
+  "schema_version": "v1",
+  "tool": "dbussee",
+  "tool_version": "0.1.0",
+  "timestamp": "2026-12-01T16:30:46.727366187+00:00",
+  "host": "workstation",
+  "clock": {
+    "machine_id": "adc4382c5ba8c955edb88cff6ddebb61",
+    "boot_id": "52228215-12da-3c14-62bb-0438df3dc2b1",
+    "instrument_clock_id": 1
+  },
+  "window": {
+    "start": {
+      "clock": "instrument_arrival",
+      "value_ns": 643961479267138,
+      "role": "started"
+    },
+    "end": {
+      "clock": "instrument_arrival",
+      "value_ns": 643964487564527,
+      "role": "ended"
+    },
+    "spans_two_clocks": false,
+    "uncertainty_ns": null
+  },
+  "instrument": {
+    "process_cpu_ns": 4299543
+  },
+  "environment": null,
+  "dissectors": [
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "function": "bus",
+      "transport": "dbus",
+      "observability": "polled, layer 1 (ask the bus)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 9,
+      "detail": null,
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 643961479485996,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480083700,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    },
+    {
+      "mechanism_id": "bus-names",
+      "finding_prefix": "bus.names",
+      "function": "bus",
+      "transport": "dbus",
+      "observability": "polled, layer 1 (ask the bus)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 5,
+      "detail": null,
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480084710,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480428837,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "function": "bus",
+      "transport": "dbus",
+      "observability": "pushed, layer 2 (listen)",
+      "gates": {
+        "permission_dialog": false,
+        "needs_privilege": false,
+        "side_effects": false
+      },
+      "status": "ran",
+      "record_count": 10,
+      "detail": "stopped: the duration ran out",
+      "took": {
+        "start": {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480435977,
+          "role": "started"
+        },
+        "end": {
+          "clock": "instrument_arrival",
+          "value_ns": 643964487541456,
+          "role": "ended"
+        },
+        "spans_two_clocks": false,
+        "uncertainty_ns": null
+      }
+    }
+  ],
+  "records": [
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "bus",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961479489106,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961479489106,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "target",
+            {
+              "str": "session"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "id",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961479563665,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961479563665,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "value",
+            {
+              "str": "a645f0d6ea0ffe0545c7bfeee66c2fd5"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "features",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961479661884,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961479661884,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "value",
+            {
+              "list": []
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "interfaces",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961479714703,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961479714703,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "value",
+            {
+              "list": [
+                {
+                  "str": "org.freedesktop.DBus.Monitoring"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "stats",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961479810623,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961479810623,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "value",
+            {
+              "map": [
+                [
+                  "ActiveConnections",
+                  {
+                    "u32": 2
+                  }
+                ],
+                [
+                  "BusNames",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "IncompleteConnections",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "MatchRules",
+                  {
+                    "u32": 0
+                  }
+                ],
+                [
+                  "PeakBusNames",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "PeakBusNamesPerConnection",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "PeakMatchRules",
+                  {
+                    "u32": 0
+                  }
+                ],
+                [
+                  "PeakMatchRulesPerConnection",
+                  {
+                    "u32": 0
+                  }
+                ],
+                [
+                  "Serial",
+                  {
+                    "u32": 3
+                  }
+                ],
+                [
+                  "org.bus1.DBus.Debug.Stats.PeerAccounting",
+                  {
+                    "list": [
+                      {
+                        "list": [
+                          {
+                            "str": ":1.2"
+                          },
+                          {
+                            "map": [
+                              [
+                                "ProcessID",
+                                {
+                                  "u32": 2618061
+                                }
+                              ],
+                              [
+                                "UnixGroupIDs",
+                                {
+                                  "list": [
+                                    {
+                                      "u32": 1000
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    }
+                                  ]
+                                }
+                              ],
+                              [
+                                "UnixUserID",
+                                {
+                                  "u32": 1000
+                                }
+                              ]
+                            ]
+                          },
+                          {
+                            "map": [
+                              [
+                                "ActivationRequestBytes",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "ActivationRequestFds",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "IncomingBytes",
+                                {
+                                  "u32": 16
+                                }
+                              ],
+                              [
+                                "IncomingFds",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "MatchBytes",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "Matches",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "NameObjects",
+                                {
+                                  "u32": 1
+                                }
+                              ],
+                              [
+                                "OutgoingBytes",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "OutgoingFds",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "ReplyObjects",
+                                {
+                                  "u32": 0
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "str": ":1.9"
+                          },
+                          {
+                            "map": [
+                              [
+                                "ProcessID",
+                                {
+                                  "u32": 2618085
+                                }
+                              ],
+                              [
+                                "UnixGroupIDs",
+                                {
+                                  "list": [
+                                    {
+                                      "u32": 1000
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    },
+                                    {
+                                      "u32": 65534
+                                    }
+                                  ]
+                                }
+                              ],
+                              [
+                                "UnixUserID",
+                                {
+                                  "u32": 1000
+                                }
+                              ]
+                            ]
+                          },
+                          {
+                            "map": [
+                              [
+                                "ActivationRequestBytes",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "ActivationRequestFds",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "IncomingBytes",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "IncomingFds",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "MatchBytes",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "Matches",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "NameObjects",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "OutgoingBytes",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "OutgoingFds",
+                                {
+                                  "u32": 0
+                                }
+                              ],
+                              [
+                                "ReplyObjects",
+                                {
+                                  "u32": 0
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "org.bus1.DBus.Debug.Stats.UserAccounting",
+                  {
+                    "list": [
+                      {
+                        "list": [
+                          {
+                            "u32": 1000
+                          },
+                          {
+                            "list": [
+                              {
+                                "list": [
+                                  {
+                                    "str": "Bytes"
+                                  },
+                                  {
+                                    "u32": 536859919
+                                  },
+                                  {
+                                    "u32": 536870912
+                                  }
+                                ]
+                              },
+                              {
+                                "list": [
+                                  {
+                                    "str": "Fds"
+                                  },
+                                  {
+                                    "u32": 4093
+                                  },
+                                  {
+                                    "u32": 4096
+                                  }
+                                ]
+                              },
+                              {
+                                "list": [
+                                  {
+                                    "str": "Matches"
+                                  },
+                                  {
+                                    "u32": 16383
+                                  },
+                                  {
+                                    "u32": 16384
+                                  }
+                                ]
+                              },
+                              {
+                                "list": [
+                                  {
+                                    "str": "Objects"
+                                  },
+                                  {
+                                    "u32": 16777212
+                                  },
+                                  {
+                                    "u32": 16777216
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "map": [
+                              [
+                                "1000",
+                                {
+                                  "map": [
+                                    [
+                                      "Bytes",
+                                      {
+                                        "u32": 10993
+                                      }
+                                    ],
+                                    [
+                                      "Fds",
+                                      {
+                                        "u32": 3
+                                      }
+                                    ],
+                                    [
+                                      "Matches",
+                                      {
+                                        "u32": 1
+                                      }
+                                    ],
+                                    [
+                                      "Objects",
+                                      {
+                                        "u32": 4
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "activatable_names",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961479859232,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961479859232,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "value",
+            {
+              "list": [
+                {
+                  "str": "org.freedesktop.DBus"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "driver_credentials",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961479912222,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961479912222,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "value",
+            {
+              "map": [
+                [
+                  "ProcessFD",
+                  {
+                    "opaque_res": {
+                      "kind": "live_handle",
+                      "meta": [
+                        [
+                          "what",
+                          {
+                            "str": "file descriptor"
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                ],
+                [
+                  "ProcessID",
+                  {
+                    "u32": 2618056
+                  }
+                ],
+                [
+                  "UnixGroupIDs",
+                  {
+                    "list": [
+                      {
+                        "u32": 1000
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      },
+                      {
+                        "u32": 65534
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "UnixUserID",
+                  {
+                    "u32": 1000
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "driver_process",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480082050,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961480082050,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "pid",
+            {
+              "u32": 2618056
+            }
+          ],
+          [
+            "comm",
+            {
+              "str": "dbus-broker-lau"
+            }
+          ],
+          [
+            "exe",
+            {
+              "str": "/usr/bin/dbus-broker-launch"
+            }
+          ],
+          [
+            "cmdline",
+            {
+              "list": [
+                {
+                  "str": "/usr/bin/dbus-broker-launch"
+                },
+                {
+                  "str": "--scope"
+                },
+                {
+                  "str": "user"
+                },
+                {
+                  "str": "--config-file"
+                },
+                {
+                  "str": "/var/tmp/dialog-broker.lKH979/bus.conf"
+                }
+              ]
+            }
+          ],
+          [
+            "cgroup",
+            {
+              "str": "/user.slice/user-1000.slice/session-4.scope"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-identity",
+      "finding_prefix": "bus.identity",
+      "member": "driver_version",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480082200,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961480082200,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "not_read",
+            {
+              "str": "running /usr/bin/dbus-broker-launch --version: No such file or directory (os error 2)"
+            }
+          ],
+          [
+            "program_from",
+            {
+              "str": "exe"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-names",
+      "finding_prefix": "bus.names",
+      "member": "names",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480139099,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961480139099,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "value",
+            {
+              "list": [
+                {
+                  "str": "org.freedesktop.DBus"
+                },
+                {
+                  "str": ":1.2"
+                },
+                {
+                  "str": ":1.9"
+                },
+                {
+                  "str": "com.example.Dialogs"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-names",
+      "finding_prefix": "bus.names",
+      "member": "name",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480201498,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961480201498,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "name",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "owner",
+            {
+              "map": [
+                [
+                  "value",
+                  {
+                    "str": "org.freedesktop.DBus"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "queued_owners",
+            {
+              "map": [
+                [
+                  "value",
+                  {
+                    "list": [
+                      {
+                        "str": "org.freedesktop.DBus"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-names",
+      "finding_prefix": "bus.names",
+      "member": "name",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480281148,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961480281148,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "name",
+            {
+              "str": "com.example.Dialogs"
+            }
+          ],
+          [
+            "owner",
+            {
+              "map": [
+                [
+                  "value",
+                  {
+                    "str": ":1.2"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "queued_owners",
+            {
+              "map": [
+                [
+                  "value",
+                  {
+                    "list": [
+                      {
+                        "str": ":1.2"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-names",
+      "finding_prefix": "bus.names",
+      "member": "connection",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480357647,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961480357647,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "unique_name",
+            {
+              "str": ":1.2"
+            }
+          ],
+          [
+            "credentials",
+            {
+              "map": [
+                [
+                  "value",
+                  {
+                    "map": [
+                      [
+                        "ProcessFD",
+                        {
+                          "opaque_res": {
+                            "kind": "live_handle",
+                            "meta": [
+                              [
+                                "what",
+                                {
+                                  "str": "file descriptor"
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ],
+                      [
+                        "ProcessID",
+                        {
+                          "u32": 2618061
+                        }
+                      ],
+                      [
+                        "UnixGroupIDs",
+                        {
+                          "list": [
+                            {
+                              "u32": 1000
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            }
+                          ]
+                        }
+                      ],
+                      [
+                        "UnixUserID",
+                        {
+                          "u32": 1000
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "process",
+            {
+              "map": [
+                [
+                  "comm",
+                  {
+                    "str": "python3"
+                  }
+                ],
+                [
+                  "cgroup",
+                  {
+                    "str": "/user.slice/user-1000.slice/session-4.scope"
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-names",
+      "finding_prefix": "bus.names",
+      "member": "connection",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480427727,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961480427727,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "unique_name",
+            {
+              "str": ":1.9"
+            }
+          ],
+          [
+            "credentials",
+            {
+              "map": [
+                [
+                  "value",
+                  {
+                    "map": [
+                      [
+                        "ProcessFD",
+                        {
+                          "opaque_res": {
+                            "kind": "live_handle",
+                            "meta": [
+                              [
+                                "what",
+                                {
+                                  "str": "file descriptor"
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      ],
+                      [
+                        "ProcessID",
+                        {
+                          "u32": 2618085
+                        }
+                      ],
+                      [
+                        "UnixGroupIDs",
+                        {
+                          "list": [
+                            {
+                              "u32": 1000
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            },
+                            {
+                              "u32": 65534
+                            }
+                          ]
+                        }
+                      ],
+                      [
+                        "UnixUserID",
+                        {
+                          "u32": 1000
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "process",
+            {
+              "map": [
+                [
+                  "comm",
+                  {
+                    "str": "dbussee"
+                  }
+                ],
+                [
+                  "cgroup",
+                  {
+                    "str": "/user.slice/user-1000.slice/session-4.scope"
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "instrument",
+      "finding_prefix": "instrument",
+      "member": "connection",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643961480429907,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643961480429907,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "bus",
+            {
+              "str": "session"
+            }
+          ],
+          [
+            "connected",
+            {
+              "bool": true
+            }
+          ],
+          [
+            "unique_name",
+            {
+              "str": ":1.9"
+            }
+          ],
+          [
+            "questions_asked",
+            {
+              "u64": 13
+            }
+          ],
+          [
+            "service_calls",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "asked_of",
+            {
+              "str": "the bus itself, and no service"
+            }
+          ],
+          [
+            "no_start_flag_on_every_message",
+            {
+              "bool": true
+            }
+          ],
+          [
+            "highest_layer",
+            {
+              "u32": 1
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962480888605,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962480888605,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4294967295
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            "null"
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameOwnerChanged"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "sss"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 30
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 190
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 113
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.10"
+                },
+                {
+                  "str": ""
+                },
+                {
+                  "str": ":1.10"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962481028634,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962481028634,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4294967295
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            "null"
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameOwnerChanged"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "sss"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 29
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 189
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 117
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.10"
+                },
+                {
+                  "str": ":1.10"
+                },
+                {
+                  "str": ""
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962482749807,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962482749807,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4294967295
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            "null"
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameOwnerChanged"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "sss"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 30
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 190
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 120
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.11"
+                },
+                {
+                  "str": ""
+                },
+                {
+                  "str": ":1.11"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962482914526,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962482914526,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4294967295
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            "null"
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameOwnerChanged"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "sss"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 29
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 189
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 124
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.11"
+                },
+                {
+                  "str": ":1.11"
+                },
+                {
+                  "str": ""
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962484511260,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962484511260,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4294967295
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            "null"
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameOwnerChanged"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "sss"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 30
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 190
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 127
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.12"
+                },
+                {
+                  "str": ""
+                },
+                {
+                  "str": ":1.12"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962484676998,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962484676998,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4294967295
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            "null"
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameOwnerChanged"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "sss"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 29
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 189
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 131
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.12"
+                },
+                {
+                  "str": ":1.12"
+                },
+                {
+                  "str": ""
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962485960465,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962485960465,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4294967295
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            "null"
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameOwnerChanged"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "sss"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 30
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 190
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 134
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.13"
+                },
+                {
+                  "str": ""
+                },
+                {
+                  "str": ":1.13"
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962486010714,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962486010714,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "method_call"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 0
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": []
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 2
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": ":1.13"
+            }
+          ],
+          [
+            "destination",
+            {
+              "str": "com.example.Dialogs"
+            }
+          ],
+          [
+            "path",
+            {
+              "str": "/dialogs"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "com.example.Dialogs"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "Ask"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "s"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 15
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 159
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 136
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962486339991,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962486339991,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 2
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "method_return"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4
+            }
+          ],
+          [
+            "reply_serial",
+            {
+              "u32": 2
+            }
+          ],
+          [
+            "sender",
+            {
+              "str": ":1.2"
+            }
+          ],
+          [
+            "destination",
+            {
+              "str": ":1.13"
+            }
+          ],
+          [
+            "path",
+            "null"
+          ],
+          [
+            "interface",
+            "null"
+          ],
+          [
+            "member",
+            "null"
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "s"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 8
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 72
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 137
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "bus-messages",
+      "finding_prefix": "bus.messages",
+      "member": "message",
+      "kind": "event",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643962486481890,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643962486481890,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "type",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 4
+                  }
+                ],
+                [
+                  "name",
+                  {
+                    "str": "signal"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "flags",
+            {
+              "map": [
+                [
+                  "raw",
+                  {
+                    "u32": 1
+                  }
+                ],
+                [
+                  "names",
+                  {
+                    "list": [
+                      {
+                        "str": "no_reply_expected"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "serial",
+            {
+              "u32": 4294967295
+            }
+          ],
+          [
+            "reply_serial",
+            "null"
+          ],
+          [
+            "sender",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "destination",
+            "null"
+          ],
+          [
+            "path",
+            {
+              "str": "/org/freedesktop/DBus"
+            }
+          ],
+          [
+            "interface",
+            {
+              "str": "org.freedesktop.DBus"
+            }
+          ],
+          [
+            "member",
+            {
+              "str": "NameOwnerChanged"
+            }
+          ],
+          [
+            "error_name",
+            "null"
+          ],
+          [
+            "signature",
+            {
+              "str": "sss"
+            }
+          ],
+          [
+            "unix_fds",
+            "null"
+          ],
+          [
+            "body_bytes",
+            {
+              "u32": 29
+            }
+          ],
+          [
+            "protocol_version",
+            {
+              "u32": 1
+            }
+          ],
+          [
+            "byte_order",
+            {
+              "str": "little"
+            }
+          ],
+          [
+            "protocol_time",
+            "null"
+          ],
+          [
+            "message_bytes",
+            {
+              "u64": 189
+            }
+          ],
+          [
+            "position",
+            {
+              "u64": 139
+            }
+          ],
+          [
+            "body",
+            {
+              "list": [
+                {
+                  "str": ":1.13"
+                },
+                {
+                  "str": ":1.13"
+                },
+                {
+                  "str": ""
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "mechanism_id": "instrument",
+      "finding_prefix": "instrument",
+      "member": "monitor",
+      "kind": "snapshot",
+      "stamps": [
+        {
+          "clock": "instrument_arrival",
+          "value_ns": 643964487554176,
+          "role": "observed"
+        }
+      ],
+      "instrument_arrival_ns": 643964487554176,
+      "batch_ref": null,
+      "correlation": null,
+      "resource": null,
+      "payload": {
+        "map": [
+          [
+            "unique_name",
+            {
+              "str": ":1.1"
+            }
+          ],
+          [
+            "rules",
+            {
+              "list": []
+            }
+          ],
+          [
+            "queue_messages",
+            {
+              "u64": 16384
+            }
+          ],
+          [
+            "budget_bytes",
+            {
+              "u64": 16646144
+            }
+          ],
+          [
+            "budget_basis",
+            {
+              "str": "an eighth of dbus-daemon's built-in limit of 133169152 bytes, since /var/tmp/dialog-broker.lKH979/bus.conf sets none"
+            }
+          ],
+          [
+            "messages_read",
+            {
+              "u64": 10
+            }
+          ],
+          [
+            "bytes_read",
+            {
+              "u64": 1747
+            }
+          ],
+          [
+            "high_water_bytes",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "writer_lag_ns",
+            {
+              "u64": 205834902
+            }
+          ],
+          [
+            "messages_kept",
+            {
+              "u64": 10
+            }
+          ],
+          [
+            "read_after_stop",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "pcap_packets",
+            {
+              "u64": 0
+            }
+          ],
+          [
+            "ended",
+            {
+              "str": "stopped"
+            }
+          ],
+          [
+            "ended_detail",
+            {
+              "str": "the duration ran out"
+            }
+          ],
+          [
+            "bodies",
+            {
+              "str": "length"
+            }
+          ],
+          [
+            "asked",
+            {
+              "map": [
+                [
+                  "accept_known_flaw",
+                  {
+                    "bool": false
+                  }
+                ],
+                [
+                  "all",
+                  {
+                    "bool": false
+                  }
+                ],
+                [
+                  "bodies",
+                  {
+                    "str": "length"
+                  }
+                ],
+                [
+                  "budget_mib",
+                  "null"
+                ],
+                [
+                  "bus",
+                  {
+                    "str": "session"
+                  }
+                ],
+                [
+                  "duration_ms",
+                  {
+                    "u64": 3000
+                  }
+                ],
+                [
+                  "form",
+                  {
+                    "str": "document"
+                  }
+                ],
+                [
+                  "helper",
+                  {
+                    "bool": false
+                  }
+                ],
+                [
+                  "host",
+                  {
+                    "bool": false
+                  }
+                ],
+                [
+                  "max_messages",
+                  {
+                    "u64": 20000
+                  }
+                ],
+                [
+                  "pcap",
+                  "null"
+                ],
+                [
+                  "rules",
+                  {
+                    "list": [
+                      {
+                        "str": "sender='com.example.Dialogs'"
+                      },
+                      {
+                        "str": "destination='com.example.Dialogs'"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "rules_as_specified",
+                  {
+                    "bool": true
+                  }
+                ],
+                [
+                  "stats_every_ms",
+                  "null"
+                ],
+                [
+                  "until_file",
+                  "null"
+                ]
+              ]
+            }
+          ],
+          [
+            "listened_ns",
+            {
+              "u64": 3005732273
+            }
+          ],
+          [
+            "service",
+            {
+              "map": [
+                [
+                  "program",
+                  {
+                    "str": "dbuskeep"
+                  }
+                ],
+                [
+                  "version",
+                  {
+                    "str": "0.1.0"
+                  }
+                ],
+                [
+                  "pid",
+                  {
+                    "u64": 2618052
+                  }
+                ],
+                [
+                  "socket",
+                  {
+                    "str": "/run/user/1000/lamco-dbus-tools/keep/a645f0d6ea0ffe0545c7bfeee66c2fd5.sock"
+                  }
+                ],
+                [
+                  "window_ms",
+                  {
+                    "u64": 120000
+                  }
+                ],
+                [
+                  "listening_since_ns",
+                  {
+                    "u64": 643956976808236
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "filtered_by",
+            {
+              "str": "the service, as the specification reads rules"
+            }
+          ],
+          [
+            "helper",
+            "null"
+          ],
+          [
+            "sent_messages",
+            {
+              "u64": 0
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+== before: /sys/fs/bpf 0 entries
+-- the bus's process: dbtest   dbus-daemon
+active
+-- events before any traffic, as the user: {"ok":false,"refused":"/var/tmp/kunit-o/other/bus.sock isn't watched: Ask to watch it before the span wanted","events":null,"dropped":null,"lost":null,"status":null}
+-- watch, as the user: {"ok":true,"refused":null,"events":null,"dropped":null,"lost":null,"status":null}
+-- events after the other user's calls, as the user: {"ok":false,"refused":"/var/tmp/kunit-o/other/bus.sock is a bus of user 997's, by its process, and a bus's events go only to the user whose bus it is, and root","events":null,"dropped":null,"lost":null,"status":null}
+== after: /sys/fs/bpf 0 entries, unit 0, /usr/bin/dbuskeep 0, accounts and setuid list as before: yes

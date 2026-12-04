@@ -1,0 +1,13 @@
+Inside Flatpak: io.lamco.rdp-server, instance 4049009105
+  DBUS_SESSION_BUS_ADDRESS=unix:path=/run/flatpak/bus
+  DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
+  AT_SPI_BUS_ADDRESS=unix:path=/run/flatpak/at-spi-bus
+  container=flatpak
+  FLATPAK_ID=io.lamco.rdp-server
+The bus answered, id 675dccdc2b05e2e1f8934dea2485a1bd. It shows 4 well-known names:
+  org.freedesktop.DBus
+  org.freedesktop.portal.Desktop
+  org.freedesktop.portal.Documents
+  org.freedesktop.portal.IBus
+None of the names that amount to leaving a sandbox is shown.
+inside exit 0

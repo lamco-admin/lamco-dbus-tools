@@ -1,0 +1,6 @@
+Flatpak: 1 applications
+  io.lamco.rdp-server                          user    session: filtered, 6 options    system: filtered, 2 options
+Running: 1 instances
+  1357985569   io.lamco.rdp-server                          proxy 3804  connections :1.129
+Snap: 0 profiles, 0 with D-Bus rules
+Firejail: 0 profiles; the session bus filtered in 0, closed in 0, left whole in 0

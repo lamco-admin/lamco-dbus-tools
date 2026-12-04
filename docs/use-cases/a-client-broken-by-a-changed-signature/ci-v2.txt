@@ -1,0 +1,9 @@
+== an old client, as written for version 1
+Error: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: Type of message, “(s)”, does not match expected type “(su)”
+(According to introspection data, you need to pass 'su')
+== the interface held to the stored one
+capture written to live-v2.json
+Breaking, 1:
+  DRIFT-005 com.example.Catalog method Lookup: it takes (su) where it took (s)
+1 changes, 1 breaking. Interfaces were compared by name; --objects compares the objects of two live trees too.
+dbustell drift exit 1

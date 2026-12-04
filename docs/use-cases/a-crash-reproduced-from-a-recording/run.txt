@@ -1,0 +1,65 @@
+$ dbusdo --out relay.json relay --bodies decoded -- python3 /home/user/lamco-dbus-tools/docs/use-cases/a-crash-reproduced-from-a-recording/app.py
+apply failed: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+Relayed 3 messages to the bus and 4 back, on 1 connections, 0 descriptors passed. The bus saw this relay, process 2605852, where the program is process 2605854. The relay started the program, so the two start out with the same user, login session and cgroup: A service that asks the bus who called gets the relay's pid, pidfd and executable, and polkit and the portals, which go by the session, the user and the cgroup, see the program's own. Behind the relay a program is on the bus as uid 1000, whatever user it runs as: One that changes user gets in when its library lets the bus read the socket's credentials, as sd-bus and GLib do, and is refused when it names its own uid, as libdbus does. The bus refused authentication once.
+(exit 0)
+capture written to crash.json
+$ dbustell names crash.json
+2 well-known names; 1 of them changed during the recording. 2 connections joined and 2 left.
+
+NAME                          AT  OLD OWNER   NEW OWNER
+com.example.Settings   585.87 ms  -           :1.3
+com.example.Settings   588.44 ms  :1.3        -
+
+Lost and not retaken by the end: com.example.Settings
+(exit 0)
+$ dbustell errors crash.json
+1 errors: 1 from the bus itself, 0 from services.
+
+From the bus, about calls to services: Refused, not delivered, or not answered in time:
+      1  org.freedesktop.DBus.Error.NoReply, answering com.example.Settings com.example.Settings.Apply
+(exit 0)
+$ dbusdo replay --service com.example.Settings --speed 2 crash.json
+2 calls sent again: 2 ended as they did, 0 differently, 0 had no answer.
+(exit 0)
+$ dbusdo --record repro.dbusdo soft retry 2 set com.example.Settings /settings com.example.Settings.Theme s dark pause 0.2 soft call com.example.Settings /settings com.example.Settings.Apply
+org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+answered in 1.96 ms at the caller
+call com.example.Settings /settings com.example.Settings.Apply: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying (allowed to fail)
+(exit 0)
+$ cat repro.dbusdo
+# dbusdo recording, version 1
+@0.000 soft retry 2 set com.example.Settings /settings com.example.Settings.Theme s dark
+@0.042 pause 0.2
+@0.242 soft call com.example.Settings /settings com.example.Settings.Apply
+(exit 0)
+$ dbusdo play repro.dbusdo 2
+org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+answered in 1.99 ms at the caller
+call com.example.Settings /settings com.example.Settings.Apply: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying (allowed to fail)
+(exit 0)
+$ dbusdo convert repro.dbusdo repro.dbusdo-script
+(exit 0)
+$ cat repro.dbusdo-script
+# dbusdo script, from repro.dbusdo
+soft retry 2 set com.example.Settings /settings com.example.Settings.Theme s dark
+pause 0.2
+soft call com.example.Settings /settings com.example.Settings.Apply
+(exit 0)
+$ dbusdo run repro.dbusdo-script
+org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+answered in 2.18 ms at the caller
+call com.example.Settings /settings com.example.Settings.Apply: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying (allowed to fail)
+(exit 0)
+$ dbussee --out interface.json introspect com.example.Settings --path /settings --max-objects 10
+capture written to interface.json
+/settings
+  com.example.Settings: 1 methods, 0 signals, 1 properties
+com.example.Settings (:1.13) asked at 1 objects from /settings, with the no-start flag: 1 with interfaces of its own, 0 failed
+(exit 0)
+$ dbussee stats --count 2 --every 0.5 --top 3
+2 polls over 500.94 ms, asked with GetStats, and GetConnectionStats for each connection. What the bus held for each connection to read: The most at any poll, at the last, and the most ever since it joined, where the bus counts it.
+
+CONNECTION                          MOST        LAST        EVER  NOTE
+:1.17                                0 B         0 B       556 B  
+:1.13 (com.example.Settings)         0 B         0 B       185 B  
+(exit 0)

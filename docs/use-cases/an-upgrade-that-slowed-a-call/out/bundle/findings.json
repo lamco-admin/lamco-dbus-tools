@@ -1,0 +1,24 @@
+{
+  "schema_version": "v1",
+  "capture_tool": "dbussee",
+  "capture_version": "0.1.0",
+  "bus": "session",
+  "examined": true,
+  "implementation": "dbus-daemon",
+  "version": "1.16.2",
+  "well_known_names": 3,
+  "connections": 1,
+  "activatable_names": 1,
+  "messages": 88,
+  "problems": 0,
+  "notices": 1,
+  "findings": [
+    {
+      "id": "BUS-003",
+      "severity": "notice",
+      "title": "This dbus-daemon has the monitoring flaw fixed in 1.16.4",
+      "detail": "dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.",
+      "records": []
+    }
+  ]
+}

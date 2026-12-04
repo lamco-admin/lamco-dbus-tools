@@ -1,0 +1,8 @@
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+CALL-005 (notice): A call took a second or more
+    1 calls took a second or more, the longest com.example.Previewer com.example.Previewer.Ping at 2.62 s.
+    Records: 179, 217
+ACT-002 (notice): A service took a second or more to start
+    com.example.Previewer took its name 2.62 s after :1.178 asked for it, the start beginning 0 ns in, each figure ± 569.94 µs.
+    Records: 179, 209

@@ -1,0 +1,75 @@
+$ dbuskeep run --window 120 --held-cap 16 &
+dbuskeep: keeping 120.00 s of bus 13f0c425d81de9f113ddd9f76b0ef407 (session), answering at /run/user/1000/lamco-dbus-tools/keep/13f0c425d81de9f113ddd9f76b0ef407.sock
+$ dbuskeep status
+dbuskeep 0.1.0 (process 2605338) keeps bus 13f0c425d81de9f113ddd9f76b0ef407 (session), at /run/user/1000/lamco-dbus-tools/keep/13f0c425d81de9f113ddd9f76b0ef407.sock: 16 messages, 2341 bytes, the oldest from 1.50 s ago; 16 read since it began, 0 readers now. It keeps 120 s.
+(exit 0)
+$ dbussee --quiet record --service com.example.Dialogs --ring 60 --now --after 0 --out /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/ring.json
+capture written to /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/ring.json
+(exit 0)
+$ dbustell pending /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/ring.json
+Of 18 messages, 1 call was waiting for a reply when it ended:
+
+      2.52 s  :1.6 -> com.example.Dialogs (:1.2 python3 (2605347))
+              com.example.Dialogs.Ask on /dialogs, serial 2
+
+What this can't see:
+  A call made before the recording began isn't seen, so it can't be counted as waiting.
+  A call whose reply the recording's rules didn't take looks as if it is waiting. --service and --all take replies; a --match rule may not.
+  A call that asked for no reply isn't counted.
+  A call is waiting as of the end of the recording. Its caller may have given up, which never shows on the bus.
+  A chain is a callee that had a call of its own outstanding while its caller waited: Evidence of a wait, not proof of its cause.
+(exit 0)
+$ dbustell timing /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/ring.json --top 3
+3 calls asked for a reply: 2 replied, 0 answered with an error, 1 had no answer by the end. 0 asked for none.
+Each figure runs from the bus passing on the call to the bus passing on its answer, as the recorder read them: It holds the bus's queueing, the service waking and the service working. Times are the recorder's arrival times, on CLOCK_MONOTONIC.
+Floor: Not known. No call the bus answered itself is in this capture.
+1 answers have no call in the capture: It was made before the recording began, or the rules didn't take it.
+
+All answered calls: 2, min 137.71 µs, median 137.71 µs, 95th 448.34 µs, 99th 448.34 µs, max 448.34 µs
+
+DESTINATION          METHOD                    CALLS    ERR        MIN     MEDIAN       95TH       99TH        MAX
+com.example.Dialogs  com.example.Dialogs.Ask       3      0  137.71 µs  137.71 µs  448.34 µs  448.34 µs  448.34 µs
+(exit 0)
+$ dbussee watch --service com.example.Dialogs --bodies decoded --duration 3
+     0.498  signal  org.freedesktop.DBus -> -  /org/freedesktop/DBus org.freedesktop.DBus.NameOwnerChanged(sss)  [:1.9, , :1.9]
+     0.498  call    :1.9 -> com.example.Dialogs  /dialogs com.example.Dialogs.Ask(s), serial 2  [question 4]
+     0.499  return  :1.2 -> :1.9  reply to 2  [yes]
+     0.499  signal  org.freedesktop.DBus -> -  /org/freedesktop/DBus org.freedesktop.DBus.NameOwnerChanged(sss)  [:1.9, :1.9, ]
+     0.501  signal  org.freedesktop.DBus -> -  /org/freedesktop/DBus org.freedesktop.DBus.NameOwnerChanged(sss)  [:1.10, , :1.10]
+     0.501  call    :1.10 -> com.example.Dialogs  /dialogs com.example.Dialogs.Ask(s), serial 2  [question 5]
+     0.501  return  :1.2 -> :1.10  reply to 2  [yes]
+     0.501  signal  org.freedesktop.DBus -> -  /org/freedesktop/DBus org.freedesktop.DBus.NameOwnerChanged(sss)  [:1.10, :1.10, ]
+     0.502  signal  org.freedesktop.DBus -> -  /org/freedesktop/DBus org.freedesktop.DBus.NameOwnerChanged(sss)  [:1.11, , :1.11]
+     0.503  call    :1.11 -> com.example.Dialogs  /dialogs com.example.Dialogs.Ask(s), serial 2  [question 6]
+     1.504  signal  org.freedesktop.DBus -> -  /org/freedesktop/DBus org.freedesktop.DBus.NameOwnerChanged(sss)  [:1.11, :1.11, ]
+11 messages shown. Stopped: the duration ran out.
+(exit 0)
+$ dbussee pending --match interface='com.example.Dialogs' --duration 3
+After listening 3 s to 8 messages, 3 calls were waiting for a reply when it ended:
+
+      2.61 s  :1.13 -> com.example.Dialogs (:1.2 python3 (2605347))
+              com.example.Dialogs.Ask on /dialogs, serial 2
+      2.60 s  :1.14 -> com.example.Dialogs (:1.2 python3 (2605347))
+              com.example.Dialogs.Ask on /dialogs, serial 2
+      2.60 s  :1.15 -> com.example.Dialogs (:1.2 python3 (2605347))
+              com.example.Dialogs.Ask on /dialogs, serial 2
+
+What this can't see:
+  A call made before the recording began isn't seen, so it can't be counted as waiting.
+  A call whose reply the recording's rules didn't take looks as if it is waiting. --service and --all take replies; a --match rule may not.
+  A call that asked for no reply isn't counted.
+  A call is waiting as of the end of the recording. Its caller may have given up, which never shows on the bus.
+  A chain is a callee that had a call of its own outstanding while its caller waited: Evidence of a wait, not proof of its cause.
+(exit 0)
+$ dbussee --quiet record --all --stream --size-cap 8 --budget 4 --max-messages 100000 --until-file /var/tmp/dialog.o8KQ4y/stop --out /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/long.json
+(exit 0)
+$ dbustell health /home/user/lamco-dbus-tools/docs/use-cases/a-dialog-that-hangs-now-and-then/out/long.json
+Bus (session): dbus-daemon 1.16.2
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 2 well-known, 1 connections, 1 names that can be started
+Instrument: 13 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 1 notices
+
+BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
+    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+(exit 0)

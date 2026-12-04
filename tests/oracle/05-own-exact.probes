@@ -1,0 +1,4 @@
+own com.example.Svc
+own com.example.Svc.Sub
+own com.example.SvcX
+own com.example.Other

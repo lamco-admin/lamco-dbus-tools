@@ -1,0 +1,24 @@
+{
+  "activatable_names": null,
+  "bus": "address unix:path=/var/tmp/WORK/none.sock",
+  "capture_tool": "dbussee",
+  "capture_version": "0.1.0",
+  "connections": 0,
+  "examined": false,
+  "findings": [
+    {
+      "detail": "no connection to the address unix:path=/var/tmp/WORK/none.sock bus: failed to connect to `unix:path=/var/tmp/WORK/none.sock`: No such file or directory (os error 2)",
+      "id": "BUS-001",
+      "records": [],
+      "severity": "notice",
+      "title": "No bus answered"
+    }
+  ],
+  "implementation": "not known (the bus gave no process id for itself)",
+  "messages": 0,
+  "notices": 1,
+  "problems": 0,
+  "schema_version": "v1",
+  "version": null,
+  "well_known_names": 0
+}

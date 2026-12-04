@@ -1,0 +1,6 @@
+1 activations. Request to name taken is on the recorder's clock, ± 14.6 µs: The longest the bus took to answer a call to itself, which it answers at once. Request to started is to journald's receipt of the bus's or the service manager's line, on the same monotonic clock, and also holds however long journald took to receive it.
+
+com.example.Reporter: started, requested by :1.91 with a call to org.freedesktop.DBus.Introspectable.Introspect
+    started 4.75 ms after the request: dbus-broker's launcher ran it in a unit of its own making
+    name taken 106.34 ms after the request, ± 14.6 µs
+    the activation environment changed 1.11 s after the request: EXAMPLE_SETTINGS_DIR

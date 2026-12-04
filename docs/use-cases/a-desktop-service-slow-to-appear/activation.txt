@@ -1,0 +1,7 @@
+1 activations. Request to name taken is on the recorder's clock, ± 569.94 µs: The longest the bus took to answer a call to itself, which it answers at once. Request to started is to journald's receipt of the bus's or the service manager's line, on the same monotonic clock, and also holds however long journald took to receive it.
+
+com.example.Previewer: started, requested by :1.178 with a call to com.example.Previewer.Ping
+    started 19.73 µs before the recorder read the request, which it read late: the service manager ran its unit
+    name taken 2.62 s after the request, ± 569.94 µs
+    the service manager has a unit for it: com-example-previewer.service
+    the service wrote: cache loaded

@@ -1,0 +1,92 @@
+1 1000 user seat0 902  user    tty2 no -
+2 1000 user -     995  manager -    no -
+4 1000 user -     1199 user    -    no -
+
+== the machine
+Linux 7.3.4-200.fc44.x86_64 x86_64
+Fedora Linux 44 (Workstation Edition)
+
+== the tarball's programs
+lamco-dbus-tools-0.4.0-x86_64-unknown-linux-musl.tar.gz
+e823fdd4f10e906f50a08ecc3d505a638f427a505e04f2e7d72b04ad595f68bd
+dbussee 0.4.0
+dbusdo 0.4.0
+dbustell 0.4.0
+dbuskeep 0.4.0
+dbussee-monitor 0.4.0
+/var/tmp/ldt-phase1/lamco-dbus-tools-0.4.0-x86_64-unknown-linux-musl/dbussee: ELF 64-bit LSB pie executable, x86-64
+
+== dbussee check, the session bus
+Bus (session): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 5 well-known, 11 connections, 100 names that can be started
+Instrument: 42 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 0 notices
+exit=0
+
+== dbussee check, the system bus
+Bus (system): dbus-broker 37
+    Read from the process behind the bus. Its program is closed to this user, so the version is what the file its command line names prints for --version: A file on disk, which an upgrade since the bus started may have replaced.
+Names: 19 well-known, 34 connections, 48 names that can be started
+Instrument: 116 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 0 notices
+exit=0
+
+== a recording of the session bus while dbusdo calls it, read back
+50 calls, 50 answered, 0 not with a reply. At the caller: min 19.22 µs, median 45.6 µs, 95th 90.3 µs, 99th 135.47 µs, max 135.47 µs
+exit=0
+capture written to /var/tmp/ldt-phase1/rec.json
+record exit=0
+Bus (session): dbus-broker 37
+    Read from the process behind the bus, and what its program prints for --version.
+Names: 5 well-known, 11 connections, 100 names that can be started
+Instrument: 42 questions, all to the bus itself and none able to start a service
+Traffic: 124 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 0 notices
+exit=0
+50 of the caller's 50 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min  19.22 µs  median   45.6 µs  95th   90.3 µs  99th 135.47 µs  max 135.47 µs
+  At the bus             min    120 ns  median    2.5 µs  95th  14.42 µs  99th  21.88 µs  max  21.88 µs
+  Both trips together    min    2.7 µs  median  40.41 µs  95th  86.12 µs  99th 134.94 µs  max 134.94 µs
+
+At the caller is from sending the call to reading its answer; at the bus, from the bus passing the call on to it passing the answer on, as the recorder saw them, each good to ± 21.88 µs. Both trips together are the first less the second: The call's way to the bus and the answer's way back.
+The distributions agree: At each percentile, minimum to the median, the span at the bus is no longer than at the caller, within that. A percentile is judged with at least ten calls above it, so a few late stamps can't decide it: The 99th needs 1,000 calls, these are 50. 5 calls' answers the recorder read after the caller did, by up to 43.73 µs: Each is judged by its span at the bus less that, the least its stamp was late by. The maximum is one call, and any error on it is that call's.
+How the trips split between the way out and the way back isn't known better than 65.61 µs: The recorder read some answers that long after the caller did, so its stamps run late by at least that.
+exit=0
+
+== the system bus, recorded by this user through the helper
+Installed /usr/libexec/lamco-dbus-tools/dbussee-monitor, setuid root and executable by the group lamco-dbus-monitor.
+Members of lamco-dbus-monitor can now record the system bus: dbussee record --bus system --service NAME
+Add one with: usermod -aG lamco-dbus-monitor NAME (they log in again for it to count).
+exit=0
+Note: This bus is dbus-broker, which never applies a rule's destination, so `destination='org.freedesktop.login1'` will take messages sent to anyone, and --service everything. With dbuskeep keeping the bus, --rules-as-specified applies it as the specification says.
+capture written to /var/tmp/ldt-phase1/login.json
+record exit=0
+Bus (system): dbus-broker 37
+    Read from the process behind the bus. Its program is closed to this user, so the version is what the file its command line names prints for --version: A file on disk, which an upgrade since the bus started may have replaced.
+Names: 23 well-known, 39 connections, 48 names that can be started
+Instrument: 134 questions, all to the bus itself and none able to start a service
+Traffic: 113 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 1 problems, 1 notices
+
+BUS-004 (notice): dbus-broker took messages to anyone for a rule naming a destination
+exit=0
+Removed /usr/libexec/lamco-dbus-tools/dbussee-monitor. The group lamco-dbus-monitor is kept: groupdel lamco-dbus-monitor removes it.
+
+== the kernel part, from the tarball's unit
+exit=0
+activating
+the kernel part isn't running: /run/lamco-dbus-tools/keep/kernel.sock couldn't be reached (No such file or directory (os error 2)). It's `dbuskeep kernel`, built with the kernel feature
+exit=1
+100 calls, 100 answered, 0 not with a reply. At the caller: min 20.42 µs, median 34.12 µs, 95th 60.7 µs, 99th 416.59 µs, max 2.33 ms
+exit=0
+capture written to /var/tmp/ldt-phase1/krec.json
+record exit=0
+/var/tmp/ldt-phase1/krec.json: --split needs the kernel's stamps, and this recording hasn't them. Record with --kernel, with dbuskeep kernel running.
+exit=1
+
+== left as found
+no group lamco-dbus-monitor
+  gone: /usr/libexec/lamco-dbus-tools
+  gone: /usr/bin/dbuskeep
+  gone: /usr/lib/systemd/system/dbuskeep-kernel.service

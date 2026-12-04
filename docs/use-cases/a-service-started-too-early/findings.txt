@@ -1,0 +1,3 @@
+ACT-005 (problem): A service started before the activation environment was complete
+    com.example.Reporter took its name 1.01 s before the activation environment was changed, setting EXAMPLE_SETTINGS_DIR. A program's environment is set when it starts, so it runs without EXAMPLE_SETTINGS_DIR. A service started later gets it.
+    Records: 171, 221, 233

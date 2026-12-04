@@ -1,0 +1,27 @@
+io.lamco.rdp-server (user, x86_64/master), runtime org.freedesktop.Platform/x86_64/26.08
+
+Layers, merged in this order:
+  runtime                  /home/user/.local/share/flatpak/runtime/org.freedesktop.Platform/x86_64/26.08/active/metadata  (nothing about the buses)
+  application              /home/user/.local/share/flatpak/app/io.lamco.rdp-server/x86_64/master/active/metadata
+      session  io.lamco.RdpServer=own
+      system   org.freedesktop.login1=talk
+
+The session bus, through the proxy with:
+  --filter
+  --own=io.lamco.rdp-server.*
+  --own=org.mpris.MediaPlayer2.io.lamco.rdp-server.*
+  --own=io.lamco.RdpServer
+  --call=org.freedesktop.portal.*=*
+  --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*
+
+The system bus, through the proxy with:
+  --filter
+  --talk=org.freedesktop.login1
+
+Flatpak's own reading (flatpak info --show-permissions) is the same on the buses.
+
+Running: instance 1357985569, application pid 3807
+  proxy 3804 for unix:path=/run/user/1000/bus: --filter --own=io.lamco.rdp-server.* --own=org.mpris.MediaPlayer2.io.lamco.rdp-server.* --own=io.lamco.RdpServer --call=org.freedesktop.portal.*=* --broadcast=org.freedesktop.portal.*=@/org/freedesktop/portal/*: the same as read from the files
+  proxy 3804 for unix:path=/var/run/dbus/system_bus_socket: --filter --talk=org.freedesktop.login1: the same as read from the files
+  proxy 3804 for unix:path=/run/user/1000/at-spi/bus: --filter --sloppy-names --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerRegistered@/org/a11y/atspi/registry --broadcast=org.a11y.atspi.Registry=org.a11y.atspi.Registry.EventListenerDeregistered@/org/a11y/atspi/registry --call=org.a11y.atspi.Registry=org.a11y.atspi.Socket.Embed@/org/a11y/atspi/accessible/root --call=org.a11y.atspi.Registry=org.a11y.atspi.Socket.Unembed@/org/a11y/atspi/accessible/root --call=org.a11y.atspi.Registry=org.a11y.atspi.Registry.GetRegisteredEvents@/org/a11y/atspi/registry --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.GetKeystrokeListeners@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.GetDeviceEventListeners@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.NotifyListenersSync@/org/a11y/atspi/registry/deviceeventcontroller --call=org.a11y.atspi.Registry=org.a11y.atspi.DeviceEventController.NotifyListenersAsync@/org/a11y/atspi/registry/deviceeventcontroller --filter --call=io.lamco.rdp-server.Sandboxed.*=org.a11y.atspi.Socket.Embedded: a bus the files' reading doesn't cover
+  its connections on the session bus: :1.129

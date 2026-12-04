@@ -1,0 +1,25 @@
+== Ubuntu 24.04.5 LTS, kernel 6.8.0-146-generic
+== active security modules: lockdown,capability,landlock,yama,apparmor
+== /sys/fs/bpf before: 1 entries
+== the unit: active
+     Active: active (running) since Wed 2026-12-02 20:22:05 CST; 2s ago
+   Main PID: 2031 (dbuskeep)
+== the process: root     unconfined CapEff:	000000c000000000
+== the system bus, as root
+capture written to /var/tmp/kunit-d/sys.json
+-- logind:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 35.11 µs, 95th 46.92 µs, max 53.29 µs
+    in the service: median 5.57 µs, 95th 10.08 µs, max 18.48 µs
+    across the four sockets: median 24.77 µs, 95th 36.31 µs, max 113.13 µs
+== the user's session bus
+-- no notification service runs on this desktop
+capture written to /var/tmp/kunit-d/rec.json
+-- the user's service manager:
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 17.53 µs, 95th 24.54 µs, max 37.99 µs
+    in the service: median 7.13 µs, 95th 11.48 µs, max 25.42 µs
+    across the four sockets: median 29.44 µs, 95th 40.01 µs, max 65.1 µs
+== kernel-status
+dbuskeep kernel 0.1.0 (process 2031) at /run/lamco-dbus-tools/keep/kernel.sock: 2 buses watched, 2569 events held of 2569 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 6 times.
+== after: /sys/fs/bpf 1 entries, unit 0, /usr/bin/dbuskeep 0, process 0

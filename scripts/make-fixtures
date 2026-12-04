@@ -1,0 +1,56 @@
+#!/bin/bash
+# Writes the reference captures under tests/fixtures/captures from private buses, scrubbed
+# of what names this machine and its user. Run it after a change to what a capture holds,
+# look at the difference, and commit it with the change.
+#
+#   scripts/make-fixtures            dbus-daemon, and dbus-broker when LAMCO_DBUS_BROKER_DIR names it
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$PWD/target}
+cargo build --quiet --bin dbussee
+B=$CARGO_TARGET_DIR/debug/dbussee
+OUT=tests/fixtures/captures
+W=$(mktemp -d /var/tmp/dbus-tools-fixtures.XXXXXX)
+trap 'pkill -f "config-file.$W" 2>/dev/null; rm -rf "$W"' EXIT
+conf() {
+cat > "$W/bus.conf" <<XML
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig><type>session</type><listen>unix:path=$W/bus.sock</listen><auth>EXTERNAL</auth>
+<policy context="default"><allow send_destination="*"/><allow receive_sender="*"/><allow own="*"/></policy></busconfig>
+XML
+}
+# The capture with nothing that names this machine, its user, or this run's directory.
+scrub() {
+    python3 - "$1" "$W" <<'PY'
+import json, os, re, sys
+path, work = sys.argv[1], sys.argv[2]
+user, home = os.environ.get("USER", ""), os.path.expanduser("~")
+text = open(path).read()
+text = text.replace(work, "/var/tmp/WORK").replace(home, "/home/USER")
+if user:
+    text = re.sub(r"\b%s\b" % re.escape(user), "USER", text)
+capture = json.loads(text)
+capture["host"] = "example-host"
+capture["timestamp"] = "2026-01-01T00:00:00.000000000+00:00"
+capture["clock"]["machine_id"] = "0" * 32
+capture["clock"]["boot_id"] = "00000000-0000-0000-0000-000000000000"
+open(path, "w").write(json.dumps(capture, indent=2) + "\n")
+PY
+}
+conf
+rm -f "$W/bus.sock"; dbus-daemon --config-file="$W/bus.conf" --nofork 2>/dev/null & sleep 0.5
+"$B" --address "unix:path=$W/bus.sock" observe --out "$OUT/dbus-daemon-observe.json" 2>/dev/null; scrub "$OUT/dbus-daemon-observe.json"
+pkill -f "config-file=$W" || true; sleep 0.3
+if [ -n "${LAMCO_DBUS_BROKER_DIR:-}" ]; then
+    rm -f "$W/bus.sock"
+    systemd-socket-activate -E XDG_RUNTIME_DIR -E DBUS_SESSION_BUS_ADDRESS -l "$W/bus.sock" bwrap --dev-bind / / \
+        --overlay-src /usr/bin --tmp-overlay /usr/bin \
+        --ro-bind "$LAMCO_DBUS_BROKER_DIR/dbus-broker" /usr/bin/dbus-broker \
+        --ro-bind "$LAMCO_DBUS_BROKER_DIR/dbus-broker-launch" /usr/bin/dbus-broker-launch \
+        /bin/sh -c "LISTEN_PID=\$\$ exec /usr/bin/dbus-broker-launch --scope user --config-file '$W/bus.conf'" 2>/dev/null &
+    sleep 0.7
+    "$B" --address "unix:path=$W/bus.sock" observe --out "$OUT/dbus-broker-observe.json" 2>/dev/null; scrub "$OUT/dbus-broker-observe.json"
+    pkill -f "config-file '$W" || true; pkill -f "config-file $W" || true
+fi
+"$B" --address "unix:path=$W/none.sock" observe --out "$OUT/no-bus-observe.json" 2>/dev/null; scrub "$OUT/no-bus-observe.json"
+ls -1 "$OUT"

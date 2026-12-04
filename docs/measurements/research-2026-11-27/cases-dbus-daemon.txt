@@ -1,0 +1,19 @@
+== case 0: control, everything allowed
+  call with interface                                        OK
+  call without interface                                     ERR other org.freedesktop.DBus.Error.Failed: Missing interface
+== case 1: deny send_interface=com.example.Svc
+  call with interface                                        ERR other org.freedesktop.DBus.Error.AccessDenied: Rejected send message, 2 matched rules; type="method_call",
+  call without interface                                     ERR other org.freedesktop.DBus.Error.AccessDenied: Rejected send message, 2 matched rules; type="method_call",
+== case 1b: only deny send_destination=com.example.Svc
+  call Echo to com.example.Svc                               ERR other org.freedesktop.DBus.Error.AccessDenied: Rejected send message, 2 matched rules; type="method_call",
+== case 2: deny send_destination=Svc, then allow send_destination_prefix=com.other send_member=Echo
+  call Echo to com.example.Svc                               ERR other org.freedesktop.DBus.Error.AccessDenied: Rejected send message, 2 matched rules; type="method_call",
+dbus-daemon[1144703]: [session uid=1000 pid=1144703 pidfd=4] Rejected send message, 2 matched rules; type="method_call", sender=":1.1" (uid=1000 pid=1144713 comm="/var/tmp/dbus-tools-research/overhead
+== case 3: deny send_destination=Svc, then allow send_error=com.example.Err
+  call Echo to com.example.Svc                               OK
+== case 4: allow own=com.example.Svc only
+  own com.example.Svc.Sub                                    ERR fdo org.freedesktop.DBus.Error.AccessDenied: Connection ":1.1" is not allowed to own the service "com.exam
+  own com.example.Other                                      ERR fdo org.freedesktop.DBus.Error.AccessDenied: Connection ":1.2" is not allowed to own the service "com.exam
+== case 5: policy block for an unknown user holding a deny
+  call Echo to com.example.Svc                               OK
+dbus[1144769]: Unknown username "no-such-user-xyz" in message bus configuration file

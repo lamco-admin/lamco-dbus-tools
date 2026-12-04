@@ -1,0 +1,16 @@
+com.example.Printer.fixed.conf on a base of System, probed as user:
+  dbus-daemon D-Bus Message Bus Daemon 1.16.2: started
+  dbus-broker dbus-broker 37: started
+  dbus-daemon  call com.example.Printer com.example.Printer.Admin Reset / denied   
+      by the base, line 9 <deny send_type="method_call"/>
+  dbus-daemon  call com.example.Printer - Reset /                   denied   
+      by the base, line 9 <deny send_type="method_call"/>
+  dbus-daemon  call com.example.Printer com.example.Printer Print / allowed  
+      by com.example.Printer.fixed.conf:6 <allow send_destination="com.example.Printer" send_interface="com.example.Printer"/>
+  dbus-broker  call com.example.Printer com.example.Printer.Admin Reset / denied   
+      by the base, line 9 <deny send_type="method_call"/>
+  dbus-broker  call com.example.Printer - Reset /                   denied   
+      by the base, line 9 <deny send_type="method_call"/>
+  dbus-broker  call com.example.Printer com.example.Printer Print / allowed  
+      by com.example.Printer.fixed.conf:6 <allow send_destination="com.example.Printer" send_interface="com.example.Printer"/>
+The evaluator agrees with every daemon on every probe.

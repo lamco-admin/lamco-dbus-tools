@@ -1,0 +1,20 @@
+{
+  "answers": [
+    {
+      "observed": "denied",
+      "probe": "call com.example.Svc com.example.Svc Echo /"
+    },
+    {
+      "observed": "denied",
+      "probe": "call com.example.Svc - Echo /"
+    },
+    {
+      "observed": "allowed",
+      "probe": "call com.example.Elsewhere com.example.Svc Echo /"
+    }
+  ],
+  "base": "open",
+  "implementation": "daemon",
+  "started": true,
+  "version": "D-Bus Message Bus Daemon 1.16.2"
+}

@@ -1,0 +1,16 @@
+<node>
+  <interface name="com.example.Catalog">
+    <method name="Find"><arg name="title" type="s" direction="in"/><arg name="id" type="u" direction="out"/></method>
+    <method name="Forget"><arg name="id" type="u" direction="in"/></method>
+    <signal name="Added"><arg name="id" type="u"/></signal>
+    <property name="Count" type="u" access="read"/>
+    <property name="Owner" type="s" access="readwrite"/>
+    <property name="Mode" type="s" access="readwrite"/>
+    <property name="Shelf" type="s" access="read">
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+  </interface>
+  <interface name="com.example.Old"/>
+  <node name="shelf1"/>
+  <node name="shelf2"/>
+</node>

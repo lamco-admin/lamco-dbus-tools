@@ -1,0 +1,20 @@
+== SIGSTOP
+bus rss before: 4252 kB
+at 4 s: bus rss 135356 kB; recorder alive: yes
+a call to the unrelated service at 4 s: exit 0
+sender: load exit 124 
+after load: bus rss 135920 kB; unrelated service alive: yes
+a call to the unrelated service after: exit 0
+recorder alive after SIGCONT: yes
+recorder exit 0: 
+the stream ended: cut_short
+== SIGTSTP
+bus rss before: 136376 kB
+at 4 s: bus rss 136376 kB; recorder alive: no
+a call to the unrelated service at 4 s: exit 0
+sender: {"sent":19999,"secs":10.00} load exit 0 
+after load: bus rss 136376 kB; unrelated service alive: yes
+a call to the unrelated service after: exit 0
+recorder alive after SIGCONT: no
+recorder exit 0: 
+the stream ended: cut_short

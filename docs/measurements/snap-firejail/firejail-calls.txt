@@ -1,0 +1,8 @@
+-- dbus-send: the portal's settings version, which the profile grants
+Error org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Settings”
+-- dbus-send: the user's service manager, which it doesn't
+Error org.freedesktop.DBus.Error.ServiceUnknown: org.freedesktop.DBus.Error.ServiceUnknown
+-- busctl: the portal's settings version
+
+** (process:8083): WARNING **: 17:26:51.019: Invalid message header read
+Call failed: Transport endpoint is not connected

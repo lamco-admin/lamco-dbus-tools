@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Takes this machine's identity out of the documentation's stored outputs:
+Its host name, its machine id, the ids of its boots and the login of whoever
+ran them, in every tracked file under docs/ and tests/fixtures/. Each is replaced the same way every
+time, the ids by a hash of themselves, so two captures of one machine still
+compare as one and a page and its capture still agree.
+
+Unlike `dbustell scrub` it keeps message bodies, which the use cases replay
+and quote. The machines the use cases name (deb13-gnome, fedora45-gnome and
+the rest) are test machines named for their distributions and are kept.
+
+With --check, changes nothing and exits 1 naming each file that still holds
+this machine's identity, so the gate can hold the documentation to it.
+"""
+
+import getpass
+import hashlib
+import json
+import pathlib
+import re
+import socket
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HOST_STAND_IN = "workstation"
+LOGIN_STAND_IN = "user"
+# Binary files, read by the programs, which a scrub here would break; their
+# contents are checked to hold none of this machine's identity when stored.
+BINARY = {".gz", ".pcapng", ".pcap", ".png", ".o"}
+
+
+def hashed_hex(value, n=32):
+    return hashlib.sha256(("lamco-dbus-tools doc-scrub " + value).encode()).hexdigest()[:n]
+
+
+def hashed_uuid(value):
+    h = hashed_hex(value)
+    return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:32]}"
+
+
+def tracked():
+    out = subprocess.run(
+        ["git", "ls-files", "docs", "tests/fixtures"], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.split()
+    files = []
+    for p in out:
+        path = ROOT / p
+        if path.suffix in BINARY or not path.is_file():
+            continue
+        try:
+            path.read_text()
+        except UnicodeDecodeError:
+            continue
+        files.append(path)
+    return files
+
+
+def boot_ids(texts, machine_id):
+    """Every boot id that a capture of this machine names beside its machine id."""
+    found = set()
+    for t in texts:
+        if machine_id not in t:
+            continue
+        for m in re.finditer(r'"boot_id"\s*:\s*"([0-9a-f-]{32,36})"', t):
+            found.add(m.group(1))
+    try:
+        found.add(pathlib.Path("/proc/sys/kernel/random/boot_id").read_text().strip())
+    except OSError:
+        pass
+    return found
+
+
+def main():
+    check = "--check" in sys.argv
+    host = socket.gethostname().split(".")[0]
+    machine_id = pathlib.Path("/etc/machine-id").read_text().strip()
+    files = tracked()
+    texts = {p: p.read_text(errors="surrogateescape") for p in files}
+    login = getpass.getuser()
+    swaps = [
+        (re.compile(rf"\b{re.escape(host)}\b"), HOST_STAND_IN),
+        (re.compile(machine_id), hashed_hex(machine_id)),
+        # A login, lower case as logins are, wherever it stands as a word: In
+        # a home directory's path, after --user, in "probed as".
+        (re.compile(rf"\b{re.escape(login)}\b"), LOGIN_STAND_IN),
+    ]
+    for b in sorted(boot_ids(texts.values(), machine_id)):
+        swaps.append((re.compile(re.escape(b)), hashed_uuid(b)))
+        # The same id written without its dashes, as some records keep it.
+        swaps.append((re.compile(re.escape(b.replace("-", ""))), hashed_hex(b)))
+    changed = []
+    for p, t in texts.items():
+        new = t
+        for pattern, stand_in in swaps:
+            new = pattern.sub(stand_in, new)
+        if new != t:
+            changed.append(p.relative_to(ROOT))
+            if not check:
+                p.write_text(new, errors="surrogateescape")
+    if check:
+        if changed:
+            print(f"{len(changed)} files hold this machine's name, its ids or a login; run scripts/doc-scrub:")
+            for c in changed:
+                print(f"  {c}")
+            sys.exit(1)
+        print("No file holds this machine's name, its ids or a login.")
+        return
+    for p in changed:
+        if p.suffix == ".json":
+            text = (ROOT / p).read_text()
+            try:
+                # A streamed capture is a record a line.
+                try:
+                    json.loads(text)
+                except ValueError:
+                    for line in text.splitlines():
+                        if line.strip():
+                            json.loads(line)
+            except ValueError as e:
+                print(f"{p}: no longer reads as JSON after the scrub: {e}")
+                sys.exit(2)
+    print(f"{len(changed)} files scrubbed of this machine's name, its ids and a login.")
+
+
+main()

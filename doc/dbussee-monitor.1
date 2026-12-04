@@ -1,0 +1,96 @@
+.\" Generated from the help registry. Do not edit: Change the registry and regenerate.
+.TH DBUSSEE\-MONITOR 1 "" "lamco\-dbus\-tools 0.4.0" "lamco\-dbus\-tools"
+.SH NAME
+dbussee\-monitor \- The helper that becomes a monitor, reads and guards in a process of its own, and passes each message on to the recorder. It does nothing else.
+.SH SYNOPSIS
+dbussee\-monitor [FLAGS] <command> [arguments]
+.SH DESCRIPTION
+The helper that becomes a monitor, reads and guards in a process of its own, and passes each message on to the recorder. It does nothing else.
+.PP
+It may hold commands of these layers: listen.
+.SH OPTIONS
+.TP
+\fB\-\-json\fR
+Write output as JSON. An error is then a JSON object on standard output as well
+.TP
+\fB\-v, \-\-verbose\fR
+Say more about what is being done, on standard error
+.TP
+\fB\-q, \-\-quiet\fR
+Say nothing but results and errors
+.TP
+\fB\-\-no\-color\fR
+Never color the output
+.TP
+\fB\-h, \-\-help\fR
+The program's terse help.
+.TP
+\fB\-V, \-\-version\fR
+The program's version.
+.SH COMMANDS
+.SS listen
+Become a monitor and pass each message to standard output, until standard input closes
+.PP
+\fBlisten (\-\-bus <session|system> | \-\-address <address>) (\-\-match <rule>... | \-\-all) [\-\-budget\-bytes <n>] [\-\-accept\-known\-flaw]\fR
+.TP
+\fI\-\-bus <session|system>\fR
+Which bus. Default: session.
+.TP
+\fI\-\-address <address>\fR
+A bus by its address. Never with privilege.
+.TP
+\fI\-\-match <rule>\fR
+A match rule as the bus reads it. May be given more than once.
+.TP
+\fI\-\-all\fR
+Every message.
+.TP
+\fI\-\-budget\-bytes <n>\fR
+Bytes that may wait to be passed on before the helper detaches itself. Default: 16 MiB.
+.TP
+\fI\-\-accept\-known\-flaw\fR
+Listen to a system bus whose dbus\-daemon is older than 1.16.4, which has the flaw BUS\-003 names. dbussee record passes it on when given it.
+.PP
+Needs: A bus. For the system bus, the helper installed with privilege, and the caller in its group.
+.PP
+Layer: listen.
+.PP
+Maturity: beta.
+.PP
+dbussee record \-\-helper runs it; a person rarely does. It leaves the caller's session and process group, becomes a monitor with the rules given, and writes a hello, one frame for each message with its arrival on CLOCK_MONOTONIC, and an end, to standard output. It stops when standard input closes, or on SIGTERM, and exits 0. When more than its budget waits to be written, because whoever reads its output has stopped, it closes its connection and exits 3; when the bus closes it, 4. The frames are described in docs/reference/helper.md.
+.PP
+Examples:
+.nf
+    dbussee\-monitor listen \-\-bus session \-\-all < /dev/null | head \-c 0
+.fi
+.SS help
+Every command in detail, or one command or group in full
+.PP
+\fBhelp [<command> | <group>]\fR
+.TP
+\fI[<command> | <group>]\fR
+A command or a group of commands. Without one, every command is listed.
+.PP
+Needs: Nothing. It reads no bus and no file.
+.PP
+Maturity: stable.
+.PP
+Three forms of help come from one registry: `\-\-help` gives the flags and a table of commands, `help` gives every command with its syntax, and `help <command>` gives one command in full. On a name it doesn't know, it says so and lists the names it does.
+.PP
+Examples:
+.nf
+    dbussee\-monitor help
+    dbussee\-monitor help listen
+.fi
+.SH EXIT STATUS
+.TP
+0
+The command did its job.
+.TP
+1
+The command failed.
+.TP
+2
+A usage error, or the time limit ran out.
+.SH SEE ALSO
+\fBdbussee\fR(1), \fBdbusdo\fR(1), \fBdbustell\fR(1), \fBdbuskeep\fR(1), \fBlamco\-dbus\-tools\fR(7)
