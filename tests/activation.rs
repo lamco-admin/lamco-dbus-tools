@@ -12,7 +12,20 @@ pub(crate) fn monotonic_ns() -> u64 {
     u64::try_from(t.tv_sec).unwrap_or(0) * 1_000_000_000 + u64::try_from(t.tv_nsec).unwrap_or(0)
 }
 
+/// How long a recorder is given to become a monitor before a test acts. The
+/// recorder says nothing when it's listening, and under a machine's full load
+/// (both of the gate's test runs, and builds beside them) 700 ms was too short
+/// for it on dbus-broker: It missed the start the test made and found none.
+const SETTLE: Duration = Duration::from_secs(2);
+
+async fn settle() {
+    tokio::time::sleep(SETTLE).await;
+}
+
+/// Records for `seconds` after the settle, which the recording's length takes
+/// in, so a longer settle never shortens what a test has to act in.
 fn record(bus: &PrivateBus, out: &std::path::Path, seconds: &str) -> std::process::Child {
+    let seconds = (seconds.parse::<u64>().expect("whole seconds") + SETTLE.as_secs()).to_string();
     Command::new(env!("CARGO_BIN_EXE_dbussee"))
         .args([
             "--quiet",
@@ -21,7 +34,7 @@ fn record(bus: &PrivateBus, out: &std::path::Path, seconds: &str) -> std::proces
             "record",
             "--all",
             "--duration",
-            seconds,
+            &seconds,
             "--out",
         ])
         .arg(out)
@@ -64,7 +77,7 @@ async fn a_slow_start_is_timed_within_its_uncertainty(kind: BusKind) {
     };
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "4");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let requested = monotonic_ns();
     let waiting = tokio::spawn(async move {
@@ -161,7 +174,7 @@ async fn a_failed_start_says_why(kind: BusKind) {
     };
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "3");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let answer = tokio::time::timeout(
         Duration::from_secs(2),
@@ -339,7 +352,7 @@ async fn a_refusal_names_its_log_line(kind: BusKind) {
     let _echo = bus.echo_service().await;
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "2");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let refused = caller
         .call_method(
@@ -491,7 +504,7 @@ async fn a_clean_start_shows_none(kind: BusKind) {
     };
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "5");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let owner = start_and_take(&bus, &caller, name).await;
     // Asking for a running service to be started starts nothing, so a caller
@@ -551,7 +564,7 @@ async fn an_unknown_name_is_found(kind: BusKind) {
     };
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "2");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let answer = caller
         .call_method(
@@ -594,7 +607,7 @@ async fn a_caller_that_left_is_found(kind: BusKind) {
     };
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "3");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let waiting = tokio::spawn(async move {
         let _ = caller
@@ -655,7 +668,7 @@ async fn an_environment_set_too_late_is_found(kind: BusKind) {
     let _unset = Unset(variable.clone());
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "3");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let owner = start_and_take(&bus, &caller, name).await;
     let env = std::collections::HashMap::from([(variable.as_str(), "dark")]);
@@ -742,7 +755,7 @@ async fn a_start_around_its_unit_is_found(kind: BusKind) {
     };
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "3");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let owner = start_and_take(&bus, &caller, &name).await;
     tokio::task::spawn_blocking(move || ended(child))
@@ -775,7 +788,7 @@ async fn a_restart_is_two_starts(kind: BusKind) {
     };
     let out = bus.dir().join("rec.json");
     let child = record(&bus, &out, "6");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    settle().await;
     let caller = bus.connect().await;
     let first = start_and_take(&bus, &caller, name).await;
     drop(first);

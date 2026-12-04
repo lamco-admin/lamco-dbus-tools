@@ -1,6 +1,6 @@
 # Record a bus's traffic
 
-*Describes version 0.4.0.*
+*Describes version 0.4.1.*
 
 `dbussee record` listens to a bus and keeps each message. `watch` shows them as they pass, and `pending`
 shows what's left waiting. All three take the same flags for what to listen to, and all refuse to run

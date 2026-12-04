@@ -1,6 +1,6 @@
 # Doing no harm
 
-*Describes version 0.4.0. Measured from 2026-11-27 to 12-01 on private buses and the fleet; each section names
+*Describes version 0.4.1. Measured from 2026-11-27 to 12-01 on private buses and the fleet; each section names
 its measurement, and `docs/measurements/stage-2/README.md` has the first runs and how to repeat them.*
 
 A tool that watches a bus is a participant on it. These are the ways it can disturb what it watches, what

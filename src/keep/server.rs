@@ -771,7 +771,6 @@ pub(crate) async fn run(settings: Settings) -> Result<(), Fault> {
     };
     let listener = bind(&path)?;
     let budget = monitor::budget(cmdline.as_deref(), None);
-    let listening_since_ns = timing::monotonic_now_ns();
     let state = Arc::new(Mutex::new(State {
         history: VecDeque::new(),
         held_bytes: 0,
@@ -784,51 +783,63 @@ pub(crate) async fn run(settings: Settings) -> Result<(), Fault> {
         stopping: false,
     }));
     let unique_name = monitor_bus.unique_name();
-    let info = Arc::new(Info {
-        hello: Hello {
-            unique_name,
-            rules: Vec::new(),
-            budget_bytes: budget.bytes,
-            budget_basis: budget.basis.clone(),
-            pid: std::process::id(),
-            privileged: rustix::process::geteuid().is_root(),
-            service: Some(Service {
-                program: "dbuskeep".to_owned(),
-                version: env!("CARGO_PKG_VERSION").to_owned(),
-                socket: path.display().to_string(),
-                window_ms: u64::try_from(settings.window.as_millis()).unwrap_or(u64::MAX),
-                held_cap_bytes: settings.held_cap_bytes,
-                listening_since_ns,
-            }),
-        },
-        bus_id: bus_id.clone(),
-        target: settings.target.label(),
-        window: settings.window,
-        own_uid: rustix::process::geteuid().as_raw(),
-        reading,
-    });
     let (to, from) = std::sync::mpsc::channel::<Taken>();
     let held = Arc::new(AtomicU64::new(0));
     let keeper = {
         let (state, held, settings) = (Arc::clone(&state), Arc::clone(&held), settings.clone());
         std::thread::spawn(move || keep(&from, &held, &state, &settings))
     };
-    {
-        let (state, info) = (Arc::clone(&state), Arc::clone(&info));
-        std::thread::spawn(move || {
-            for stream in listener.incoming().flatten() {
-                let (state, info) = (Arc::clone(&state), Arc::clone(&info));
-                std::thread::spawn(move || serve(stream, &state, &info));
-            }
-        });
-    }
-    println!(
-        "dbuskeep: keeping {} of bus {bus_id} ({}), answering at {}",
-        crate::lens::calls::span(nanos(settings.window)),
-        settings.target.label(),
-        path.display()
-    );
-    let _ = std::io::stdout().flush();
+    // Readers are answered, and the service says it's ready, only once the
+    // bus has made it a monitor: Until then nothing is kept, and a reader
+    // answered earlier would be told the history starts before it does. A
+    // reader that connects meanwhile waits in the socket's backlog.
+    let attached = {
+        let (state, budget, path, bus_id, settings) = (
+            Arc::clone(&state),
+            budget.clone(),
+            path.clone(),
+            bus_id.clone(),
+            settings.clone(),
+        );
+        move |listening_since_ns: u64| {
+            let info = Arc::new(Info {
+                hello: Hello {
+                    unique_name,
+                    rules: Vec::new(),
+                    budget_bytes: budget.bytes,
+                    budget_basis: budget.basis.clone(),
+                    pid: std::process::id(),
+                    privileged: rustix::process::geteuid().is_root(),
+                    service: Some(Service {
+                        program: "dbuskeep".to_owned(),
+                        version: env!("CARGO_PKG_VERSION").to_owned(),
+                        socket: path.display().to_string(),
+                        window_ms: u64::try_from(settings.window.as_millis()).unwrap_or(u64::MAX),
+                        held_cap_bytes: settings.held_cap_bytes,
+                        listening_since_ns,
+                    }),
+                },
+                bus_id: bus_id.clone(),
+                target: settings.target.label(),
+                window: settings.window,
+                own_uid: rustix::process::geteuid().as_raw(),
+                reading,
+            });
+            std::thread::spawn(move || {
+                for stream in listener.incoming().flatten() {
+                    let (state, info) = (Arc::clone(&state), Arc::clone(&info));
+                    std::thread::spawn(move || serve(stream, &state, &info));
+                }
+            });
+            println!(
+                "dbuskeep: keeping {} of bus {bus_id} ({}), answering at {}",
+                crate::lens::calls::span(nanos(settings.window)),
+                settings.target.label(),
+                path.display()
+            );
+            let _ = std::io::stdout().flush();
+        }
+    };
     let stop = async {
         let mut term =
             tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).ok();
@@ -837,7 +848,9 @@ pub(crate) async fn run(settings: Settings) -> Result<(), Fault> {
             Some(()) = async { match term.as_mut() { Some(t) => t.recv().await, None => std::future::pending().await } } => Stop::Interrupt,
         }
     };
-    let ended = monitor::listen(monitor_bus, Vec::new(), &budget, &to, &held, stop).await;
+    let ended =
+        monitor::listen_announcing(monitor_bus, Vec::new(), &budget, &to, &held, stop, attached)
+            .await;
     drop(to);
     let _ = keeper.join();
     let _ = std::fs::remove_file(&path);

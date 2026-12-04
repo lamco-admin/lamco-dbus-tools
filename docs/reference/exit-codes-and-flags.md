@@ -1,6 +1,6 @@
 # Exit codes and the flags every program takes
 
-Describes version 0.4.0, with exit status 141 of 2026-12-01.
+Describes version 0.4.1, with exit status 141 of 2026-12-01.
 
 ## Exit codes
 

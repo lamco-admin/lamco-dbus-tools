@@ -1,6 +1,6 @@
 # The `dbusdo` chain
 
-Describes version 0.4.0. The source of truth is `src/chain.rs`, and `dbusdo help` prints the
+Describes version 0.4.1. The source of truth is `src/chain.rs`, and `dbusdo help` prints the
 same from the registry.
 
 `dbusdo` takes its flags first and then a chain: Commands that run in order, left to right, in one run.

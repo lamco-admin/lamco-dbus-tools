@@ -194,6 +194,21 @@ pub(crate) async fn listen(
     held: &AtomicU64,
     stop: impl std::future::Future<Output = Stop>,
 ) -> Result<Report, Fault> {
+    listen_announcing(bus, rules, budget, to, held, stop, |_| {}).await
+}
+
+/// As [`listen`], and `attached` is called once the bus has made the
+/// connection a monitor, with the moment it did, before any message is read:
+/// What's sent from then on is taken, and nothing before it can be.
+pub(crate) async fn listen_announcing(
+    bus: Bus,
+    rules: Vec<String>,
+    budget: &Budget,
+    to: &Sender<Taken>,
+    held: &AtomicU64,
+    stop: impl std::future::Future<Output = Stop>,
+    attached: impl FnOnce(u64),
+) -> Result<Report, Fault> {
     let mut conn = bus.into_connection();
     conn.set_max_queued(NonZeroUsize::new(QUEUE).expect("not zero"));
     let unique_name = conn.unique_name().map(ToString::to_string);
@@ -212,6 +227,7 @@ pub(crate) async fn listen(
         crate::transport::bus::fault_of(&e, "org.freedesktop.DBus.Monitoring.BecomeMonitor")
     })?;
     let started_ns = timing::monotonic_now_ns();
+    attached(started_ns);
     let (mut messages, mut bytes, mut high_water) = (0_u64, 0_u64, 0_u64);
     tokio::pin!(stop);
     let end = loop {

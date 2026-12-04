@@ -1,6 +1,6 @@
 # Auditing a machine
 
-*Describes version 0.4.0. Written earlier and run again as written on 2026-12-01, on Debian 13: Every step and what it says of the output holds.*
+*Describes version 0.4.1. Written earlier and run again as written on 2026-12-01, on Debian 13: Every step and what it says of the output holds.*
 
 This lesson audits your machine's system bus from its files: Who may call and own each name, what runs
 behind it and how hardened that is, what the permission files grant, and then what changed after a test

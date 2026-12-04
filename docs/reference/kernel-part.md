@@ -1,6 +1,6 @@
 # The kernel-level part: `dbuskeep kernel`
 
-*Describes version 0.4.0. The source of truth is `kernel/dbus_hooks.bpf.c`, `src/kernel/` and
+*Describes version 0.4.1. The source of truth is `kernel/dbus_hooks.bpf.c`, `src/kernel/` and
 `src/lens/kernel_legs.rs`.*
 
 Layer 7. Hooks in the kernel stamp each D-Bus message at every socket it crosses, which is the only way to
@@ -67,7 +67,8 @@ The hooks see every bus they're told of, so the service decides who gets which e
 A recorder tells the service to watch its bus (`watch`) before it starts listening and asks for that bus's
 events of its own span when it stops (`events`). A bus stays watched until the service stops. The hooks hold
 64 buses, so a user other than root may add at most 8; one asking for more is refused and told so, and root
-may add more or restart the part. That's held by the code, and hasn't been run against the loaded part.
+may add more or restart the part. Run against the loaded part on Fedora 44: Eight granted, the ninth refused
+(`docs/measurements/watch-limit/`).
 
 ## The refusal
 

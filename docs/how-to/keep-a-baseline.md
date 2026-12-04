@@ -1,6 +1,6 @@
 # Keep a baseline, and see what changed
 
-*Describes version 0.4.0.*
+*Describes version 0.4.1.*
 
 A collection is a capture, so last month's and today's compare.
 

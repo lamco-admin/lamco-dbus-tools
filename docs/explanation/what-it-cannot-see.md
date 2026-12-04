@@ -1,6 +1,6 @@
 # What it can't see
 
-*Describes version 0.4.0, which builds every stage of the design; `README.md` lists every command and what it does.*
+*Describes version 0.4.1, which builds every stage of the design; `README.md` lists every command and what it does.*
 
 A diagnostic tool is only as trustworthy as its account of its own limits. These are the toolkit's.
 

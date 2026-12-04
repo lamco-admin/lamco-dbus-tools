@@ -1,6 +1,6 @@
 # What lamco-dbus-tools is
 
-*Describes version 0.4.0, which builds every stage of the design; `README.md` lists every command and what it does.*
+*Describes version 0.4.1, which builds every stage of the design; `README.md` lists every command and what it does.*
 
 D-Bus is how programs on a Linux machine talk to each other: The desktop to its settings, an application
 to the network service, a sandboxed program to the portal that opens a file for it. When it works nobody

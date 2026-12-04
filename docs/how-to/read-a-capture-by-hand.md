@@ -1,6 +1,6 @@
 # Read a capture's records by hand
 
-*Describes version 0.4.0. Every command here was run on 2026-12-01 against captures in this repository:
+*Describes version 0.4.1. Every command here was run on 2026-12-01 against captures in this repository:
 `docs/measurements/stage-13/records/` made by its `run.sh`, the kernel part's measurements, and a test fixture.*
 
 `dbustell` reads captures for you. When a question isn't one of its lenses, or a capture is to go into another

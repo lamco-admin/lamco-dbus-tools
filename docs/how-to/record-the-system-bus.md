@@ -1,6 +1,6 @@
 # Record the system bus as an ordinary user
 
-*Describes version 0.4.0.*
+*Describes version 0.4.1.*
 
 The system bus lets only a privileged connection listen. Install the helper once, as root, and give the
 right to the users who need it:

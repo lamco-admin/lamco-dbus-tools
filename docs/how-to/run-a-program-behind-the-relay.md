@@ -1,6 +1,6 @@
 # Run one program under observation, behind the relay
 
-*Describes version 0.4.0.*
+*Describes version 0.4.1.*
 
 Needs `dbusdo` and a bus this user can connect to. Layer 6: The program's connection goes through the
 relay, and the bus sees the relay's process instead of the program's. It suits a program started for the

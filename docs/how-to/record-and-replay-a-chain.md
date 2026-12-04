@@ -1,6 +1,6 @@
 # How to record a `dbusdo` run and play it back
 
-Describes version 0.4.0. In this version the commands a chain can hold are the ones that shape it
+Describes version 0.4.1. In this version the commands a chain can hold are the ones that shape it
 (`pause`, `retry`, `soft`), so what's recorded is timing. The same steps record and replay calls on a bus
 once those commands exist.
 

@@ -1,6 +1,6 @@
 # Two bus implementations
 
-*Measurements of 2026-11-27 to 12-01, and reading of both programs' source. Describes version 0.4.0.*
+*Measurements of 2026-11-27 to 12-01, and reading of both programs' source. Describes version 0.4.1.*
 
 Two programs implement the bus on Linux desktops and servers. dbus-daemon is the original. dbus-broker
 is the default on Fedora and Arch, and Ubuntu announced the move for 26.10. Debian 13 ships dbus-daemon.

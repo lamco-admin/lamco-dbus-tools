@@ -1,6 +1,6 @@
 # Documentation
 
-lamco-dbus-tools 0.4.0 reads a bus, records its traffic with the host's
+lamco-dbus-tools 0.4.1 reads a bus, records its traffic with the host's
 journal beside it, records the system bus through its helper, analyzes the recordings, and drives a bus:
 Calls timed at the caller, replays, load, and one program run behind a recording relay. It reads and
 tests what each sandbox is granted, and audits a machine's bus policy and what's behind each name. What's here is
@@ -46,6 +46,7 @@ into `doc/`.
 | `how-to/read-a-recording.md` | Timing, what's stuck, names, errors, signals, comparing two captures, and a bundle for a bug report |
 | `how-to/` | The other tasks: Build it, which bus, who owns a name, over ssh, a recorded chain |
 | `reference/` | Captures, findings, layers, exit codes and flags, chains, mirrored sources |
+| `measurements/watch-limit/README.md` | The kernel part's limit on watched buses, against the loaded part |
 | `measurements/release-0.4.0/README.md` | The release process's own tarballs on Fedora 44, Ubuntu 26.04 and Debian 13 for 64-bit ARM, and the verifier's refusal the first run found |
 | `measurements/stage-2/README.md` | What the recorder costs, measured on both bus implementations |
 | `use-cases/README.md` | Four problems worked from symptom to cause on real machines: A stall, a refusal on the system bus, a Flatpak application's missing grant, a policy file on dbus-broker |

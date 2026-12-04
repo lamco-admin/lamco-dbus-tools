@@ -1,16 +1,13 @@
 [package]
 name = "lamco-dbus-tools"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 rust-version = "1.89"
-# The crate goes to crates.io from the public repository only, and only when
-# that release is approved at the time. This line is the guard until then.
-publish = false
 license = "MIT OR Apache-2.0"
 description = "A toolkit that records, measures, diagnoses and audits D-Bus: dbussee watches, dbusdo drives, dbustell analyzes, dbuskeep keeps the last minutes."
 authors = ["Lamco Development LLC <office@lamco.io>"]
 repository = "https://github.com/lamco-admin/lamco-dbus-tools"
-homepage = "https://lamco.ai"
+homepage = "https://lamco.ai/products/lamco-dbus-tools/"
 readme = "README.md"
 keywords = ["dbus", "d-bus", "diagnostics", "tracing", "linux"]
 categories = ["command-line-utilities", "development-tools::debugging", "development-tools::profiling"]
@@ -45,6 +42,22 @@ kernel = ["dep:aya"]
 # Entry points for fuzzing the readers of input other people write (`fuzz/`).
 # Not for use otherwise.
 fuzzing = []
+
+# docs.rs has no clang for the kernel part's in-kernel programs, so the
+# documentation is built without the kernel feature; build.rs compiles nothing
+# then.
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+# cargo-binstall takes a release's tarball in the place of a build. A release
+# has one for each of x86_64 and aarch64, static, named
+# lamco-dbus-tools-<version>-<target>.tar.gz, with one directory of that name at
+# its top and the five programs in it. There's no gnu tarball: cargo-binstall
+# falls back to the musl one on Linux.
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ version }-{ target }.tar.gz"
+bin-dir = "{ name }-{ version }-{ target }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
 
 [lib]
 name = "lamco_dbus_tools"

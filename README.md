@@ -6,7 +6,7 @@ which bus implementation, what a sandboxed application may reach, and what chang
 service. They record without harming the bus, read what they recorded with no bus at all, and drive a bus
 with every act they make recorded and timed.
 
-This is version 0.4.0, licensed MIT OR Apache-2.0. It's been built and run on Debian 13, Fedora 45 and Ubuntu
+This is version 0.4.1, licensed MIT OR Apache-2.0. It's been built and run on Debian 13, Fedora 45 and Ubuntu
 24.04, on dbus-daemon and dbus-broker, on x86_64 and 64-bit ARM. [What has been run](#what-has-been-run-and-where)
 is listed below, with [what hasn't](#what-hasnt-been-run).
 
@@ -51,6 +51,22 @@ gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys CA11F781516743D5D9A1A12F
 gpg --verify SHA256SUMS.asc SHA256SUMS            # the list is the one that was signed
 sha256sum --check --ignore-missing SHA256SUMS     # the tarball you have is the one in the list
 ```
+
+### From crates.io
+
+```bash
+cargo install lamco-dbus-tools                     # the five programs, without the kernel part
+cargo install lamco-dbus-tools --features kernel   # with dbuskeep kernel
+```
+
+That builds and installs `dbussee`, `dbusdo`, `dbustell`, `dbuskeep` and `dbussee-monitor` from source,
+and needs Rust 1.89 or later. The default build needs nothing else. `--features kernel` compiles the
+in-kernel programs, and needs clang and libbpf's headers (`clang` and `libbpf-dev` on Debian and Ubuntu).
+`cargo binstall lamco-dbus-tools` takes a release's tarball in place of a build; it doesn't check the tarball's GPG signature, which [Verifying a download](#verifying-a-download) does. The crate is
+published from this repository at each release's tag.
+
+To install the helper setuid for the system bus, run `scripts/install-helper` from this repository with
+the path of the installed program: `sudo scripts/install-helper ~/.cargo/bin/dbussee-monitor`.
 
 ### From source
 
@@ -287,6 +303,7 @@ measurement pages it links to hold the scripts and the outputs. Nothing is liste
 | `dbuskeep-kernel.service` as a unit | Debian 13: As root with exactly `CAP_BPF` and `CAP_PERFMON`. 100 of 100 calls to logind on the system bus split at every socket, and on a desktop's session bus 100 of 100 to the user's service manager and 100 of 100 to its notification service. [The measurement](docs/measurements/kernel-unit/README.md) | 2026-12-02 |
 | `dbuskeep-kernel.service` on Fedora and Ubuntu | Fedora 44 with SELinux enforcing, with no denial, and Ubuntu 24.04: The system bus and the user's session bus split, every call, on both. [The measurement](docs/measurements/kernel-unit/README.md) | 2026-12-02 |
 | The kernel part and its unit on 64-bit ARM | Fedora 44 and Ubuntu 24.04, emulated, made from cloud images: Every split test that could run passed, and the unit split every call on both buses. [The measurement](docs/measurements/arm64/README.md) | 2026-12-02 |
+| The kernel part's limit of 8 watched buses for a user other than root | Fedora 44, the release tarball's unit: As an ordinary user, eight of ten sockets granted and the ninth and tenth refused with why, and one already watched granted again. [The run](docs/measurements/watch-limit/README.md) | 2026-12-04 |
 | `dbuskeep kernel --refuse` where the kernel doesn't enable the bpf security module | Ubuntu 24.04, kernel 6.8: It loaded and said it refused, and let the connection through, as the kernel attached the refusal and never called it. It's been fixed since: It now stops as it starts and says why. [The measurement](docs/measurements/refuse-without-bpf/README.md) | 2026-12-02 |
 
 ### On private buses, as the tests run them

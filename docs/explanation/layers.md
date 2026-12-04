@@ -1,6 +1,6 @@
 # The layers
 
-*Describes version 0.4.0, which builds every stage of the design; `README.md` lists every command and what it does.*
+*Describes version 0.4.1, which builds every stage of the design; `README.md` lists every command and what it does.*
 
 Looking at a bus isn't free, and some ways of looking change what's being looked at. The toolkit sorts
 everything it can do into eight layers by how much each intrudes, and confines each program to its layers

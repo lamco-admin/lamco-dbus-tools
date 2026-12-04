@@ -1,6 +1,6 @@
 # Time a service's start, and see why one failed
 
-*Describes version 0.4.0.*
+*Describes version 0.4.1.*
 
 A recording reads the journal for its own span once it has stopped listening, so it holds what the bus
 and the service manager said about each start. `dbustell activation` joins that to the messages.

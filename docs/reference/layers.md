@@ -1,6 +1,6 @@
 # Layers reference
 
-Describes version 0.4.0, with layer 7, the kernel part. The source of truth is `src/layer.rs`.
+Describes version 0.4.1, with layer 7, the kernel part. The source of truth is `src/layer.rs`.
 
 A layer says how much an action intrudes on the bus it looks at. Every command declares exactly one. A
 program holds only commands of the layers listed for it, and tests in `src/layer.rs` hold that.

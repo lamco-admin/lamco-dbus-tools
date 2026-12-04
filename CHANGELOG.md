@@ -4,6 +4,32 @@ All notable changes to lamco-dbus-tools are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A version names the toolkit as a whole: The
 programs `dbussee`, `dbusdo`, `dbustell`, `dbuskeep` and `dbussee-monitor` are released together.
 
+## [0.4.1] - 2026-12-04
+
+The crate is published on crates.io from this release, and one fix to `dbuskeep` goes with it.
+
+### Added
+
+- **The crate on crates.io.** `cargo install lamco-dbus-tools` installs the five programs, and `--features
+  kernel` adds the kernel part. `cargo binstall lamco-dbus-tools` takes a release's tarball instead of a
+  build.
+
+### Fixed
+
+- **`dbuskeep run` said it was ready before it was.** It printed where it answers, and answered readers,
+  before the bus had made it a monitor, and dated its history from then. Messages sent in that moment
+  weren't kept, though its history claimed them, so a recording that started from the history right after
+  the service began could miss them. It now announces itself and answers only once it's a monitor, and
+  its history starts then. A reader that connects sooner waits.
+
+### Changed
+
+- The manifest names the product page, <https://lamco.ai/products/lamco-dbus-tools/>, as its homepage.
+- The kernel part's limit of 8 watched buses for a user other than root has been run against the loaded
+  part, and its reference page says so.
+- The activation tests give a recorder two seconds to attach before they act, in place of 700 ms, which
+  wasn't enough under a machine's full load.
+
 ## [0.4.0] - 2026-12-04
 
 This is the first release. Its version follows lamco-dsi-tools 0.4.0, whose capture format it shares. The README
@@ -52,4 +78,5 @@ run, on which system and when.
   parts: Tutorials, how-to guides, reference and explanation, with seventeen use cases run for real and the
   measurements behind every figure.
 
+[0.4.1]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.1
 [0.4.0]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.0

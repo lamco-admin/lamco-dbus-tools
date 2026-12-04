@@ -1,6 +1,6 @@
 # The drift rules
 
-*Describes version 0.4.0. The source of truth is `src/interface/drift.rs`.*
+*Describes version 0.4.1. The source of truth is `src/interface/drift.rs`.*
 
 `dbustell drift <old> <new>` compares two descriptions of a service's interfaces and puts every
 difference in one of three classes:

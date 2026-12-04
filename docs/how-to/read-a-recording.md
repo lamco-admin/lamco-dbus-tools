@@ -1,6 +1,6 @@
 # Read a recording
 
-*Describes version 0.4.0.*
+*Describes version 0.4.1.*
 
 `dbustell` reads what `dbussee` wrote and touches no bus. Every command takes a capture file, or `-` for
 standard input, prints text, and with `--json` prints JSON instead. A stream reads as a document does, and

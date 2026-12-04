@@ -1,0 +1,16 @@
+dbuskeep 0.4.0
+dbuskeep kernel 0.4.0 (process 1244) at /run/lamco-dbus-tools/keep/kernel.sock: 0 buses watched, 0 events held of 0 read
+watch s0: granted
+watch s1: granted
+watch s2: granted
+watch s3: granted
+watch s4: granted
+watch s5: granted
+watch s6: granted
+watch s7: granted
+watch s8: refused: user 1000 has added 8 buses, the most one user may: The hooks hold a fixed number for every user. Root may add more, or restart the part to start again
+watch s9: refused: user 1000 has added 8 buses, the most one user may: The hooks hold a fixed number for every user. Root may add more, or restart the part to start again
+watch s0 again: granted
+dbuskeep kernel 0.4.0 (process 1244) at /run/lamco-dbus-tools/keep/kernel.sock: 8 buses watched, 0 events held of 0 read
+gone: /usr/bin/dbuskeep
+gone: /usr/lib/systemd/system/dbuskeep-kernel.service

@@ -1,6 +1,6 @@
 # Captures
 
-Describes version 0.4.0, with the service and the kernel part's sockets. The source of truth is `src/mechanism/`, and for `dbusdo`'s acts and the
+Describes version 0.4.1, with the service and the kernel part's sockets. The source of truth is `src/mechanism/`, and for `dbusdo`'s acts and the
 relay, `src/drive/`.
 
 A capture is the document every `dbussee` command and `dbusdo --out` write, and every `dbustell` command reads. Its format

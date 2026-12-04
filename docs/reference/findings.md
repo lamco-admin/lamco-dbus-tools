@@ -1,6 +1,6 @@
 # Findings
 
-Describes version 0.4.0. The source of truth is `CATALOG` in `src/lens/findings.rs`.
+Describes version 0.4.1. The source of truth is `CATALOG` in `src/lens/findings.rs`.
 
 A finding is a named, repeatable observation about a capture, worked out from its records. Its identifier
 never changes meaning. A finding that's dropped keeps its identifier retired, and a new one gets a new

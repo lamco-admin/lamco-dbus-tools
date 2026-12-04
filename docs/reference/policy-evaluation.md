@@ -1,6 +1,6 @@
 # Bus policy, as the toolkit reads and evaluates it
 
-Describes version 0.4.0. The source of truth is `src/policy/`: `grammar.rs` reads the files,
+Describes version 0.4.1. The source of truth is `src/policy/`: `grammar.rs` reads the files,
 `eval.rs` decides, `probe.rs` holds both to the real daemons. Written from dbus-daemon 1.16's
 `bus/config-parser.c` and `bus/policy.c` and dbus-broker 37's `src/launch/` and `src/bus/policy.c`, as
 report T9 read them, and checked against both daemons by the oracle cases.

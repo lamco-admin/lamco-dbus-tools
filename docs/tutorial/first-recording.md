@@ -1,6 +1,6 @@
 # Your first recording
 
-*Describes version 0.4.0. Written earlier and run again step by step on the final build on 2026-12-02, in
+*Describes version 0.4.1. Written earlier and run again step by step on the final build on 2026-12-02, in
 Fedora 45's GNOME session on dbus-broker (`docs/measurements/stage-13/tutorials/`).*
 
 This lesson takes you from nothing to a recording of one desktop notification, read back and seen live.
