@@ -7,16 +7,16 @@ when a file here differs from this table.
 
 **Canonical source:** lamco-dsi-tools, https://github.com/lamco-admin/lamco-dsi-tools.
 
-**Commit:** `61fa088cf8a858c2b0dcda1c10579f938e3d7b79`, the release tag `v0.4.0`
+**Commit:** `8a6d481c54a3ae0c6cda347046e82f1e06a8cd39`, the release tag `v0.5.0`
 
-**Mirrored:** 2026-12-04.
+**Mirrored:** 2026-12-10.
 
 | File here | File there | SHA-256 |
 |---|---|---|
 | `src/record.rs` | `src/record.rs` | `f007ec7280b881a4d56785ec6bfc2bbd7c2069c47984fbc7eabe63c72b05475d` |
-| `src/timing.rs` | `src/timing.rs` | `f20b839663c4a06e95c7e99d7e8b7e2147d243149a5d7b9b9a22c8eaebf796c6` |
-| `src/capture.rs` | `src/capture.rs` | `08f16fba603306afa5d57589d2946d3bde9abbed63f1752bcc2baf9eeae796c7` |
-| `src/capture_stream.rs` | `src/capture_stream.rs` | `00dedb2b70fb7e0af2c5304baa16b80a54416a0b81294d88fb77bccbd76e99ca` |
+| `src/timing.rs` | `src/timing.rs` | `cfcc7b7dde369a201bdac387bc2ff67406a7ad2a6e47a0ab8cb931aa3fb9838f` |
+| `src/capture.rs` | `src/capture.rs` | `1e5f15e407f97b9269f27e1dce6d05acc61c2e67bcad7cad2d4792c908d0c027` |
+| `src/capture_stream.rs` | `src/capture_stream.rs` | `7b0944cdee3172b9ef310f34048f7d8e6f005cd999750a94a6c396b66503416c` |
 | `src/fault.rs` | `src/fault.rs` | `77ed4c7232418ae1e13ea90bec349491b50524cb8cd09d95bd477e22e6fc0447` |
 | `src/help_core.rs` | `src/help_core.rs` | `cc94425b79421d306d9606b9cf763e42298a4f78206c543b300741274bd2e8f0` |
 

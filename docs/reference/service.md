@@ -1,6 +1,6 @@
 # The service: `dbuskeep`
 
-*Describes version 0.4.1, with the service applying a recording's rules. The source of truth is `src/keep/` and `src/listen/via_keep.rs`.*
+*Describes version 0.4.2, with the service applying a recording's rules. The source of truth is `src/keep/` and `src/listen/via_keep.rs`.*
 
 `dbuskeep run` is one monitor of a whole bus for every program that reads it, with the last `--window`
 seconds of what it read kept. It's never required: Every program works without it, and uses it when it

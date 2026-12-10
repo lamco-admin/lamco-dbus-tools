@@ -126,6 +126,11 @@ pub(crate) struct Exchange {
     pub sent_ns: u64,
     pub answered_ns: Option<u64>,
     pub answer: Answer,
+    /// Messages that carried the call's serial as a reply serial and weren't
+    /// its answer: Not a method return or an error, or not from the
+    /// connection called. Each was left, as libdbus 1.16.6 leaves them
+    /// (CVE-2026-143951), and counted.
+    pub not_answers: u32,
 }
 
 fn builder(ask: &CallAsk) -> zbus::message::Builder<'_> {
@@ -151,14 +156,31 @@ fn build(ask: &CallAsk) -> Result<Message, String> {
     msg.map_err(|e| format!("building the call: {e}"))
 }
 
-/// Sends `msg` and waits for its answer, by its serial.
+/// Whether a message from `from` may answer a call to `destination`, where
+/// that can be known without asking the bus: The bus answers for itself and a
+/// unique name for itself. A well-known name's owner isn't asked, since that
+/// would be another call; the bus routes the answer, and every bus measured
+/// (dbus-daemon 1.16.2 and 1.16.6, dbus-broker 37) drops a return from any
+/// connection but the one called. libdbus 1.16.6 checks no more than that.
+fn from_the_called(destination: Option<&str>, from: Option<&str>) -> bool {
+    match destination {
+        Some(d) if d == crate::transport::bus::DRIVER || d.starts_with(':') => from == Some(d),
+        _ => true,
+    }
+}
+
+/// Sends `msg` and waits for its answer: A method return or an error that
+/// carries its serial and comes from the connection called. Anything else
+/// carrying the serial is counted and left, as libdbus 1.16.6 leaves it.
 async fn send_and_wait(
     conn: &zbus::Connection,
     msg: &Message,
     timeout: Duration,
 ) -> Result<Exchange, String> {
     let serial = msg.primary_header().serial_num().get();
+    let destination = msg.header().destination().map(ToString::to_string);
     let mut stream = MessageStream::from(conn);
+    let mut not_answers = 0_u32;
     let sent_ns = timing::monotonic_now_ns();
     conn.send(msg).await.map_err(|e| format!("sending: {e}"))?;
     let wait = async {
@@ -169,6 +191,15 @@ async fn send_and_wait(
                 continue;
             }
             let answered_ns = timing::monotonic_now_ns();
+            if !matches!(h.message_type(), Type::MethodReturn | Type::Error)
+                || !from_the_called(
+                    destination.as_deref(),
+                    h.sender().map(zbus::names::UniqueName::as_str),
+                )
+            {
+                not_answers += 1;
+                continue;
+            }
             return if h.message_type() == Type::Error {
                 let name = h.error_name().map(ToString::to_string).unwrap_or_default();
                 let text = m.body().deserialize::<String>().unwrap_or_default();
@@ -194,12 +225,14 @@ async fn send_and_wait(
             sent_ns,
             answered_ns: Some(answered_ns),
             answer,
+            not_answers,
         },
         Ok(None) | Err(_) => Exchange {
             serial,
             sent_ns,
             answered_ns: None,
             answer: Answer::TimedOut,
+            not_answers,
         },
     })
 }
@@ -256,6 +289,7 @@ fn call_record(
                     Native::U64(a.saturating_sub(sent.sent_ns))
                 }),
             ),
+            ("not_answers".to_owned(), Native::U32(sent.not_answers)),
         ]),
         sent.sent_ns,
     );

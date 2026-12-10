@@ -12,6 +12,17 @@ step "format" cargo fmt --check
 step "no stored output names this machine" scripts/doc-scrub --check
 step "every command, flag, finding and mechanism has its pages" scripts/doc-coverage --check
 step "clippy, pedantic, warnings denied" cargo clippy --all-targets --quiet -- -D warnings
+# Continuous integration lints with the Rust release its workflow pins, whose
+# clippy has lints an older one hasn't, so the gate lints with it too where
+# it's installed.
+pinned=$(grep -o -E 'RUSTUP_TOOLCHAIN: "[^"]+"' .github/workflows/ci.yml | cut -d'"' -f2)
+if [ -n "$pinned" ] && rustup run "$pinned" cargo --version >/dev/null 2>&1; then
+    features=()
+    echo 'int x;' | ${LAMCO_BPF_CLANG:-clang} -target bpfel -x c -c - -o /dev/null 2>/dev/null && features=(--features kernel)
+    step "clippy as continuous integration runs it, Rust $pinned" cargo "+$pinned" clippy --all-targets "${features[@]}" --quiet -- -D warnings
+else
+    notrun+=("clippy on Rust ${pinned:-?}, which continuous integration pins: not installed here")
+fi
 # The kernel feature compiles the in-kernel programs with clang for the BPF
 # target, so it's checked where clang can build for it.
 if echo 'int x;' | ${LAMCO_BPF_CLANG:-clang} -target bpfel -x c -c - -o /dev/null 2>/dev/null; then
@@ -32,13 +43,13 @@ fi
 dsi=${LAMCO_DSI_TOOLS_DIR:-$HOME/lamco-dsi-tools}
 if [ -d "$dsi/tests/fixtures/captures" ]; then export LAMCO_DSI_TOOLS_DIR=$dsi; else notrun+=("reading lamco-dsi-tools reference captures: its repository is not at $dsi"); fi
 echo "== tests"
-if LAMCO_DBUS_TOOLS_ALLOW_MISSING="$missing" cargo test --quiet -- --nocapture > target/gate-tests.log 2>&1; then echo "   PASS: tests"; else echo "   FAIL: tests"; tail -20 target/gate-tests.log; fail=1; fi
-grep -h -o -E '(RAN|NOT RUN): .*' target/gate-tests.log | sort -u | awk '{print "   " $0}'
+if LAMCO_DBUS_TOOLS_ALLOW_MISSING="$missing" cargo test --quiet -- --nocapture > "$CARGO_TARGET_DIR"/gate-tests.log 2>&1; then echo "   PASS: tests"; else echo "   FAIL: tests"; tail -20 "$CARGO_TARGET_DIR"/gate-tests.log; fail=1; fi
+grep -h -o -E '(RAN|NOT RUN): .*' "$CARGO_TARGET_DIR"/gate-tests.log | sort -u | awk '{print "   " $0}'
 # The same tests with dbuskeep keeping every private bus they start, so
 # each program that finds a service reads through it: Stage 9's criterion
 # that everything works the same with the service and without it.
 echo "== tests, with dbuskeep beside every bus"
-if LAMCO_DBUS_TOOLS_TEST_KEEP=1 LAMCO_DBUS_TOOLS_ALLOW_MISSING="$missing" cargo test --quiet -- --nocapture > target/gate-tests-keep.log 2>&1; then echo "   PASS: tests, with dbuskeep beside every bus"; else echo "   FAIL: tests, with dbuskeep beside every bus"; tail -20 target/gate-tests-keep.log; fail=1; fi
+if LAMCO_DBUS_TOOLS_TEST_KEEP=1 LAMCO_DBUS_TOOLS_ALLOW_MISSING="$missing" cargo test --quiet -- --nocapture > "$CARGO_TARGET_DIR"/gate-tests-keep.log 2>&1; then echo "   PASS: tests, with dbuskeep beside every bus"; else echo "   FAIL: tests, with dbuskeep beside every bus"; tail -20 "$CARGO_TARGET_DIR"/gate-tests-keep.log; fail=1; fi
 for target in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
     if rustup target list --installed 2>/dev/null | grep -qx "$target"; then
         flags=""; [ "$target" = aarch64-unknown-linux-musl ] && flags="-C linker=rust-lld -C link-self-contained=yes"
@@ -48,8 +59,8 @@ for target in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
     fi
 done
 # Every command line the pages quote, held to the programs just built.
-if [ -x target/x86_64-unknown-linux-musl/release/dbussee ]; then
-    step "every quoted command line matches the build" env LAMCO_DBUS_TOOLS_BIN=target/x86_64-unknown-linux-musl/release scripts/doc-commands
+if [ -x "$CARGO_TARGET_DIR"/x86_64-unknown-linux-musl/release/dbussee ]; then
+    step "every quoted command line matches the build" env LAMCO_DBUS_TOOLS_BIN="$CARGO_TARGET_DIR"/x86_64-unknown-linux-musl/release scripts/doc-commands
 else
     notrun+=("the quoted command lines: no static build to hold them to")
 fi

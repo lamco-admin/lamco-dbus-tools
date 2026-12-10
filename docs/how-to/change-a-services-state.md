@@ -1,6 +1,6 @@
 # Change a service's state: Start it, set a property, take its name, send a signal
 
-*Describes version 0.4.1. Run 2026-12-01 on Debian 13 against a private dbus-daemon 1.16.2 and a
+*Describes version 0.4.2. Run 2026-12-01 on Debian 13 against a private dbus-daemon 1.16.2 and a
 made-up service; `docs/measurements/stage-13/drive/` has the script, the service and what it printed.*
 
 `dbusdo` changes things on a bus, each act recorded at the caller with `--out`. Every act here is layer 4 or

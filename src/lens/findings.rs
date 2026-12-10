@@ -7,7 +7,8 @@
 use serde::Serialize;
 
 use crate::capture::Capture;
-use crate::lens::bus::{BusFacts, Implementation, version_numbers};
+use crate::lens::bus::{BusFacts, Implementation, Packaged, version_numbers};
+use crate::lens::traffic::Kind;
 use crate::lens::{activation, calls, errors, ownership, pending, queues, signals, traffic};
 use crate::record::Native;
 
@@ -152,6 +153,16 @@ pub(crate) const CATALOG: &[(&str, Severity, &str)] = &[
         "dbus-broker took messages to anyone for a rule naming a destination",
     ),
     (
+        "BUS-005",
+        Severity::Problem,
+        "This dbus-daemon is an upstream build without the reply fixes of 1.16.6",
+    ),
+    (
+        "BUS-006",
+        Severity::Notice,
+        "This dbus-daemon's upstream version predates fixes its package may carry",
+    ),
+    (
         "NAME-001",
         Severity::Notice,
         "The bus would not say who is behind a connection",
@@ -187,6 +198,11 @@ pub(crate) const CATALOG: &[(&str, Severity, &str)] = &[
         "The bus refused or couldn't deliver calls",
     ),
     ("CALL-005", Severity::Notice, "A call took a second or more"),
+    (
+        "CALL-006",
+        Severity::Problem,
+        "A message was sent to a caller as though it answered its call",
+    ),
     ("NAME-003", Severity::Notice, "A name changed hands"),
     (
         "NAME-004",
@@ -356,6 +372,82 @@ pub(crate) fn destinations_ignored(capture: &Capture) -> Vec<String> {
                 .collect()
         })
         .unwrap_or_default()
+}
+
+/// The findings of a dbus-daemon's version, by where its program came from:
+/// An upstream build has what its version says, and a distribution's package
+/// may carry fixes its upstream version predates, which only its own
+/// release can say.
+fn daemon_findings(version: Option<&str>, packaged: &Packaged) -> Vec<Finding> {
+    let Some(version) = version else {
+        return Vec::new();
+    };
+    let numbers = version_numbers(version);
+    let before = |fixed: &[u32]| numbers.as_slice() < fixed;
+    let mut predates = Vec::new();
+    if before(DAEMON_FIXED) {
+        predates.push("the monitoring flaw fixed in 1.16.4 (CVE-2026-120749)".to_owned());
+    }
+    if before(DAEMON_DROPS_POSED) {
+        predates.push(
+            "the reply flaws fixed in 1.16.6 (CVE-2026-143951 and CVE-2026-143952)".to_owned(),
+        );
+    }
+    if predates.is_empty() {
+        return Vec::new();
+    }
+    let mut found = Vec::new();
+    match packaged {
+        Packaged::Unowned => {
+            if before(DAEMON_FIXED) {
+                found.push(finding(
+                    "BUS-003",
+                    format!(
+                        "dbus-daemon {version}, which no package owns, so it's an upstream build. Before 1.16.4, an \
+                         unprivileged user could crash a system bus while a privileged monitor was attached to it. It \
+                         matters when this is a system bus and someone monitors it with privilege."
+                    ),
+                    Vec::new(),
+                ));
+            }
+            found.push(finding(
+                "BUS-005",
+                format!(
+                    "dbus-daemon {version}, which no package owns, so it's an upstream build without the fixes of \
+                     1.16.6. The bus takes a signal or a method call carrying a pending call's serial as the call's \
+                     reply and then refuses the true answer (CVE-2026-143952), and libdbus of the same release takes \
+                     such a message as the answer (CVE-2026-143951). On a system bus, a service can forge answers to \
+                     the callers it serves."
+                ),
+                Vec::new(),
+            ));
+        }
+        Packaged::Owned {
+            manager,
+            name,
+            version: release,
+        } => found.push(finding(
+            "BUS-006",
+            format!(
+                "dbus-daemon {version}, from the package {name} {release} ({manager}). Its upstream version predates \
+                 {}. A distribution carries such fixes under the version it patched, so the package's own changelog \
+                 or security notices say whether this one has them, and its upstream version doesn't.",
+                say_some(&predates)
+            ),
+            Vec::new(),
+        )),
+        Packaged::NotRead => found.push(finding(
+            "BUS-006",
+            format!(
+                "dbus-daemon {version}. Its upstream version predates {}. Which package it came from wasn't read, \
+                 and a distribution carries such fixes under the version it patched, so its upstream version alone \
+                 doesn't say whether it has them.",
+                say_some(&predates)
+            ),
+            Vec::new(),
+        )),
+    }
+    found
 }
 
 /// The first version of dbus-daemon without the flaw of BUS-003.
@@ -558,21 +650,7 @@ pub(crate) fn of(capture: &Capture, facts: &BusFacts) -> Vec<Finding> {
                 ));
             }
             Implementation::Daemon => {
-                if let Some(version) = facts
-                    .version
-                    .as_deref()
-                    .filter(|v| version_numbers(v).as_slice() < DAEMON_FIXED)
-                {
-                    found.push(finding(
-                        "BUS-003",
-                        format!(
-                            "dbus-daemon {version}. Before 1.16.4, an unprivileged user could crash a system bus while a \
-                             privileged monitor was attached to it. It matters when this is a system bus and someone \
-                             monitors it with privilege."
-                        ),
-                        Vec::new(),
-                    ));
-                }
+                found.extend(daemon_findings(facts.version.as_deref(), &facts.packaged));
             }
             Implementation::Broker => broker_findings(capture, &mut found),
         }
@@ -676,6 +754,7 @@ fn traffic_findings(capture: &Capture, traffic: &traffic::Traffic, found: &mut V
     }
     error_findings(capture, traffic, &calls, found);
     slow_findings(&calls, found);
+    posed_findings(capture, traffic, &calls, found);
     activation_findings(capture, traffic, &calls, found);
     name_findings(traffic, found);
     recording_findings(capture, traffic, found);
@@ -859,6 +938,93 @@ fn missed_findings(a: &activation::Activation, found: &mut Vec<Finding>) {
                 .flatten()
                 .collect(),
         ));
+    }
+}
+
+/// The first version of dbus-daemon that drops a signal or a method call
+/// carrying a reply serial (CVE-2026-143952).
+const DAEMON_DROPS_POSED: &[u32] = &[1, 16, 6];
+
+/// CALL-006: Messages sent to a caller as though they answered its call.
+/// What the bus does with one is said as measured on 2026-12-09 with the
+/// toolkit's tests, since a recording holds it either way: A monitor sees a
+/// message before the bus decides whether to deliver it.
+fn posed_findings(
+    capture: &Capture,
+    traffic: &traffic::Traffic,
+    calls: &calls::Calls<'_>,
+    found: &mut Vec<Finding>,
+) {
+    let Some(first) = calls.posed.first() else {
+        return;
+    };
+    let what = match first.posed.kind {
+        Kind::Signal => "a signal carrying its call's serial as a reply serial",
+        Kind::Call => "a method call carrying its call's serial as a reply serial",
+        Kind::Error => "an error from a connection other than the one called",
+        _ => "a return from a connection other than the one called",
+    };
+    let call = first.call;
+    let facts = crate::lens::bus::read(capture);
+    let bus = posed_on_bus(
+        &first.posed.kind,
+        &facts.implementation,
+        facts.version.as_deref(),
+    );
+    let mut records: Vec<usize> = calls
+        .posed
+        .iter()
+        .flat_map(|p| [p.call.record, p.posed.record])
+        .collect();
+    records.sort_unstable();
+    records.dedup();
+    found.push(finding(
+        "CALL-006",
+        format!(
+            "{}, {what}, from {} to {}, whose call went to {} {}.{}.{bus}",
+            if calls.posed.len() == 1 {
+                "One".to_owned()
+            } else {
+                format!("{}, the first", calls.posed.len())
+            },
+            who_is(
+                capture,
+                traffic,
+                first.posed.sender.as_deref().unwrap_or("-")
+            ),
+            call.sender.as_deref().unwrap_or("-"),
+            call.destination.as_deref().unwrap_or("-"),
+            call.interface.as_deref().unwrap_or("-"),
+            call.member.as_deref().unwrap_or("-"),
+        ),
+        records,
+    ));
+}
+
+/// What a bus does with a message posing as an answer, as measured.
+fn posed_on_bus(kind: &Kind, implementation: &Implementation, version: Option<&str>) -> String {
+    if !matches!(kind, Kind::Signal | Kind::Call) {
+        return " dbus-daemon 1.16.2 and 1.16.6 and dbus-broker 37 each drop a return from a connection \
+                other than the one called."
+            .to_owned();
+    }
+    match (implementation, version) {
+        (Implementation::Daemon, Some(v)) if version_numbers(v).as_slice() < DAEMON_DROPS_POSED => {
+            format!(
+                " This bus, dbus-daemon {v}, takes such a message as the reply and refuses the true answer \
+             (CVE-2026-143952), and a caller using libdbus before 1.16.6 takes it as its answer \
+             (CVE-2026-143951)."
+            )
+        }
+        (Implementation::Daemon, Some(v)) => {
+            format!(" This bus, dbus-daemon {v}, drops such a message before the caller sees it.")
+        }
+        (Implementation::Broker, _) => {
+            " dbus-broker 37 delivers such a message to the caller, and a caller \
+             using libdbus before 1.16.6 takes it as its answer (CVE-2026-143951)."
+                .to_owned()
+        }
+        _ => String::new(),
     }
 }
 
@@ -1146,5 +1312,48 @@ mod tests {
             );
             assert!(!title.ends_with('.'), "{id}: a title is not a sentence");
         }
+    }
+
+    #[test]
+    fn what_a_bus_does_with_a_message_posing_as_an_answer_is_said_by_its_version() {
+        let old = posed_on_bus(&Kind::Signal, &Implementation::Daemon, Some("1.16.4"));
+        assert!(
+            old.contains("takes such a message as the reply") && old.contains("CVE-2026-143952"),
+            "{old}"
+        );
+        let new = posed_on_bus(&Kind::Call, &Implementation::Daemon, Some("1.16.6"));
+        assert!(new.contains("drops such a message"), "{new}");
+        let broker = posed_on_bus(&Kind::Signal, &Implementation::Broker, Some("37"));
+        assert!(broker.contains("delivers such a message"), "{broker}");
+        assert!(!broker.contains("  "), "{broker}");
+        let unknown = posed_on_bus(&Kind::Signal, &Implementation::Daemon, None);
+        assert_eq!(unknown, "");
+        let other = posed_on_bus(&Kind::Return, &Implementation::Broker, None);
+        assert!(other.contains("each drop a return"), "{other}");
+    }
+
+    #[test]
+    fn a_daemon_older_than_a_fix_is_a_problem_only_as_an_upstream_build() {
+        let ids = |v: &str, p: &Packaged| -> Vec<&'static str> {
+            daemon_findings(Some(v), p).iter().map(|f| f.id).collect()
+        };
+        let debian = Packaged::Owned {
+            manager: "dpkg".to_owned(),
+            name: "dbus-daemon".to_owned(),
+            version: "1.14.10-1~deb12u2".to_owned(),
+        };
+        assert_eq!(ids("1.16.2", &Packaged::Unowned), ["BUS-003", "BUS-005"]);
+        assert_eq!(ids("1.16.4", &Packaged::Unowned), ["BUS-005"]);
+        assert_eq!(ids("1.16.6", &Packaged::Unowned), Vec::<&str>::new());
+        assert_eq!(ids("1.14.10", &debian), ["BUS-006"]);
+        assert_eq!(ids("1.16.4", &Packaged::NotRead), ["BUS-006"]);
+        assert_eq!(ids("1.16.6", &debian), Vec::<&str>::new());
+        let said = &daemon_findings(Some("1.14.10"), &debian)[0].detail;
+        assert!(
+            said.contains("dbus-daemon 1.14.10-1~deb12u2 (dpkg)")
+                && said.contains("1.16.4 (CVE-2026-120749) and the reply flaws"),
+            "{said}"
+        );
+        assert_eq!(daemon_findings(None, &Packaged::Unowned).len(), 0);
     }
 }

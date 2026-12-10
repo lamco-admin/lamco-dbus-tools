@@ -1,6 +1,6 @@
 # Run the service, for a user or for the system, and decide who may use it
 
-*Describes version 0.4.1.*
+*Describes version 0.4.2.*
 
 `dbuskeep` keeps the last minutes of a bus with one monitor, so a problem can be looked at after it
 happened, and every program that records the whole bus reads through it instead of adding a monitor of its

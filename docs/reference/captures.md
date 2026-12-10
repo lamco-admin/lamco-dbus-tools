@@ -1,6 +1,6 @@
 # Captures
 
-Describes version 0.4.1, with the service and the kernel part's sockets. The source of truth is `src/mechanism/`, and for `dbusdo`'s acts and the
+Describes version 0.4.2, with the service and the kernel part's sockets. The source of truth is `src/mechanism/`, and for `dbusdo`'s acts and the
 relay, `src/drive/`.
 
 A capture is the document every `dbussee` command and `dbusdo --out` write, and every `dbustell` command reads. Its format
@@ -74,6 +74,7 @@ Layer 1, with one step of layer 0. What the bus says of itself.
 | `driver_credentials` | An answer: The bus's credentials for itself |
 | `driver_process` | `pid`, `comm`, `exe`, `cmdline`, `cgroup` of the process those credentials name, from `/proc`. Present only when the bus gave a process id |
 | `driver_version` | `program`, `exit_code`, `stdout`, `stderr` of that program run with `--version`, and `program_from`: `exe` when the program was read from the process, `cmdline` when the process's program was closed to this user and the first word of its command line was used, `path` when that word was a bare name and the program of that name on `PATH` was used |
+| `driver_package` | The package that owns the program `driver_version` ran: `program`, `manager` (`dpkg`, `rpm` or `pacman`), `package` and `version`, the package's own release; or `owned_by` null and `asked`, the managers asked, when none owns it; or not read, when none of them is here. Present only when a program was found. Since 0.4.2 |
 
 **dbus-broker answers for itself with the process of its launcher.** Its `driver_process` is that of
 `dbus-broker-launch`, whose short name the kernel cuts to `dbus-broker-lau`. Measured with dbus-broker 37,
@@ -192,7 +193,7 @@ with one a monitor took: `dbustell timing --caller` joins them and keeps them ap
 
 | Member | Stamps | Payload |
 |---|---|---|
-| `call` | `sent`, just before sending; `answered`, just after reading the answer, when one came | `destination`, `path`, `interface` (or `null`), `member`, `signature`; `sender`, the caller's unique name, and `serial`, which join it to a recording; `pid`, `dbusdo`'s process, which joins it to the kernel's stamps; `repeat_index`, from 0; `no_auto_start`; `outcome`: `reply`, `error` or `timed_out`; `error`, with `name` and `message`; `reply`, the values; `took_ns` |
+| `call` | `sent`, just before sending; `answered`, just after reading the answer, when one came | `destination`, `path`, `interface` (or `null`), `member`, `signature`; `sender`, the caller's unique name, and `serial`, which join it to a recording; `pid`, `dbusdo`'s process, which joins it to the kernel's stamps; `repeat_index`, from 0; `no_auto_start`; `outcome`: `reply`, `error` or `timed_out`; `error`, with `name` and `message`; `reply`, the values; `took_ns`; `not_answers`, how many other messages carried the call's serial as a reply serial and were left: A signal or a method call, or a return from a connection other than the bus or the unique name called (CVE-2026-143951) |
 | `set` | As `call` | As `call`, for `org.freedesktop.DBus.Properties.Set` with the signature `ssv` |
 | `emit` | `sent` | `destination` (`null` for a broadcast), `path`, `interface`, `member`, `signature`, `sender`, `serial` |
 | `own` | `asked` | `name`; `replace`; `reply`, the bus's answer to `RequestName`: `primary_owner`, `in_queue`, `exists`, `already_owner`; `held_ns`, or `null` when the name wasn't taken |

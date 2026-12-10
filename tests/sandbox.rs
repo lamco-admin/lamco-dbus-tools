@@ -3,7 +3,7 @@
 
 use std::process::Command;
 
-use crate::harness::{BusKind, PrivateBus};
+use crate::harness::{BusKind, PrivateBus, Recorder};
 
 /// The research's argument set (T10, section 1.5), with its connections:
 /// One owning a granted and an ungranted name, and one owning a name under a
@@ -210,6 +210,14 @@ async fn a_running_application_is_tied_to_its_grant(kind: BusKind) {
         v
     };
     let socket = root.join("session-bus-proxy-test");
+    // A socket's path holds 107 bytes at most, and the proxy cuts a longer
+    // one short without a word, so no application reaches the bus through it.
+    assert!(
+        socket.as_os_str().len() < 108,
+        "the proxy's socket path {} is too long for a socket; name a shorter directory with \
+         LAMCO_DBUS_TOOLS_TEST_DIR",
+        socket.display()
+    );
     let options = [
         "--filter".to_owned(),
         format!("--own={app}.*"),
@@ -250,9 +258,8 @@ async fn a_running_application_is_tied_to_its_grant(kind: BusKind) {
             "--out",
         ])
         .arg(&rec)
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(std::time::Duration::from_millis(600)).await;
+        .recording()
+        .await;
     // The application calls one of its three granted names, by the name and
     // by its owner's unique name, and holds one of its own.
     let granted_unique = stand_ins[0]

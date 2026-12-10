@@ -67,6 +67,12 @@ fn activation_of(capture: &std::path::Path, name: &str) -> (serde_json::Value, O
 }
 
 async fn a_slow_start_is_timed_within_its_uncertainty(kind: BusKind) {
+    if !crate::harness::journal_for(&format!(
+        "a slow start against the journal's line on {}",
+        kind.name()
+    )) {
+        return;
+    }
     let name = "com.example.SlowStart";
     let Ok(bus) = PrivateBus::start_with_services(
         kind,
@@ -164,6 +170,12 @@ async fn slow_start_on_dbus_broker() {
 }
 
 async fn a_failed_start_says_why(kind: BusKind) {
+    if !crate::harness::journal_for(&format!(
+        "a failed start's logged reason on {}",
+        kind.name()
+    )) {
+        return;
+    }
     let name = "com.example.WontStart";
     let Ok(bus) = PrivateBus::start_with_services(
         kind,
@@ -345,6 +357,9 @@ async fn stopped_reader_on_dbus_broker() {
 
 /// A refused call is joined to the bus's own log line about it.
 async fn a_refusal_names_its_log_line(kind: BusKind) {
+    if !crate::harness::journal_for(&format!("a refusal's log line on {}", kind.name())) {
+        return;
+    }
     let deny = r#"<deny send_destination="com.example.Echo" send_interface="com.example.Echo" send_member="Fail"/>"#;
     let Ok(bus) = PrivateBus::start_with_policy(kind, "rfus", &[], deny) else {
         return;

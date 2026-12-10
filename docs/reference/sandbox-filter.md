@@ -1,6 +1,6 @@
 # The proxy's filter, as the toolkit evaluates it
 
-Describes version 0.4.1. The source of truth is `src/sandbox/filter.rs`, written from
+Describes version 0.4.2. The source of truth is `src/sandbox/filter.rs`, written from
 xdg-dbus-proxy 0.1.9's `flatpak-proxy.c` and held to the real proxy by `dbusdo sandbox probe`.
 
 xdg-dbus-proxy stands between a sandboxed program and a bus. Flatpak runs it for every application

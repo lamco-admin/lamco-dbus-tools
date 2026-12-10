@@ -47,12 +47,52 @@ pub(crate) struct Calls<'a> {
     pub answers_without_call: usize,
     /// The shortest time from a call the bus answered itself to its answer.
     pub floor_ns: Option<u64>,
+    /// Messages sent to a caller as though they answered its call, and not
+    /// paired with it.
+    pub posed: Vec<Posed<'a>>,
+}
+
+/// A message sent to a caller as though it answered its call: A signal or a
+/// method call carrying the call's serial as its reply serial, which libdbus
+/// before 1.16.6 took as the answer (CVE-2026-143951), or a return or an error
+/// from a connection other than the one the call reached.
+#[derive(Debug, Clone)]
+pub(crate) struct Posed<'a> {
+    pub call: &'a Msg,
+    pub posed: &'a Msg,
+}
+
+/// Whether `answer` comes from where `call` went: The bus for a call to the
+/// bus, the owner of its destination when the call was seen, or the bus
+/// answering for that owner. A call to a name nobody owned yet (a service
+/// started for it) can't be judged, and is taken.
+fn from_where_it_went(call: &Msg, answer: &Msg) -> bool {
+    let from = answer.sender.as_deref();
+    if from == Some(BUS) {
+        return true;
+    }
+    if call.destination.as_deref() == Some(BUS) {
+        return false;
+    }
+    call.owner.as_deref().is_none_or(|o| from == Some(o))
 }
 
 pub(crate) fn of(traffic: &Traffic) -> Calls<'_> {
     let mut calls = Calls::default();
     let mut open: HashMap<(&str, u32), usize> = HashMap::new();
     for msg in &traffic.msgs {
+        if matches!(msg.kind, Kind::Call | Kind::Signal)
+            && let Some(&i) = msg
+                .destination
+                .as_deref()
+                .zip(msg.reply_serial)
+                .and_then(|k| open.get(&k))
+        {
+            calls.posed.push(Posed {
+                call: calls.pairs[i].call,
+                posed: msg,
+            });
+        }
         match msg.kind {
             Kind::Call if msg.no_reply_expected() => calls.no_reply_asked += 1,
             Kind::Call => {
@@ -66,8 +106,17 @@ pub(crate) fn of(traffic: &Traffic) -> Calls<'_> {
             }
             Kind::Return | Kind::Error => {
                 let key = msg.destination.as_deref().zip(msg.reply_serial);
-                match key.and_then(|k| open.remove(&k)) {
-                    Some(i) => calls.pairs[i].answer = Some(msg),
+                match key.and_then(|k| open.get(&k).copied().map(|i| (k, i))) {
+                    Some((_, i)) if !from_where_it_went(calls.pairs[i].call, msg) => {
+                        calls.posed.push(Posed {
+                            call: calls.pairs[i].call,
+                            posed: msg,
+                        });
+                    }
+                    Some((k, i)) => {
+                        open.remove(&k);
+                        calls.pairs[i].answer = Some(msg);
+                    }
                     None => calls.answers_without_call += 1,
                 }
             }
@@ -243,6 +292,15 @@ pub(crate) fn preamble(calls: &Calls<'_>, traffic: &Traffic) -> String {
             calls.answers_without_call
         );
     }
+    if !calls.posed.is_empty() {
+        let _ = writeln!(
+            out,
+            "{} messages were sent to callers as though they answered their calls, and aren't counted as answers: \
+             A signal or a method call carrying the call's serial, or a return from a connection other than the one \
+             called. Finding CALL-006 names them.",
+            calls.posed.len()
+        );
+    }
     out
 }
 
@@ -415,5 +473,37 @@ mod tests {
         assert_eq!((x.calls, x.replies, x.errors), (2, 1, 1));
         assert_eq!(x.distribution.as_ref().map(|d| d.max_ns), Some(800));
         assert_eq!(x.slowest, Some((0, 3)));
+    }
+
+    #[test]
+    fn a_message_posing_as_an_answer_is_set_apart_and_the_true_answer_still_pairs() {
+        let mut call = msg(0, 100, Kind::Call, ":1.4", "s.x", 2, None);
+        call.owner = Some(":1.0".to_owned());
+        let t = traffic(vec![
+            call,
+            // From the service: A signal and a call carrying the serial.
+            msg(1, 200, Kind::Signal, ":1.0", ":1.4", 7, Some(2)),
+            msg(2, 210, Kind::Call, ":1.0", ":1.4", 8, Some(2)),
+            // From another connection: A return.
+            msg(3, 220, Kind::Return, ":1.1", ":1.4", 3, Some(2)),
+            // The true answer.
+            msg(4, 400, Kind::Return, ":1.0", ":1.4", 9, Some(2)),
+            // A call to the bus answered by another connection.
+            msg(5, 500, Kind::Call, ":1.4", BUS, 3, None),
+            msg(6, 510, Kind::Return, ":1.1", ":1.4", 4, Some(3)),
+            msg(7, 520, Kind::Return, BUS, ":1.4", 5, Some(3)),
+        ]);
+        let calls = of(&t);
+        let posed: Vec<usize> = calls.posed.iter().map(|p| p.posed.record).collect();
+        assert_eq!(posed, [1, 2, 3, 6]);
+        assert_eq!(calls.pairs[0].answer.map(|a| a.record), Some(4));
+        assert_eq!(calls.pairs[0].took_ns(), Some(300));
+        let to_bus = calls
+            .pairs
+            .iter()
+            .find(|p| p.call.destination.as_deref() == Some(BUS))
+            .expect("the call to the bus");
+        assert_eq!(to_bus.answer.map(|a| a.record), Some(7));
+        assert_eq!(calls.answers_without_call, 0);
     }
 }

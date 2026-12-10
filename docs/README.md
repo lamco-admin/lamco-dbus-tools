@@ -1,6 +1,6 @@
 # Documentation
 
-lamco-dbus-tools 0.4.1 reads a bus, records its traffic with the host's
+lamco-dbus-tools 0.4.2 reads a bus, records its traffic with the host's
 journal beside it, records the system bus through its helper, analyzes the recordings, and drives a bus:
 Calls timed at the caller, replays, load, and one program run behind a recording relay. It reads and
 tests what each sandbox is granted, and audits a machine's bus policy and what's behind each name. What's here is

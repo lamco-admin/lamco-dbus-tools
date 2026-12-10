@@ -1,6 +1,6 @@
 # How to find out which bus a machine runs
 
-Describes version 0.4.1.
+Describes version 0.4.2.
 
 ## What's needed
 

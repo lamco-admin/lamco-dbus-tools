@@ -107,6 +107,73 @@ pub(crate) fn start_keeper(address: &str, dir: &Path) -> Child {
 #[derive(Debug)]
 pub(crate) struct NotInstalled;
 
+/// dbus-broker starts every service through the user's systemd manager.
+/// Where there's none (a container without systemd), a test that has the bus
+/// start a service can't run, and says so rather than failing, when
+/// `LAMCO_DBUS_TOOLS_ALLOW_MISSING` names `dbus-broker-activation`.
+fn services_can_start(
+    kind: BusKind,
+    name: &str,
+    startable: &[(&str, &str)],
+) -> Result<(), NotInstalled> {
+    if kind != BusKind::Broker || startable.is_empty() || user_manager_running() {
+        return Ok(());
+    }
+    let allowed = std::env::var("LAMCO_DBUS_TOOLS_ALLOW_MISSING").unwrap_or_default();
+    assert!(
+        allowed
+            .split(',')
+            .any(|a| a.trim() == "dbus-broker-activation"),
+        "dbus-broker starts services through the user's systemd manager, which isn't running here, and \
+         LAMCO_DBUS_TOOLS_ALLOW_MISSING does not name dbus-broker-activation"
+    );
+    println!(
+        "NOT RUN: {name} on dbus-broker: no user systemd manager here, which dbus-broker starts services through"
+    );
+    Err(NotInstalled)
+}
+
+/// Whether a test that reads what a bus or a service logged can run: The
+/// journal is read, so systemd's journal daemon has to be running. Where it
+/// isn't (a container without systemd), the test says NOT RUN with the reason
+/// when `LAMCO_DBUS_TOOLS_ALLOW_MISSING` names `journal`, and fails otherwise.
+pub(crate) fn journal_for(name: &str) -> bool {
+    let running = std::fs::read_dir("/proc").is_ok_and(|entries| {
+        entries.flatten().any(|e| {
+            std::fs::read_to_string(e.path().join("comm"))
+                .is_ok_and(|c| c.trim() == "systemd-journal")
+        })
+    });
+    if running {
+        return true;
+    }
+    let allowed = std::env::var("LAMCO_DBUS_TOOLS_ALLOW_MISSING").unwrap_or_default();
+    assert!(
+        allowed.split(',').any(|a| a.trim() == "journal"),
+        "{name} reads the journal, and systemd's journal daemon isn't running here, and \
+         LAMCO_DBUS_TOOLS_ALLOW_MISSING does not name journal"
+    );
+    println!("NOT RUN: {name}: no journal here, and the test reads what was logged");
+    false
+}
+
+/// Where a test makes its bus's directory, and so its socket: Cargo's own
+/// directory for test files, or `LAMCO_DBUS_TOOLS_TEST_DIR` when it names one.
+/// A socket's path is limited to about a hundred bytes and dbus-daemon is
+/// stricter than dbus-broker, so a deep checkout, as a CI runner's can be,
+/// names a shorter directory here.
+pub(crate) fn scratch_root() -> PathBuf {
+    std::env::var_os("LAMCO_DBUS_TOOLS_TEST_DIR")
+        .map_or_else(|| PathBuf::from(env!("CARGO_TARGET_TMPDIR")), PathBuf::from)
+}
+
+/// Whether the user's systemd manager is running: Its private socket is in
+/// the user's runtime directory.
+fn user_manager_running() -> bool {
+    std::env::var_os("XDG_RUNTIME_DIR")
+        .is_some_and(|dir| Path::new(&dir).join("systemd/private").exists())
+}
+
 fn on_path(program: &str) -> bool {
     std::env::var_os("PATH")
         .is_some_and(|paths| std::env::split_paths(&paths).any(|dir| dir.join(program).is_file()))
@@ -212,13 +279,14 @@ impl PrivateBus {
             println!("{line}");
             return Err(NotInstalled);
         }
+        services_can_start(kind, name, startable)?;
         // A socket's path is limited to about a hundred bytes, and a checkout
         // can be deep, so the directory's own name is kept short.
         let short = match kind {
             BusKind::Daemon => 'd',
             BusKind::Broker => 'b',
         };
-        let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!(
+        let dir = scratch_root().join(format!(
             "{}-{short}-{}",
             name.chars().take(10).collect::<String>(),
             std::process::id()
@@ -272,8 +340,9 @@ impl PrivateBus {
         while !socket.exists() {
             assert!(
                 started.elapsed() < Duration::from_secs(5),
-                "{} made no socket in 5 s",
-                kind.program()
+                "{} made no socket in 5 s; it said: {}",
+                kind.program(),
+                std::fs::read_to_string(dir.join("bus.log")).unwrap_or_default()
             );
             std::thread::sleep(Duration::from_millis(20));
         }
@@ -328,6 +397,12 @@ impl PrivateBus {
         self.keeper.is_some()
     }
 
+    /// What the bus and its launcher have printed, for a connection that
+    /// failed: A bus can make its socket and still not take a connection.
+    pub(crate) fn said(&self) -> String {
+        std::fs::read_to_string(self.dir.join("bus.log")).unwrap_or_default()
+    }
+
     /// Whether the service [`STARTER`] was ever started on this bus.
     pub(crate) fn starter_was_started(&self) -> bool {
         self.dir.join("started").exists()
@@ -338,7 +413,12 @@ impl PrivateBus {
         connection::Builder::address(self.address.as_str())
             .build()
             .await
-            .expect("a connection to the private bus")
+            .unwrap_or_else(|e| {
+                panic!(
+                    "a connection to the private bus: {e}; the bus said: {}",
+                    self.said()
+                )
+            })
     }
 
     /// A connection that owns `com.example.Relay` and serves [`Relay`] at `/relay`.
@@ -348,7 +428,7 @@ impl PrivateBus {
             .serve_at("/relay", Relay)
             .build()
             .await
-            .expect("the relay service")
+            .unwrap_or_else(|e| panic!("the relay service: {e}; the bus said: {}", self.said()))
     }
 
     /// Three services, `com.example.RingA`, `RingB` and `RingC`, each of which
@@ -367,7 +447,9 @@ impl PrivateBus {
                     .serve_at("/ring", node)
                     .build()
                     .await
-                    .expect("a ring service"),
+                    .unwrap_or_else(|e| {
+                        panic!("a ring service: {e}; the bus said: {}", self.said())
+                    }),
             );
         }
         out
@@ -380,7 +462,7 @@ impl PrivateBus {
             .serve_at("/echo", Echo::default())
             .build()
             .await
-            .expect("the echo service")
+            .unwrap_or_else(|e| panic!("the echo service: {e}; the bus said: {}", self.said()))
     }
 
     /// The echo service on a socket that asks for its peer's credentials
@@ -398,7 +480,7 @@ impl PrivateBus {
             .serve_at("/echo", Echo::default())
             .build()
             .await
-            .expect("the echo service")
+            .unwrap_or_else(|e| panic!("the echo service: {e}; the bus said: {}", self.said()))
     }
 }
 
@@ -554,5 +636,46 @@ impl PrivateBus {
     /// The bus's own directory, where a test service can leave a file.
     pub(crate) fn dir(&self) -> &Path {
         &self.dir
+    }
+}
+
+/// A recorder started from a command: [`Recorder::recording`].
+pub(crate) trait Recorder {
+    /// Spawns a recorder (`dbussee record` or `dbusdo`'s), and returns once it
+    /// listens: It writes the file `LAMCO_DBUS_TOOLS_TEST_READY_FILE` names
+    /// then. A test that called after a guessed wait lost calls when a full
+    /// run left the recorder slower to start than the guess.
+    ///
+    /// # Panics
+    /// When it can't start, ends before it listens, or doesn't listen in 30 s.
+    async fn recording(&mut self) -> Child;
+}
+
+impl Recorder for Command {
+    async fn recording(&mut self) -> Child {
+        static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let ready = scratch_root().join(format!(
+            "listening-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+        ));
+        let _ = std::fs::remove_file(&ready);
+        let mut child = self
+            .env("LAMCO_DBUS_TOOLS_TEST_READY_FILE", &ready)
+            .spawn()
+            .expect("the recorder runs");
+        let started = Instant::now();
+        while !ready.exists() {
+            if let Ok(Some(status)) = child.try_wait() {
+                panic!("the recorder ended before it listened: {status}");
+            }
+            assert!(
+                started.elapsed() < Duration::from_secs(30),
+                "the recorder didn't listen in 30 s"
+            );
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        let _ = std::fs::remove_file(&ready);
+        child
     }
 }

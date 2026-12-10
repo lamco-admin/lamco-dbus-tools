@@ -5,7 +5,7 @@
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use crate::harness::{BusKind, PrivateBus};
+use crate::harness::{BusKind, PrivateBus, Recorder};
 
 fn dbusdo(bus: &PrivateBus, out: &std::path::Path, chain: &[&str]) -> std::process::Output {
     Command::new(env!("CARGO_BIN_EXE_dbusdo"))
@@ -141,9 +141,8 @@ async fn both_ends_agree(kind: BusKind) {
         .arg(&rec)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(800)).await;
+        .recording()
+        .await;
     let out = bus.dir().join("acts.json");
     let ran = dbusdo(
         &bus,
@@ -217,7 +216,7 @@ async fn legs_on_dbus_broker() {
     both_ends_agree(BusKind::Broker).await;
 }
 
-fn record_beside(
+async fn record_beside(
     bus: &PrivateBus,
     rec: &std::path::Path,
     seconds: &str,
@@ -239,8 +238,8 @@ fn record_beside(
         .arg(rec)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .spawn()
-        .expect("dbussee runs")
+        .recording()
+        .await
 }
 
 async fn ended(child: std::process::Child) {
@@ -262,8 +261,7 @@ async fn replayed(kind: BusKind) {
     };
     let _echo = bus.echo_service().await;
     let rec = bus.dir().join("rec.json");
-    let recorder = record_beside(&bus, &rec, "3", &["--bodies", "raw"]);
-    tokio::time::sleep(Duration::from_millis(800)).await;
+    let recorder = record_beside(&bus, &rec, "3", &["--bodies", "raw"]).await;
     let first = bus.dir().join("first.json");
     let ran = dbusdo(
         &bus,
@@ -346,8 +344,7 @@ async fn loaded(kind: BusKind) {
         return;
     };
     let rec = bus.dir().join("rec.json");
-    let recorder = record_beside(&bus, &rec, "3", &[]);
-    tokio::time::sleep(Duration::from_millis(800)).await;
+    let recorder = record_beside(&bus, &rec, "3", &[]).await;
     let out = bus.dir().join("acts.json");
     let ran = dbusdo(&bus, &out, &["load", "--size", "512", "400", "1"]);
     assert!(
@@ -733,4 +730,209 @@ async fn limit_on_dbus_daemon() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn limit_on_dbus_broker() {
     a_limit_on_the_99th_percentile(BusKind::Broker).await;
+}
+
+/// A service that answers `Ask` truly, after the caller has been sent three
+/// messages carrying the call's serial that aren't its answer: A signal and a
+/// method call from the service, and a method return from another connection. libdbus before
+/// 1.16.6 took either as the answer (CVE-2026-143951).
+async fn forging_service(bus: &PrivateBus) -> (zbus::Connection, tokio::task::JoinHandle<()>) {
+    use futures_util::StreamExt;
+    use zbus::message::Type;
+    let service = zbus::connection::Builder::address(bus.address.as_str())
+        .name("com.example.Forged")
+        .build()
+        .await
+        .expect("the forging service");
+    let other = zbus::connection::Builder::address(bus.address.as_str())
+        .build()
+        .await
+        .expect("the forger's second connection");
+    let mut calls = zbus::MessageStream::from(&service);
+    let answering = service.clone();
+    let task = tokio::spawn(async move {
+        while let Some(Ok(call)) = calls.next().await {
+            let h = call.header();
+            if h.message_type() != Type::MethodCall || h.member().is_none_or(|m| m != "Ask") {
+                continue;
+            }
+            let caller = h.sender().expect("a sender").to_string();
+            let serial = h.primary().serial_num();
+            let signal = zbus::Message::signal("/forged", "com.example.Forged", "Answer")
+                .destination(caller.as_str())
+                .reply_serial(Some(serial))
+                .build(&("forged signal",))
+                .expect("built");
+            answering.send(&signal).await.expect("the signal sent");
+            let call = zbus::Message::method_call("/forged", "Answer")
+                .destination(caller.as_str())
+                .reply_serial(Some(serial))
+                .with_flags(zbus::message::Flags::NO_REPLY_EXPECTED)
+                .build(&("forged call",))
+                .expect("built");
+            answering.send(&call).await.expect("the call sent");
+            let forged = zbus::Message::method_return(&h)
+                .build(&("forged return",))
+                .expect("built");
+            other.send(&forged).await.expect("the forged return sent");
+            tokio::time::sleep(Duration::from_millis(200)).await;
+            let true_answer = zbus::Message::method_return(&h)
+                .build(&("true",))
+                .expect("built");
+            answering.send(&true_answer).await.expect("answered");
+        }
+    });
+    (service, task)
+}
+
+/// `dbusdo call` takes as the answer only a method return or an error from
+/// the connection called, and counts what else carried the call's serial.
+///
+/// What reaches the caller depends on the bus, measured 2026-12-09:
+/// dbus-daemon 1.16.6 drops both forged messages and delivers the true
+/// answer. dbus-broker 37 delivers the signal and drops the forged return.
+/// dbus-daemon before 1.16.6 delivers the signal and takes it as the reply,
+/// so drops the true answer as unrequested (CVE-2026-143952), and the call
+/// times out. On none is a forged message the answer.
+async fn only_the_true_answer(kind: BusKind) {
+    let Ok(bus) = PrivateBus::start(kind, "forged") else {
+        return;
+    };
+    let (_service, task) = forging_service(&bus).await;
+    let out = bus.dir().join("forged.json");
+    let ran = tokio::task::spawn_blocking({
+        let address = bus.address.clone();
+        let out = out.clone();
+        move || {
+            Command::new(env!("CARGO_BIN_EXE_dbusdo"))
+                .args(["--quiet", "--address", &address, "--out"])
+                .arg(&out)
+                .args([
+                    "call",
+                    "--timeout",
+                    "2",
+                    "com.example.Forged",
+                    "/forged",
+                    "com.example.Forged.Ask",
+                ])
+                .output()
+                .expect("dbusdo runs")
+        }
+    })
+    .await
+    .expect("joined");
+    task.abort();
+    let said = String::from_utf8_lossy(&ran.stderr);
+    let records = acts(&out);
+    let outcome = field(&records[0], "outcome")["str"]
+        .as_str()
+        .expect("an outcome");
+    let not_answers = field(&records[0], "not_answers")["u32"]
+        .as_u64()
+        .expect("counted");
+    match outcome {
+        "reply" => {
+            assert!(ran.status.success(), "{said}");
+            assert_eq!(
+                field(&records[0], "reply")["list"][0]["str"],
+                "true",
+                "{records:#?}"
+            );
+        }
+        "timed_out" => {
+            assert!(!ran.status.success(), "{said}");
+            assert!(
+                not_answers >= 1,
+                "a call times out here only when the bus took a forged message as its reply: {records:#?}"
+            );
+        }
+        other => panic!("taken as the answer: {other}: {records:#?}"),
+    }
+    println!(
+        "RAN: no forged answer taken on {}: {outcome}, {not_answers} messages carrying the call's serial left",
+        kind.name()
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn true_answer_on_dbus_daemon() {
+    only_the_true_answer(BusKind::Daemon).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn true_answer_on_dbus_broker() {
+    only_the_true_answer(BusKind::Broker).await;
+}
+
+/// A recording beside the forged exchange holds each message posing as the
+/// answer, whether the bus then delivers it or not, and CALL-006 says so and
+/// what this bus does with such a message.
+async fn posing_recorded(kind: BusKind) {
+    let Ok(bus) = PrivateBus::start(kind, "posed") else {
+        return;
+    };
+    let (_service, task) = forging_service(&bus).await;
+    let rec = bus.dir().join("rec.json");
+    let recorder = record_beside(&bus, &rec, "3", &[]).await;
+    let out = bus.dir().join("acts.json");
+    tokio::task::spawn_blocking({
+        let address = bus.address.clone();
+        move || {
+            Command::new(env!("CARGO_BIN_EXE_dbusdo"))
+                .args(["--quiet", "--address", &address, "--out"])
+                .arg(&out)
+                .args([
+                    "call",
+                    "--timeout",
+                    "1",
+                    "com.example.Forged",
+                    "/forged",
+                    "com.example.Forged.Ask",
+                ])
+                .output()
+                .expect("dbusdo runs")
+        }
+    })
+    .await
+    .expect("joined");
+    ended(recorder).await;
+    task.abort();
+    let told = Command::new(env!("CARGO_BIN_EXE_dbustell"))
+        .args(["--json", "findings"])
+        .arg(&rec)
+        .output()
+        .expect("dbustell runs");
+    let findings: serde_json::Value = serde_json::from_slice(&told.stdout).expect("JSON");
+    let posed = findings["findings"]
+        .as_array()
+        .expect("findings")
+        .iter()
+        .find(|f| f["id"] == "CALL-006")
+        .unwrap_or_else(|| panic!("CALL-006: {findings:#}"));
+    let detail = posed["detail"].as_str().expect("a detail");
+    // The three come from two connections, so the bus may pass them on in
+    // any order, and the first named is any of them.
+    assert!(detail.starts_with("3, the first, "), "{detail}");
+    let posed = findings["findings"]
+        .as_array()
+        .expect("findings")
+        .iter()
+        .find(|f| f["id"] == "CALL-006")
+        .and_then(|f| f["records"].as_array())
+        .map_or(0, Vec::len);
+    assert_eq!(posed, 4, "the call and its three posing messages: {detail}");
+    println!(
+        "RAN: a message posing as an answer recorded on {}: {detail}",
+        kind.name()
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn posing_on_dbus_daemon() {
+    posing_recorded(BusKind::Daemon).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn posing_on_dbus_broker() {
+    posing_recorded(BusKind::Broker).await;
 }

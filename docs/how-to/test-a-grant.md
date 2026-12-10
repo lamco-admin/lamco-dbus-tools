@@ -1,6 +1,6 @@
 # Test one grant against the real proxy
 
-*Describes version 0.4.1. Written earlier and run again on the final build on 2026-12-02, on Fedora 45 with
+*Describes version 0.4.2. Written earlier and run again on the final build on 2026-12-02, on Fedora 45 with
 GNOME Calculator from Flathub (`docs/measurements/stage-13/sandbox/`).*
 
 Needs `dbusdo`, `xdg-dbus-proxy`, and `dbus-daemon` or dbus-broker's launcher with

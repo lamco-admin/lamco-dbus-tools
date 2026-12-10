@@ -1,6 +1,6 @@
 # Check a service's interface in CI, and compare two versions
 
-*Describes version 0.4.1.*
+*Describes version 0.4.2.*
 
 ## What a running service offers
 

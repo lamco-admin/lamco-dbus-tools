@@ -596,6 +596,7 @@ fn timing(
             "calls": found.pairs.len(),
             "no_reply_asked": found.no_reply_asked,
             "answers_without_call": found.answers_without_call,
+            "posed_as_answers": found.posed.len(),
             "floor_ns": found.floor_ns,
             "clock": traffic.clock.basis(),
             "spans": calls::spans(&traffic),

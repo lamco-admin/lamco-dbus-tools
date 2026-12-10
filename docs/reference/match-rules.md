@@ -1,6 +1,6 @@
 # Match rules as the toolkit reads and applies them
 
-*Describes version 0.4.1. The source of truth is `src/listen/rule.rs`, held to both bus implementations
+*Describes version 0.4.2. The source of truth is `src/listen/rule.rs`, held to both bus implementations
 by `tests/filter.rs`.*
 
 `dbussee record`, `watch` and `dbussee-monitor` take match rules with `--match`, and `--service NAME` stands for

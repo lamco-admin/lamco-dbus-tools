@@ -1,6 +1,6 @@
 # The helper, `dbussee-monitor`
 
-*Describes version 0.4.1. The source of truth is `src/dbussee_monitor.rs`, `src/privilege.rs` and
+*Describes version 0.4.2. The source of truth is `src/dbussee_monitor.rs`, `src/privilege.rs` and
 `src/transport/helper.rs`.*
 
 The helper becomes the monitor in the recorder's place, reads and guards in a process of its own, and passes

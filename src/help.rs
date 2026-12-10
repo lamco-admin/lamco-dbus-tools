@@ -1594,7 +1594,10 @@ const DO: &[Doc] = &[
         permission_dialog: true,
         needs_privilege: false,
         side_effects: true,
-        notes: "The call is built and sent on the connection the chain keeps, and its answer is found by its serial. \
+        notes: "The call is built and sent on the connection the chain keeps, and its answer is found by its serial: \
+                A method return or an error, from the bus or the unique name called when either is the destination. \
+                A signal or a method call carrying the serial is never the answer (CVE-2026-143951); it is counted in \
+                the act's not_answers. \
                 Each sending is an act in --out's capture, with the caller's name and the serial, which join it to a \
                 recording of the same call, and two stamps: Just before it was sent, and just after its answer was \
                 read. That figure at the caller holds both trips across the socket as well as the bus's and the \

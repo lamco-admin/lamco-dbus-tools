@@ -451,6 +451,16 @@ fn warn_destinations(ask: &Ask, capture: &Capture) {
     }
 }
 
+/// For the tests only: The file `LAMCO_DBUS_TOOLS_TEST_READY_FILE` names is
+/// written once the recording listens, so a test calls when it's sure to be
+/// recorded rather than after a guessed wait, which under a full test run
+/// was sometimes too short.
+pub(crate) fn listening_for_tests() {
+    if let Some(path) = std::env::var_os("LAMCO_DBUS_TOOLS_TEST_READY_FILE") {
+        let _ = std::fs::write(path, b"");
+    }
+}
+
 /// With `--kernel`, the kernel part told to watch this bus before the
 /// recording begins, since it keeps only the buses it's told of. The bus's
 /// socket when it agreed; otherwise why not, as the mechanism's outcome.
@@ -845,6 +855,12 @@ async fn listen_and_write(
         .transpose()?;
     let stop = stop_when(ask, Arc::clone(&shared))?;
     let mut owners = None;
+    // Through dbuskeep the recording reaches back to its start, so it's
+    // said to be listening as it asks for it. The helper says so itself,
+    // with its hello.
+    if keeper.is_some() {
+        listening_for_tests();
+    }
     let listened = match (keeper, monitor_bus) {
         (Some(path), _) => {
             // A ring asks for what the service kept of its window.
@@ -864,7 +880,10 @@ async fn listen_and_write(
                 })
         }
         (None, Some(bus)) => {
-            monitor::listen(bus, rules_for(ask), budget, &to, &shared.held, stop).await
+            monitor::listen_announcing(bus, rules_for(ask), budget, &to, &shared.held, stop, |_| {
+                listening_for_tests();
+            })
+            .await
         }
         (None, None) => crate::listen::via_helper::listen(ask, budget, &to, &shared, stop).await,
     };

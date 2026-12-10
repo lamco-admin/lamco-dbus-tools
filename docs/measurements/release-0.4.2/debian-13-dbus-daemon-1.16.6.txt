@@ -1,0 +1,77 @@
+== the machine
+Linux 6.12.121+deb13-amd64 x86_64
+Debian GNU/Linux 13 (trixie)
+
+== the tarball's programs
+lamco-dbus-tools-0.4.2-x86_64-unknown-linux-musl.tar.gz
+3f4653187bc9e5e6e2841bb5ef718c7b54b435aa424882316daa08bb7fefd27e
+dbussee 0.4.2
+dbusdo 0.4.2
+dbustell 0.4.2
+dbuskeep 0.4.2
+dbussee-monitor 0.4.2
+/var/tmp/ldt-phase1/lamco-dbus-tools-0.4.2-x86_64-unknown-linux-musl/dbussee: ELF 64-bit LSB pie executable, x86-64
+
+== dbussee check, the session bus
+Bus (session): dbus-daemon 1.16.6
+    Read from the process behind the bus, and what its program prints for --version.
+    Its package: dbus-daemon 1.16.6-0+deb13u1 (dpkg).
+Names: 42 well-known, 57 connections, 62 names that can be started
+Instrument: 150 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 0 notices
+exit=0
+
+== dbussee check, the system bus
+Bus (system): dbus-daemon 1.16.6
+    Read from the process behind the bus. Its program is closed to this user, so the version is what the file its command line names prints for --version: A file on disk, which an upgrade since the bus started may have replaced.
+    Its package: dbus-daemon 1.16.6-0+deb13u1 (dpkg).
+Names: 23 well-known, 44 connections, 29 names that can be started
+Instrument: 99 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 0 notices
+exit=0
+
+== a recording of the session bus while dbusdo calls it, read back
+50 calls, 50 answered, 0 not with a reply. At the caller: min 41.15 µs, median 71.7 µs, 95th 113.06 µs, 99th 253.08 µs, max 253.08 µs
+exit=0
+capture written to /var/tmp/ldt-phase1/rec.json
+record exit=0
+Bus (session): dbus-daemon 1.16.6
+    Read from the process behind the bus, and what its program prints for --version.
+    Its package: dbus-daemon 1.16.6-0+deb13u1 (dpkg).
+Names: 42 well-known, 57 connections, 62 names that can be started
+Instrument: 150 questions, all to the bus itself and none able to start a service
+Traffic: 108 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 0 notices
+exit=0
+50 of the caller's 50 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min  41.15 µs  median   71.7 µs  95th 113.06 µs  99th 253.08 µs  max 253.08 µs
+  At the bus             min    490 ns  median   4.06 µs  95th   6.55 µs  99th   14.6 µs  max   14.6 µs
+  Both trips together    min  38.44 µs  median  67.42 µs  95th 108.17 µs  99th 252.59 µs  max 252.59 µs
+
+At the caller is from sending the call to reading its answer; at the bus, from the bus passing the call on to it passing the answer on, as the recorder saw them, each good to ± 14.6 µs. Both trips together are the first less the second: The call's way to the bus and the answer's way back.
+The distributions agree: At each percentile, minimum to the median, the span at the bus is no longer than at the caller, within that. A percentile is judged with at least ten calls above it, so a few late stamps can't decide it: The 99th needs 1,000 calls, these are 50. 19 calls' answers the recorder read after the caller did, by up to 23.37 µs: Each is judged by its span at the bus less that, the least its stamp was late by. The maximum is one call, and any error on it is that call's.
+How the trips split between the way out and the way back isn't known better than 37.97 µs: The recorder read some answers that long after the caller did, so its stamps run late by at least that.
+exit=0
+
+== the system bus, recorded by this user through the helper
+Installed /usr/libexec/lamco-dbus-tools/dbussee-monitor, setuid root and executable by the group lamco-dbus-monitor.
+Members of lamco-dbus-monitor can now record the system bus: dbussee record --bus system --service NAME
+Add one with: usermod -aG lamco-dbus-monitor NAME (they log in again for it to count).
+exit=0
+capture written to /var/tmp/ldt-phase1/login.json
+record exit=0
+Bus (system): dbus-daemon 1.16.6
+    Read from the process behind the bus. Its program is closed to this user, so the version is what the file its command line names prints for --version: A file on disk, which an upgrade since the bus started may have replaced.
+    Its package: dbus-daemon 1.16.6-0+deb13u1 (dpkg).
+Names: 23 well-known, 44 connections, 29 names that can be started
+Instrument: 99 questions, all to the bus itself and none able to start a service
+Traffic: 18 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 0 notices
+exit=0
+Removed /usr/libexec/lamco-dbus-tools/dbussee-monitor. The group lamco-dbus-monitor is kept: groupdel lamco-dbus-monitor removes it.
+
+== left as found
+no group lamco-dbus-monitor
+  gone: /usr/libexec/lamco-dbus-tools
+  gone: /usr/bin/dbuskeep
+  gone: /usr/lib/systemd/system/dbuskeep-kernel.service

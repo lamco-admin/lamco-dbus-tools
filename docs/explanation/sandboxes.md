@@ -1,6 +1,6 @@
 # Sandboxes
 
-*Describes version 0.4.1, with checks made on 2026-11-28 and 29 on Fedora 45 with Flatpak 1.18.4.
+*Describes version 0.4.2, with checks made on 2026-11-28 and 29 on Fedora 45 with Flatpak 1.18.4.
 The commands are in `docs/how-to/list-what-applications-may-reach.md`, `test-a-grant.md` and
 `look-from-inside-a-sandbox.md`.*
 

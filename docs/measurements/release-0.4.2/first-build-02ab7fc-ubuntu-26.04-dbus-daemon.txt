@@ -1,0 +1,123 @@
+== the machine
+Linux 7.0.0-44-generic x86_64
+Ubuntu 26.04.1 LTS
+
+== the tarball's programs
+lamco-dbus-tools-0.4.2-x86_64-unknown-linux-musl.tar.gz
+742211af0eb0cf42d455e2fda4bdeee2fb462792681605e8f0fe4410b90971b2
+dbussee 0.4.2
+dbusdo 0.4.2
+dbustell 0.4.2
+dbuskeep 0.4.2
+dbussee-monitor 0.4.2
+/var/tmp/ldt-phase1/lamco-dbus-tools-0.4.2-x86_64-unknown-linux-musl/dbussee: ELF 64-bit LSB pie executable, x86-64
+
+== dbussee check, the session bus
+Bus (session): dbus-daemon 1.16.2
+    Read from the process behind the bus, and what its program prints for --version.
+    Its package: dbus-daemon 1.16.2-2ubuntu4 (dpkg).
+Names: 83 well-known, 76 connections, 82 names that can be started
+Instrument: 251 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 1 notices
+
+BUS-006 (notice): This dbus-daemon's upstream version predates fixes its package may carry
+    dbus-daemon 1.16.2, from the package dbus-daemon 1.16.2-2ubuntu4 (dpkg). Its upstream version predates the monitoring flaw fixed in 1.16.4 (CVE-2026-120749) and the reply flaws fixed in 1.16.6 (CVE-2026-143951 and CVE-2026-143952). A distribution carries such fixes under the version it patched, so the package's own changelog or security notices say whether this one has them, and its upstream version doesn't.
+exit=0
+
+== dbussee check, the system bus
+Bus (system): dbus-daemon 1.16.2
+    Read from the process behind the bus. Neither its program nor its command line named a file, so the version is what the program of its name on this user's PATH prints for --version: The weakest evidence of the three, since another program of that name could be running.
+    Its package: dbus-daemon 1.16.2-2ubuntu4 (dpkg).
+Names: 21 well-known, 65 connections, 44 names that can be started
+Instrument: 116 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 1 notices
+
+BUS-006 (notice): This dbus-daemon's upstream version predates fixes its package may carry
+    dbus-daemon 1.16.2, from the package dbus-daemon 1.16.2-2ubuntu4 (dpkg). Its upstream version predates the monitoring flaw fixed in 1.16.4 (CVE-2026-120749) and the reply flaws fixed in 1.16.6 (CVE-2026-143951 and CVE-2026-143952). A distribution carries such fixes under the version it patched, so the package's own changelog or security notices say whether this one has them, and its upstream version doesn't.
+exit=0
+
+== a recording of the session bus while dbusdo calls it, read back
+50 calls, 50 answered, 0 not with a reply. At the caller: min 27.94 µs, median 46 µs, 95th 82.94 µs, 99th 246.05 µs, max 246.05 µs
+exit=0
+capture written to /var/tmp/ldt-phase1/rec.json
+record exit=0
+Bus (session): dbus-daemon 1.16.2
+    Read from the process behind the bus, and what its program prints for --version.
+    Its package: dbus-daemon 1.16.2-2ubuntu4 (dpkg).
+Names: 83 well-known, 76 connections, 82 names that can be started
+Instrument: 251 questions, all to the bus itself and none able to start a service
+Traffic: 112 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 1 notices
+
+BUS-006 (notice): This dbus-daemon's upstream version predates fixes its package may carry
+    dbus-daemon 1.16.2, from the package dbus-daemon 1.16.2-2ubuntu4 (dpkg). Its upstream version predates the monitoring flaw fixed in 1.16.4 (CVE-2026-120749) and the reply flaws fixed in 1.16.6 (CVE-2026-143951 and CVE-2026-143952). A distribution carries such fixes under the version it patched, so the package's own changelog or security notices say whether this one has them, and its upstream version doesn't.
+exit=0
+50 of the caller's 50 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min  27.94 µs  median     46 µs  95th  82.94 µs  99th 246.05 µs  max 246.05 µs
+  At the bus             min    210 ns  median   2.97 µs  95th  32.68 µs  99th  63.85 µs  max  63.85 µs
+  Both trips together    min      0 ns  median  39.93 µs  95th  80.96 µs  99th 225.38 µs  max 225.38 µs
+
+At the caller is from sending the call to reading its answer; at the bus, from the bus passing the call on to it passing the answer on, as the recorder saw them, each good to ± 63.85 µs. Both trips together are the first less the second: The call's way to the bus and the answer's way back.
+The distributions agree: At each percentile, minimum to the median, the span at the bus is no longer than at the caller, within that. A percentile is judged with at least ten calls above it, so a few late stamps can't decide it: The 99th needs 1,000 calls, these are 50. 1 calls' answers the recorder read after the caller did, by up to 929 ns: Each is judged by its span at the bus less that, the least its stamp was late by. The maximum is one call, and any error on it is that call's.
+How the trips split between the way out and the way back isn't known better than 64.78 µs: The recorder read some answers that long after the caller did, so its stamps run late by at least that.
+exit=0
+
+== the system bus, recorded by this user through the helper
+Installed /usr/libexec/lamco-dbus-tools/dbussee-monitor, setuid root and executable by the group lamco-dbus-monitor.
+Members of lamco-dbus-monitor can now record the system bus: dbussee record --bus system --service NAME
+Add one with: usermod -aG lamco-dbus-monitor NAME (they log in again for it to count).
+exit=0
+dbus-daemon 1.16.2, before 1.16.4: --accept-known-flaw given, as the how-to says
+capture written to /var/tmp/ldt-phase1/login.json
+record exit=0
+Bus (system): dbus-daemon 1.16.2
+    Read from the process behind the bus. Neither its program nor its command line named a file, so the version is what the program of its name on this user's PATH prints for --version: The weakest evidence of the three, since another program of that name could be running.
+    Its package: dbus-daemon 1.16.2-2ubuntu4 (dpkg).
+Names: 21 well-known, 65 connections, 44 names that can be started
+Instrument: 116 questions, all to the bus itself and none able to start a service
+Traffic: 12 messages. dbustell timing, pending, names, errors and signals read them
+Findings: 0 problems, 1 notices
+
+exit=0
+Removed /usr/libexec/lamco-dbus-tools/dbussee-monitor. The group lamco-dbus-monitor is kept: groupdel lamco-dbus-monitor removes it.
+
+== the kernel part, from the tarball's unit
+exit=0
+active
+dbuskeep kernel 0.4.2 (process 3643) at /run/lamco-dbus-tools/keep/kernel.sock: 0 buses watched, 0 events held of 0 read, 0 let go past 600 s. The ring was full 0 times; a message was due and not found 0 times, and a header was split across two buffers 0 times.
+exit=0
+100 calls, 100 answered, 0 not with a reply. At the caller: min 35.58 µs, median 47.72 µs, 95th 88.69 µs, 99th 112.51 µs, max 169.12 µs
+exit=0
+capture written to /var/tmp/ldt-phase1/krec.json
+record exit=0
+100 of the caller's 100 calls are in the recording, joined by the caller's name and the call's serial. On one machine's monotonic clock:
+  At the caller          min  35.58 µs  median  47.72 µs  95th  88.69 µs  99th 112.51 µs  max 169.12 µs
+  At the bus             min    100 ns  median  21.33 µs  95th  63.12 µs  99th 106.41 µs  max 129.07 µs
+  Both trips together    min      0 ns  median  28.69 µs  95th  65.41 µs  99th  82.54 µs  max 148.21 µs
+
+At the caller is from sending the call to reading its answer; at the bus, from the bus passing the call on to it passing the answer on, as the recorder saw them, each good to ± 46.69 µs. Both trips together are the first less the second: The call's way to the bus and the answer's way back.
+The distributions agree: At each percentile, minimum to the median, the span at the bus is no longer than at the caller, within that. A percentile is judged with at least ten calls above it, so a few late stamps can't decide it: The 99th needs 1,000 calls, these are 100. 8 calls' answers the recorder read after the caller did, by up to 87.6 µs: Each is judged by its span at the bus less that, the least its stamp was late by. The maximum is one call, and any error on it is that call's.
+How the trips split between the way out and the way back isn't known better than 134.29 µs: The recorder read some answers that long after the caller did, so its stamps run late by at least that.
+
+Split by the kernel's stamps at each socket: 100 of 100 calls followed through all eight.
+    in the bus, both ways: median 13.72 µs, 95th 21.95 µs, max 28.38 µs
+    in the service: median 4.44 µs, 95th 9.79 µs, max 49.17 µs
+    across the four sockets: median 21.7 µs, 95th 49 µs, max 73.36 µs
+    the caller's own time: median 4.57 µs, 95th 11.13 µs, max 15.11 µs
+    the caller's figure: median 47.72 µs, 95th 88.69 µs, max 169.12 µs
+  Each gap:
+      caller to bus: median 6.66 µs, 95th 12.24 µs, max 30.89 µs
+      in the bus, the call: median 7.62 µs, 95th 14.47 µs, max 20.37 µs
+      bus to service: median 5.05 µs, 95th 9.94 µs, max 34.58 µs
+      in the service: median 4.44 µs, 95th 9.79 µs, max 49.17 µs
+      service to bus: median 3.66 µs, 95th 22.87 µs, max 30.87 µs
+      in the bus, the answer: median 5.42 µs, 95th 12.93 µs, max 14.47 µs
+      bus to caller: median 4.86 µs, 95th 9.69 µs, max 41.6 µs
+  Every call's eight stamps lie inside its span at the caller, which sums its own time and the kernel's span. A gap from a write to its read is known to within that write's length, at most 9.79 µs here.
+exit=0
+
+== left as found
+no group lamco-dbus-monitor
+  gone: /usr/libexec/lamco-dbus-tools
+  gone: /usr/bin/dbuskeep
+  gone: /usr/lib/systemd/system/dbuskeep-kernel.service

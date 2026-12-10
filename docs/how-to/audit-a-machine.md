@@ -1,6 +1,6 @@
 # Audit a machine's bus policy and exposure
 
-*Describes version 0.4.1.*
+*Describes version 0.4.2.*
 
 Needs `dbussee` and `dbustell`, and the files, readable as yourself. Layer 0, and layer 1 for who owns
 each name on the live bus. Nothing is called: The audit reads files and asks the bus only who owns what.

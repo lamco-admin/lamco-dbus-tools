@@ -5,7 +5,7 @@
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use crate::harness::{BusKind, PrivateBus, STARTER};
+use crate::harness::{BusKind, PrivateBus, Recorder, STARTER};
 
 fn field<'a>(value: &'a serde_json::Value, key: &str) -> &'a serde_json::Value {
     value["map"]
@@ -48,13 +48,12 @@ async fn takes_a_service_both_ways(kind: BusKind) {
             "--service",
             "com.example.Echo",
             "--duration",
-            "2",
+            "4",
         ])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+        .recording()
+        .await;
     let caller = bus.connect().await;
     for i in 0..5 {
         let said = format!("call {i}");
@@ -140,9 +139,8 @@ async fn detaches_before_the_bus_acts(kind: BusKind) {
         .env("LAMCO_DBUS_TOOLS_TEST_WRITER_DELAY_MS", "50")
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+        .recording()
+        .await;
 
     let flooder = bus.connect().await;
     let blob = vec![7_u8; 64 * 1024];
@@ -247,9 +245,8 @@ async fn record_while<F: std::future::Future<Output = ()>>(
         .args(args)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+        .recording()
+        .await;
     act.await;
     let out = tokio::task::spawn_blocking(move || child.wait_with_output())
         .await

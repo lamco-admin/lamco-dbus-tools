@@ -1,6 +1,6 @@
 # Enable the kernel part
 
-*Describes version 0.4.1.*
+*Describes version 0.4.2.*
 
 The kernel part stamps each message at every socket it crosses, which is how `dbustell timing --split`
 tells the bus's time from the service's. It's optional, and it costs every local stream socket on the

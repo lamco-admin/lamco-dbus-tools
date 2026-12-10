@@ -1,0 +1,58 @@
+== dbus-daemon as installed
+D-Bus Message Bus Daemon 1.16.6
+$ dbusdo call com.example.Forged /forged com.example.Forged.Ask
+[true]
+answered in 201.43 ms at the caller
+(exit 0)
+$ dbus-send --print-reply --reply-timeout=2000 --dest=com.example.Forged /forged com.example.Forged.Ask   # libdbus 1.16.4
+method return time=1796879718.208512 sender=:1.0 -> destination=:1.5 serial=8 reply_serial=2
+   string "true"
+(exit 0)
+$ dbus-send ... the same, libdbus 1.16.6-0+deb13u1 as installed
+method return time=1796879718.423202 sender=:1.0 -> destination=:1.6 serial=11 reply_serial=2
+   string "true"
+(exit 0)
+capture written to /var/tmp/a-forged-answer.M5BaeI/installed.json
+$ dbustell findings
+CALL-006 (problem): A message was sent to a caller as though it answered its call
+    9, the first, a signal carrying its call's serial as a reply serial, from :1.0 (com.example.Forged), process python3 (115166) to :1.4, whose call went to com.example.Forged com.example.Forged.Ask. This bus, dbus-daemon 1.16.6, drops such a message before the caller sees it.
+    Records: 23, 24, 26, 28, 37, 38, 40, 42 and 4 more
+== dbus-daemon 1.16.4
+D-Bus Message Bus Daemon 1.16.4
+$ dbusdo call com.example.Forged /forged com.example.Forged.Ask
+no answer in 2 s
+call --timeout 2 com.example.Forged /forged com.example.Forged.Ask: no answer in 2 s
+(exit 1)
+$ dbus-send --print-reply --reply-timeout=2000 --dest=com.example.Forged /forged com.example.Forged.Ask   # libdbus 1.16.4
+signal time=1796879726.910154 sender=:1.0 -> destination=:1.5 serial=6 path=/forged; interface=com.example.Forged; member=Answer
+   string "forged signal"
+(exit 0)
+$ dbus-send ... the same, libdbus 1.16.6-0+deb13u1 as installed
+Error org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+(exit 1)
+capture written to /var/tmp/a-forged-answer.M5BaeI/old.json
+$ dbustell findings
+BUS-005 (problem): This dbus-daemon is an upstream build without the reply fixes of 1.16.6
+    dbus-daemon 1.16.4, which no package owns, so it's an upstream build without the fixes of 1.16.6. The bus takes a signal or a method call carrying a pending call's serial as the call's reply and then refuses the true answer (CVE-2026-143952), and libdbus of the same release takes such a message as the answer (CVE-2026-143951). On a system bus, a service can forge answers to the callers it serves.
+CALL-006 (problem): A message was sent to a caller as though it answered its call
+    9, the first, a signal carrying its call's serial as a reply serial, from :1.0 (com.example.Forged), process python3 (115199) to :1.4, whose call went to com.example.Forged com.example.Forged.Ask. This bus, dbus-daemon 1.16.4, takes such a message as the reply and refuses the true answer (CVE-2026-143952), and a caller using libdbus before 1.16.6 takes it as its answer (CVE-2026-143951).
+    Records: 23, 24, 25, 27, 37, 38, 39, 41 and 4 more
+== dbus-broker
+dbus-broker 37
+$ dbusdo call com.example.Forged /forged com.example.Forged.Ask
+[true]
+answered in 201.52 ms at the caller
+(exit 0)
+$ dbus-send --print-reply --reply-timeout=2000 --dest=com.example.Forged /forged com.example.Forged.Ask   # libdbus 1.16.4
+signal time=1796879733.201419 sender=:1.0 -> destination=:1.5 serial=6 path=/forged; interface=com.example.Forged; member=Answer
+   string "forged signal"
+(exit 0)
+$ dbus-send ... the same, libdbus 1.16.6-0+deb13u1 as installed
+method return time=1796879733.416724 sender=:1.0 -> destination=:1.6 serial=11 reply_serial=2
+   string "true"
+(exit 0)
+capture written to /var/tmp/a-forged-answer.M5BaeI/broker.json
+$ dbustell findings
+CALL-006 (problem): A message was sent to a caller as though it answered its call
+    9, the first, a signal carrying its call's serial as a reply serial, from :1.0 (com.example.Forged), process python3 (115230) to :1.4, whose call went to com.example.Forged com.example.Forged.Ask. dbus-broker 37 delivers such a message to the caller, and a caller using libdbus before 1.16.6 takes it as its answer (CVE-2026-143951).
+    Records: 23, 24, 25, 26, 34, 35, 36, 37 and 4 more

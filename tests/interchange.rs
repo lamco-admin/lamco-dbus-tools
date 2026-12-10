@@ -6,7 +6,7 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use crate::harness::{BusKind, PrivateBus};
+use crate::harness::{BusKind, PrivateBus, Recorder};
 
 /// The messages of a capture, each as its values, without what says where it
 /// was stored.
@@ -81,9 +81,8 @@ async fn round_trip(kind: BusKind) {
         ])
         .args(["--pcap", &at("beside.pcapng"), "--out", &at("rec.json")])
         .stdout(Stdio::null())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+        .recording()
+        .await;
     calls(&bus).await;
     let status = tokio::task::spawn_blocking(move || child.wait_with_output())
         .await

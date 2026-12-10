@@ -4,5 +4,5 @@ Names: 1 well-known, 0 connections, 1 names that can be started
 Instrument: 10 questions, all to the bus itself and none able to start a service
 Findings: 0 problems, 1 notices
 
-BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
-    dbus-daemon 1.16.2. Before 1.16.4, an unprivileged user could crash a system bus while a privileged monitor was attached to it. It matters when this is a system bus and someone monitors it with privilege.
+BUS-006 (notice): This dbus-daemon's upstream version predates fixes its package may carry
+    dbus-daemon 1.16.2. Its upstream version predates the monitoring flaw fixed in 1.16.4 (CVE-2026-120749) and the reply flaws fixed in 1.16.6 (CVE-2026-143951 and CVE-2026-143952). Which package it came from wasn't read, and a distribution carries such fixes under the version it patched, so its upstream version alone doesn't say whether it has them.

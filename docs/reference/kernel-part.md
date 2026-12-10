@@ -1,6 +1,6 @@
 # The kernel-level part: `dbuskeep kernel`
 
-*Describes version 0.4.1. The source of truth is `kernel/dbus_hooks.bpf.c`, `src/kernel/` and
+*Describes version 0.4.2. The source of truth is `kernel/dbus_hooks.bpf.c`, `src/kernel/` and
 `src/lens/kernel_legs.rs`.*
 
 Layer 7. Hooks in the kernel stamp each D-Bus message at every socket it crosses, which is the only way to

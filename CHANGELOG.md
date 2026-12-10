@@ -4,6 +4,69 @@ All notable changes to lamco-dbus-tools are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A version names the toolkit as a whole: The
 programs `dbussee`, `dbusdo`, `dbustell`, `dbuskeep` and `dbussee-monitor` are released together.
 
+## [0.4.2] - 2026-12-10
+
+The toolkit finds the trick of CVE-2026-143951 and CVE-2026-143952, a message posing as the answer to a call,
+in any recording, and `dbusdo call` no longer falls for it. A dbus-daemon's version is now judged by the
+package behind it, so a distribution's package carrying a fix isn't called flawed.
+
+### Added
+
+- **The package behind the bus.** `bus-identity` asks dpkg, rpm or pacman which package owns the bus's
+  program and records it as `driver_package`, and `dbussee check` and `dbustell health` say it under the
+  bus's version. A distribution carries a fix under the upstream version it patched, so the version alone
+  can't say whether a flaw fixed upstream is there.
+- **The finding `BUS-005`: This dbus-daemon is an upstream build without the reply fixes of 1.16.6**, a
+  problem, for dbus-daemon before 1.16.6 that no package owns (CVE-2026-143951 and CVE-2026-143952).
+- **The finding `BUS-006`: This dbus-daemon's upstream version predates fixes its package may carry**, a
+  notice, for a distribution's package of dbus-daemon before 1.16.4 or 1.16.6, or one whose package
+  wasn't read. It names the package and its release. Debian 12's and Ubuntu 24.04's 1.14.10 packages
+  carry both fixes, and the [distribution packages](docs/measurements/distribution-packages/README.md)
+  measurement shows what's said of them.
+
+- **The finding `CALL-006`: A message was sent to a caller as though it answered its call.** A signal or
+  a method call carrying a pending call's serial as its reply serial, as in CVE-2026-143951 and
+  CVE-2026-143952, or a return from a connection other than the one called. A recording holds such a
+  message whether the bus delivers it or not, so the detail says what this bus does with it, as the
+  tests measured: dbus-daemon 1.16.6 drops it, dbus-broker 37 delivers it, and dbus-daemon before
+  1.16.6 takes it as the reply and refuses the true answer. The calls lens no longer pairs such a
+  message with the call, so the true answer still pairs and is timed; `dbustell calls` says how many
+  there were, and its JSON has `posed_as_answers`.
+- **The use case [a forged answer to a call](docs/use-cases/a-forged-answer-to-a-call/README.md)**: A service
+  sends its caller a signal, a method call and another connection's return, each posing as the answer,
+  on dbus-daemon 1.16.6 and 1.16.4 and dbus-broker 37. libdbus 1.16.4 prints the forged signal as the
+  method's reply on dbus-daemon 1.16.4 and on dbus-broker 37, and `CALL-006` is in every recording.
+
+### Fixed
+
+- **`dbusdo call` took a signal or a method call carrying the call's serial as its answer**, as libdbus
+  did before 1.16.6 (CVE-2026-143951). It now takes only a method return or an error, from the bus or
+  the unique name called when either is the destination, and counts in `not_answers` what else carried
+  the serial. On dbus-broker 37, which delivers a signal carrying a reply serial, a service could make
+  `dbusdo` report the signal's values as the reply.
+
+### Changed
+
+- **`BUS-003` is raised only for an upstream build.** It was raised for every dbus-daemon before 1.16.4,
+  so Debian 12 and Ubuntu 24.04, whose packages carry the fix, were told they had the flaw. Their packages
+  now give `BUS-006`.
+
+- **The capture format is mirrored from lamco-dsi-tools 0.5.0**, from 0.4.0. The schema is still `v1`.
+  A file a reader is given that isn't there, is empty, or ends before its document does is now said
+  to be that, under the kind of error it had before, and the timing code has the rule that a time on
+  `CLOCK_MONOTONIC` is never later than when its record arrived.
+- **Dependencies:** zbus 6.6.0 from 6.5.0, serde_json 1.0.157 and 19 other compatible updates, none of
+  which changes what the toolkit does. Continuous integration and the release build use Rust 1.100.1.
+- The tests call a recorder's bus once it listens, which it says through a file the tests name
+  (`LAMCO_DBUS_TOOLS_TEST_READY_FILE`), rather than after a guessed wait that a full test run sometimes
+  outlasted.
+- The tests can run in a container without systemd or a journal, as a continuous integration runner of
+  one's own may be. The tests that have dbus-broker start a service, and those that read what was logged
+  in the journal, say NOT RUN with the reason when `LAMCO_DBUS_TOOLS_ALLOW_MISSING` names
+  `dbus-broker-activation` or `journal`, and fail otherwise.
+- `LAMCO_DBUS_TOOLS_TEST_DIR` names a shorter directory for the test buses' sockets, for a checkout deep
+  enough that dbus-daemon refuses the path. A bus that makes no socket now says what it printed.
+
 ## [0.4.1] - 2026-12-04
 
 The crate is published on crates.io from this release, and one fix to `dbuskeep` goes with it.
@@ -78,5 +141,7 @@ run, on which system and when.
   parts: Tutorials, how-to guides, reference and explanation, with seventeen use cases run for real and the
   measurements behind every figure.
 
+[Unreleased]: https://github.com/lamco-admin/lamco-dbus-tools/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.2
 [0.4.1]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.1
 [0.4.0]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.0

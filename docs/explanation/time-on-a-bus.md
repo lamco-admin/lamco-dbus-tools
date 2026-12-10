@@ -1,6 +1,6 @@
 # Time on a bus
 
-*Describes version 0.4.1, with measurements made from 2026-11-27 to 12-01: Those of `docs/measurements/stage-6/` for both ends of a call, and of `docs/measurements/stage-11/` for the kernel part.*
+*Describes version 0.4.2, with measurements made from 2026-11-27 to 12-01: Those of `docs/measurements/stage-6/` for both ends of a call, and of `docs/measurements/stage-11/` for the kernel part.*
 
 ## A message carries no time
 

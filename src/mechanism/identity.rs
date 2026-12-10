@@ -44,6 +44,116 @@ fn version_output(program: &str) -> Native {
     }
 }
 
+/// What a command printed, when it ran and succeeded.
+fn printed(program: &str, args: &[&str]) -> Option<String> {
+    let out = std::process::Command::new(program)
+        .args(args)
+        .output()
+        .ok()?;
+    out.status
+        .success()
+        .then(|| String::from_utf8_lossy(&out.stdout).trim().to_owned())
+        .filter(|s| !s.is_empty())
+}
+
+/// Whether dpkg's list of the files of the package `name` holds `program`.
+fn dpkg_lists(name: &str, program: &str) -> bool {
+    let info = std::path::Path::new("/var/lib/dpkg/info");
+    let with_arch = format!("{name}:");
+    std::iter::once(info.join(format!("{name}.list")))
+        .chain(
+            std::fs::read_dir(info)
+                .into_iter()
+                .flatten()
+                .flatten()
+                .filter(|e| {
+                    let f = e.file_name().to_string_lossy().into_owned();
+                    f.starts_with(&with_arch)
+                        && std::path::Path::new(&f)
+                            .extension()
+                            .is_some_and(|x| x == "list")
+                })
+                .map(|e| e.path()),
+        )
+        .any(|path| {
+            std::fs::read_to_string(path).is_ok_and(|list| list.lines().any(|line| line == program))
+        })
+}
+
+/// The package that owns `program`, by the package managers this build
+/// knows. A distribution carries a fix under the upstream version it
+/// patched, so the upstream version alone can't say whether a flaw fixed
+/// upstream is there, and the package's own release is the evidence that can.
+/// Layer 0: The package database on disk is read, not the running bus.
+fn package_of(program: &str) -> Native {
+    let found = |manager: &str, name: &str, version: &str| {
+        Native::Map(vec![
+            ("program".to_owned(), Native::Str(program.to_owned())),
+            ("manager".to_owned(), Native::Str(manager.to_owned())),
+            ("package".to_owned(), Native::Str(name.to_owned())),
+            ("version".to_owned(), Native::Str(version.to_owned())),
+        ])
+    };
+    let mut asked = Vec::new();
+    if printed("dpkg-query", &["--version"]).is_some() {
+        asked.push("dpkg");
+        // The package named as the program is asked first, by its own list
+        // of files: A search of every package's (`dpkg-query -S`) takes
+        // about 80 ms, and a recording begins only after it.
+        let named = std::path::Path::new(program)
+            .file_name()
+            .and_then(|n| n.to_str())
+            .filter(|n| dpkg_lists(n, program))
+            .map(str::to_owned);
+        let owner = named.or_else(|| {
+            // `dbus-daemon: /usr/bin/dbus-daemon`, the package with its
+            // architecture where it has one.
+            printed("dpkg-query", &["-S", program])
+                .map(|o| o.split(':').next().unwrap_or_default().trim().to_owned())
+        });
+        if let Some(name) = owner
+            && let Some(version) = printed("dpkg-query", &["-W", "-f", "${Version}", &name])
+        {
+            return found("dpkg", &name, &version);
+        }
+    }
+    if printed("rpm", &["--version"]).is_some() {
+        asked.push("rpm");
+        if let Some(owner) = printed(
+            "rpm",
+            &["-qf", "--qf", "%{NAME} %{VERSION}-%{RELEASE}\\n", program],
+        ) && let Some((name, version)) = owner.lines().next().and_then(|l| l.split_once(' '))
+        {
+            return found("rpm", name, version);
+        }
+    }
+    if printed("pacman", &["--version"]).is_some() {
+        asked.push("pacman");
+        // `/usr/bin/dbus-daemon is owned by dbus 1.16.6-1`
+        if let Some(owner) = printed("pacman", &["-Qo", program])
+            && let Some((name, version)) = owner
+                .lines()
+                .next()
+                .and_then(|l| l.split_once(" is owned by "))
+                .and_then(|(_, o)| o.split_once(' '))
+        {
+            return found("pacman", name, version);
+        }
+    }
+    if asked.is_empty() {
+        Native::not_read("no package manager this build knows (dpkg, rpm, pacman) is here")
+    } else {
+        Native::Map(vec![
+            ("program".to_owned(), Native::Str(program.to_owned())),
+            ("owned_by".to_owned(), Native::Null),
+            (
+                "asked".to_owned(),
+                Native::List(asked.iter().map(|m| Native::Str((*m).to_owned())).collect()),
+            ),
+        ])
+    }
+}
+
 /// The program of the kernel's short name for a process, as found on this
 /// user's PATH. Only a name of a bus this build knows is looked for, since
 /// the short name is cut at 15 characters.
@@ -128,6 +238,9 @@ pub(crate) async fn observe(bus: &Bus) -> Vec<Record> {
             ]),
         ));
         records.push(d.record("driver_version", version));
+        if let Some(program) = program.as_deref() {
+            records.push(d.record("driver_package", package_of(program)));
+        }
     }
     records
 }

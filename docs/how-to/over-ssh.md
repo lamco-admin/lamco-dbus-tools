@@ -1,6 +1,6 @@
 # How to use `dbussee` over ssh, and where there's no session bus
 
-Describes version 0.4.1.
+Describes version 0.4.2.
 
 ## A session bus over ssh
 

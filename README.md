@@ -6,7 +6,7 @@ which bus implementation, what a sandboxed application may reach, and what chang
 service. They record without harming the bus, read what they recorded with no bus at all, and drive a bus
 with every act they make recorded and timed.
 
-This is version 0.4.1, licensed MIT OR Apache-2.0. It's been built and run on Debian 13, Fedora 45 and Ubuntu
+This is version 0.4.2, licensed MIT OR Apache-2.0. It's been built and run on Debian 13, Fedora 45 and Ubuntu
 24.04, on dbus-daemon and dbus-broker, on x86_64 and 64-bit ARM. [What has been run](#what-has-been-run-and-where)
 is listed below, with [what hasn't](#what-hasnt-been-run).
 
@@ -95,6 +95,7 @@ every output:
 | File previews take seconds the first time after login, then appear at once | [A desktop service slow to appear](docs/use-cases/a-desktop-service-slow-to-appear/README.md) |
 | What a sandboxed calculator can reach on the bus | [A calculator and its sandbox](docs/use-cases/a-calculator-and-what-its-sandbox-lets-it-reach/README.md) |
 | Programs under test mustn't reach the developer's own bus | [A program kept off a bus](docs/use-cases/a-program-kept-off-a-bus/README.md) |
+| Is anything forging answers to calls, the trick of CVE-2026-143951? | [A forged answer to a call](docs/use-cases/a-forged-answer-to-a-call/README.md) |
 | What every finding looks like | [Every finding, made to happen](docs/use-cases/every-finding/README.md) |
 
 ## The five programs
@@ -126,14 +127,12 @@ Ask your session bus what it is, and check it:
 
 ```console
 $ dbussee check
-Bus (session): dbus-daemon 1.16.2
+Bus (session): dbus-daemon 1.16.6
     Read from the process behind the bus, and what its program prints for --version.
+    Its package: dbus-daemon 1.16.6-0+deb13u1 (dpkg).
 Names: 42 well-known, 57 connections, 62 names that can be started
-Instrument: 149 questions, all to the bus itself and none able to start a service
-Findings: 0 problems, 1 notices
-
-BUS-003 (notice): This dbus-daemon has the monitoring flaw fixed in 1.16.4
-    ...
+Instrument: 150 questions, all to the bus itself and none able to start a service
+Findings: 0 problems, 0 notices
 ```
 
 Record five seconds of everything on it, while `dbusdo` calls the bus 50 times:
@@ -293,6 +292,7 @@ measurement pages it links to hold the scripts and the outputs. Nothing is liste
 | The tutorials on two more desktops | Sway on Ubuntu 24.04 (dbus-daemon 1.14.10) and Plasma 6.8.2 on Manjaro (dbus-broker 37): Every step as the tutorials say, the accessibility bus found on Plasma and reported missing on Sway. [The run](docs/measurements/desktops/README.md) | 2026-12-02 |
 | The driving tutorial | Fedora 45 with GNOME Shell 51.1 as the notification daemon: Every step as written | 2026-11-29 |
 | The release process's tarballs, x86_64 and aarch64 | Fedora 44 with GNOME (dbus-broker 37, SELinux enforcing), Ubuntu 26.04 with GNOME (dbus-daemon 1.16.2), and Debian 13 with GNOME on 64-bit ARM, emulated (dbus-daemon 1.16.2): Each program, `check` on both buses, a recording read back, the system bus through the installed helper, and the kernel part from the tarball's unit splitting 100 of 100 calls. The first run found the kernel part refused by Fedora 44's verifier when built by the release container's clang 14; fixed the same day. Then the signed release tarballs, on Fedora 44 and emulated Debian 13 on 64-bit ARM, every step passing. [The runs](docs/measurements/release-0.4.0/README.md) | 2026-12-04 |
+| The 0.4.2 release candidate's tarballs, x86_64 and aarch64 | Fedora 44 with GNOME (dbus-broker 37), Debian 13 with GNOME on 64-bit ARM, emulated (dbus-daemon 1.16.2), and Ubuntu 26.04 with GNOME (dbus-daemon 1.16.2): Each program, `check` on both buses naming the package behind the bus, a recording read back, the system bus through the installed helper, and the kernel part splitting 100 of 100 calls, every step passing, on a first build and again on the one that ships. [The runs](docs/measurements/release-0.4.2/README.md) | 2026-12-10 |
 | The use cases | Each from its own run, named on its page, with the script and every output: [docs/use-cases/](docs/use-cases/) | 2026-11-30 to 2026-12-02 |
 
 ### The kernel part

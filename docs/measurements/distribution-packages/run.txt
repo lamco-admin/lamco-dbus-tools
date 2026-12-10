@@ -1,0 +1,34 @@
+== docker.io/library/ubuntu:24.04
+Ubuntu 24.04.5 LTS
+dbus-daemon 1.14.10-4ubuntu4.2
+libdbus-1-3 1.14.10-4ubuntu4.2
+Bus (session): dbus-daemon 1.14.10
+    Read from the process behind the bus, and what its program prints for --version.
+    Its package: dbus-daemon 1.14.10-4ubuntu4.2 (dpkg).
+Findings: 0 problems, 2 notices
+BUS-006 (notice): This dbus-daemon's upstream version predates fixes its package may carry
+    dbus-daemon 1.14.10, from the package dbus-daemon 1.14.10-4ubuntu4.2 (dpkg). Its upstream version predates the monitoring flaw fixed in 1.16.4 (CVE-2026-120749) and the reply flaws fixed in 1.16.6 (CVE-2026-143951 and CVE-2026-143952). A distribution carries such fixes under the version it patched, so the package's own changelog or security notices say whether this one has them, and its upstream version doesn't.
+INS-001 (notice): The capture does not fully name its clock
+    The machine, the boot or the clock's id is missing, so this capture's times can't be set against another's.
+== docker.io/library/debian:12
+Debian GNU/Linux 12 (bookworm)
+dbus-daemon 1.14.10-1~deb12u2
+libdbus-1-3 1.14.10-1~deb12u2
+Bus (session): dbus-daemon 1.14.10
+    Read from the process behind the bus, and what its program prints for --version.
+    Its package: dbus-daemon 1.14.10-1~deb12u2 (dpkg).
+Findings: 0 problems, 2 notices
+BUS-006 (notice): This dbus-daemon's upstream version predates fixes its package may carry
+    dbus-daemon 1.14.10, from the package dbus-daemon 1.14.10-1~deb12u2 (dpkg). Its upstream version predates the monitoring flaw fixed in 1.16.4 (CVE-2026-120749) and the reply flaws fixed in 1.16.6 (CVE-2026-143951 and CVE-2026-143952). A distribution carries such fixes under the version it patched, so the package's own changelog or security notices say whether this one has them, and its upstream version doesn't.
+INS-001 (notice): The capture does not fully name its clock
+    The machine, the boot or the clock's id is missing, so this capture's times can't be set against another's.
+== docker.io/library/debian:13
+Debian GNU/Linux 13 (trixie)
+dbus-daemon 1.16.6-0+deb13u1
+libdbus-1-3 1.16.6-0+deb13u1
+Bus (session): dbus-daemon 1.16.6
+    Read from the process behind the bus, and what its program prints for --version.
+    Its package: dbus-daemon 1.16.6-0+deb13u1 (dpkg).
+Findings: 0 problems, 1 notices
+INS-001 (notice): The capture does not fully name its clock
+    The machine, the boot or the clock's id is missing, so this capture's times can't be set against another's.

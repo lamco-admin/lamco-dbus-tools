@@ -1,6 +1,6 @@
 # Ask whether this may send that, and test a policy file on both daemons
 
-*Describes version 0.4.1.*
+*Describes version 0.4.2.*
 
 ## From a collection
 

@@ -898,6 +898,9 @@ fn bus_text(facts: &BusFacts) -> String {
         facts.implementation.label()
     );
     let _ = writeln!(out, "    {}", facts.basis);
+    if let Some(package) = facts.packaged.said() {
+        let _ = writeln!(out, "    {package}");
+    }
     let _ = writeln!(out, "Id: {}", facts.id.as_deref().unwrap_or("not read"));
     let _ = writeln!(
         out,

@@ -198,10 +198,15 @@ fn spawn_writer(
     held: Arc<AtomicU64>,
     hello: Hello,
     ending: Arc<Mutex<Option<Ending>>>,
+    attached: std::sync::mpsc::Receiver<()>,
 ) -> std::thread::JoinHandle<()> {
     std::thread::spawn(move || {
         let stdout = std::io::stdout();
         let mut out = std::io::BufWriter::new(stdout.lock());
+        // The hello says the helper listens, so it's written once the bus
+        // has made it a monitor; if it never does, when listening has ended,
+        // and the end frame says why.
+        let _ = attached.recv();
         if helper::write_hello(&mut out, &hello)
             .and_then(|()| out.flush())
             .is_err()
@@ -259,6 +264,31 @@ fn stop_when() -> impl std::future::Future<Output = Stop> {
     }
 }
 
+/// Whether the helper refuses a system bus whose dbus-daemon has the
+/// monitoring flaw, and says so. A privileged monitor on it is what an
+/// unprivileged user could crash it through.
+async fn refused_for_known_flaw(bus: &Bus) -> bool {
+    let pid = bus
+        .credentials(crate::transport::bus::DRIVER)
+        .await
+        .ok()
+        .and_then(|c| c.get("ProcessID").and_then(crate::record::Native::as_u64))
+        .and_then(|p| u32::try_from(p).ok());
+    let Some(version) = pid
+        .and_then(privilege::system_daemon_version)
+        .filter(|v| privilege::has_known_flaw(v))
+    else {
+        return false;
+    };
+    eprintln!(
+        "dbussee-monitor: This system bus is dbus-daemon {version}. Before 1.16.4 an unprivileged user could \
+         crash a system bus while a privileged monitor was attached to it (finding BUS-003), so the helper \
+         doesn't attach one. A distribution may have patched the flaw without changing the version. Give \
+         --accept-known-flaw to go on."
+    );
+    true
+}
+
 pub(crate) async fn run(
     target: Target,
     rules: Vec<String>,
@@ -273,25 +303,8 @@ pub(crate) async fn run(
             return ExitCode::from(EXIT_FAILED);
         }
     };
-    if privileged && !accept_known_flaw {
-        let pid = bus
-            .credentials(crate::transport::bus::DRIVER)
-            .await
-            .ok()
-            .and_then(|c| c.get("ProcessID").and_then(crate::record::Native::as_u64))
-            .and_then(|p| u32::try_from(p).ok());
-        if let Some(version) = pid
-            .and_then(privilege::system_daemon_version)
-            .filter(|v| privilege::has_known_flaw(v))
-        {
-            eprintln!(
-                "dbussee-monitor: This system bus is dbus-daemon {version}. Before 1.16.4 an unprivileged user could \
-                 crash a system bus while a privileged monitor was attached to it (finding BUS-003), so the helper \
-                 doesn't attach one. A distribution may have patched the flaw without changing the version. Give \
-                 --accept-known-flaw to go on."
-            );
-            return ExitCode::from(EXIT_FAILED);
-        }
+    if privileged && !accept_known_flaw && refused_for_known_flaw(&bus).await {
+        return ExitCode::from(EXIT_FAILED);
     }
     let hello = Hello {
         unique_name: bus.unique_name(),
@@ -305,8 +318,19 @@ pub(crate) async fn run(
     let (to, from) = std::sync::mpsc::channel::<Taken>();
     let held = Arc::new(AtomicU64::new(0));
     let ending = Arc::new(Mutex::new(None));
-    let writer = spawn_writer(from, Arc::clone(&held), hello, Arc::clone(&ending));
-    let listened = monitor::listen(bus, rules, &budget, &to, &held, stop_when()).await;
+    let (now_attached, attached) = std::sync::mpsc::channel();
+    let writer = spawn_writer(
+        from,
+        Arc::clone(&held),
+        hello,
+        Arc::clone(&ending),
+        attached,
+    );
+    let listened =
+        monitor::listen_announcing(bus, rules, &budget, &to, &held, stop_when(), move |_| {
+            let _ = now_attached.send(());
+        })
+        .await;
     let (code, end) = match listened {
         Err(fault) => {
             eprintln!("dbussee-monitor: {}", fault.message);

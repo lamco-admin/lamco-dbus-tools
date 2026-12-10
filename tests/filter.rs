@@ -16,7 +16,7 @@ use std::time::Duration;
 
 use zbus::ObjectPath;
 
-use crate::harness::{BusKind, PrivateBus, stop_keeper};
+use crate::harness::{BusKind, PrivateBus, Recorder, stop_keeper};
 
 /// Every key of a match rule, alone and together.
 const RULES: &[&str] = &[
@@ -118,7 +118,12 @@ fn apart(a: &BTreeMap<Key, usize>, b: &BTreeMap<Key, usize>) -> Vec<String> {
         .collect()
 }
 
-fn recorder(bus: &PrivateBus, rule: &str, through_service: bool, out: &std::path::Path) -> Child {
+async fn recorder(
+    bus: &PrivateBus,
+    rule: &str,
+    through_service: bool,
+    out: &std::path::Path,
+) -> Child {
     let mut c = Command::new(env!("CARGO_BIN_EXE_dbussee"));
     c.args([
         "--quiet",
@@ -135,8 +140,8 @@ fn recorder(bus: &PrivateBus, rule: &str, through_service: bool, out: &std::path
         .arg(out)
         .stdout(Stdio::null())
         .stderr(std::fs::File::create(out.with_extension("err")).expect("its log"))
-        .spawn()
-        .expect("dbussee runs")
+        .recording()
+        .await
 }
 
 fn now() -> u64 {
@@ -260,7 +265,7 @@ async fn batch(bus: &PrivateBus, kind: BusKind, first: usize, rules: &[&str]) ->
                 first + k,
                 if through { "keep" } else { "bus" }
             ));
-            running.push((recorder(bus, rule, through, &out), out));
+            running.push((recorder(bus, rule, through, &out).await, out));
             // Started a little apart, to spread the load on the machine. Their
             // snapshots once got every connection's process descriptor, which
             // many at once on dbus-broker took past one user's quota; since
@@ -268,11 +273,12 @@ async fn batch(bus: &PrivateBus, kind: BusKind, first: usize, rules: &[&str]) ->
             tokio::time::sleep(Duration::from_millis(120)).await;
         }
     }
-    tokio::time::sleep(Duration::from_millis(1500)).await;
     let from = now();
     let names = traffic(bus).await;
-    // Messages of the traffic can be read a little after it ends.
-    let to = now() + 500_000_000;
+    // Messages of the traffic can be read a little after it ends: The
+    // connections it drops last were once read past 500 ms through the
+    // service, so the window gives them 1.5 s.
+    let to = now() + 1_500_000_000;
     for (child, out) in running {
         let status = tokio::task::spawn_blocking(move || {
             let mut c = child;
@@ -460,7 +466,7 @@ async fn one_case(
 ) -> (u64, u64) {
     let rec = match case {
         "none" => None,
-        own => Some(recorder(bus, rule, own == "through the service", out)),
+        own => Some(recorder(bus, rule, own == "through the service", out).await),
     };
     tokio::time::sleep(Duration::from_millis(1500)).await;
     let (b0, k0) = (cpu_ms(&bus.processes()), cpu_ms(&[keep_pid]));

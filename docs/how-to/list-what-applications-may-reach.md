@@ -1,6 +1,6 @@
 # List what each sandboxed application may reach on the buses
 
-*Describes version 0.4.1. Written earlier and run again on the final build on 2026-12-02, on Fedora 45 with
+*Describes version 0.4.2. Written earlier and run again on the final build on 2026-12-02, on Fedora 45 with
 Flatpak 1.18.4 and GNOME Calculator from Flathub (`docs/measurements/stage-13/sandbox/`).*
 
 Needs `dbussee` and the files, readable as yourself. Layer 0 for the grants, layer 1 for tying a running

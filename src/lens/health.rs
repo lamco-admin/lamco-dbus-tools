@@ -97,6 +97,9 @@ pub(crate) fn text(facts: &BusFacts, health: &Health) -> String {
             .unwrap_or_default();
         let _ = writeln!(out, "Bus ({bus}): {}{version}", health.implementation);
         let _ = writeln!(out, "    {}", facts.basis);
+        if let Some(package) = facts.packaged.said() {
+            let _ = writeln!(out, "    {package}");
+        }
         let _ = writeln!(
             out,
             "Names: {} well-known, {} connections{}",

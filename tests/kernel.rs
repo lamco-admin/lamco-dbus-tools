@@ -10,9 +10,9 @@
 use std::io::{Read, Write};
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::process::{Command, Stdio};
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
-use crate::harness::{BusKind, PrivateBus};
+use crate::harness::{BusKind, PrivateBus, Recorder};
 
 fn kernel_socket() -> Option<String> {
     std::env::var("LAMCO_DBUS_TOOLS_TEST_KERNEL_SOCKET").ok()
@@ -98,9 +98,8 @@ async fn split_at_every_socket(kind: BusKind, credentials: bool) {
         .arg(&rec)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(800)).await;
+        .recording()
+        .await;
     let acts = bus.dir().join("acts.json");
     let ran = Command::new(env!("CARGO_BIN_EXE_dbusdo"))
         .args(["--quiet", "--address", &bus.address, "--out"])
@@ -222,8 +221,7 @@ fn write_and_read_on_sockets_that_are_not_a_bus() {
         .unwrap_or(200_000);
     let (a, b) = UnixStream::pair().expect("a pair");
     let unnamed = write_and_read(a, b, n);
-    let dir = std::path::Path::new(env!("CARGO_TARGET_TMPDIR"))
-        .join(format!("cost-{}", std::process::id()));
+    let dir = crate::harness::scratch_root().join(format!("cost-{}", std::process::id()));
     let _ = std::fs::create_dir_all(&dir);
     let path = dir.join("not-a-bus.sock");
     let _ = std::fs::remove_file(&path);

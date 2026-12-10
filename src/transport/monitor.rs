@@ -185,19 +185,7 @@ pub(crate) fn check_rules(rules: &[String]) -> Result<(), String> {
 /// Becomes a monitor on `bus` with `rules` and reads until `stop` resolves,
 /// the budget is exceeded, or the bus closes the connection. Each message is
 /// handed to `to`. `held` is the count of bytes handed and not yet taken,
-/// which the taker lowers.
-pub(crate) async fn listen(
-    bus: Bus,
-    rules: Vec<String>,
-    budget: &Budget,
-    to: &Sender<Taken>,
-    held: &AtomicU64,
-    stop: impl std::future::Future<Output = Stop>,
-) -> Result<Report, Fault> {
-    listen_announcing(bus, rules, budget, to, held, stop, |_| {}).await
-}
-
-/// As [`listen`], and `attached` is called once the bus has made the
+/// which the taker lowers. `attached` is called once the bus has made the
 /// connection a monitor, with the moment it did, before any message is read:
 /// What's sent from then on is taken, and nothing before it can be.
 pub(crate) async fn listen_announcing(

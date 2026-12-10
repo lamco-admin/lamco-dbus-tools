@@ -4,7 +4,7 @@
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use crate::harness::{BusKind, PrivateBus};
+use crate::harness::{BusKind, PrivateBus, Recorder};
 
 fn scratch(kind: BusKind, what: &str) -> std::path::PathBuf {
     let dir = std::env::temp_dir().join(format!(
@@ -16,7 +16,11 @@ fn scratch(kind: BusKind, what: &str) -> std::path::PathBuf {
     dir
 }
 
-fn start_recording(bus: &PrivateBus, seconds: &str, out: &std::path::Path) -> std::process::Child {
+async fn start_recording(
+    bus: &PrivateBus,
+    seconds: &str,
+    out: &std::path::Path,
+) -> std::process::Child {
     Command::new(env!("CARGO_BIN_EXE_dbussee"))
         .args([
             "--quiet",
@@ -31,8 +35,8 @@ fn start_recording(bus: &PrivateBus, seconds: &str, out: &std::path::Path) -> st
         .arg(out)
         .stdout(Stdio::null())
         .stderr(Stdio::piped())
-        .spawn()
-        .expect("dbussee runs")
+        .recording()
+        .await
 }
 
 fn tell_json(args: &[&str]) -> serde_json::Value {
@@ -107,8 +111,7 @@ async fn a_slow_method_shows_in_the_99th_percentile(kind: BusKind) {
     let _echo = bus.echo_service().await;
     let dir = scratch(kind, "slow");
     let out = dir.join("rec.json");
-    let child = start_recording(&bus, "6", &out);
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    let child = start_recording(&bus, "6", &out).await;
     let caller = bus.connect().await;
     for i in 0..100 {
         // Four calls in a hundred take 150 ms; the rest answer at once.
@@ -225,8 +228,7 @@ async fn a_deadlock_of_three_is_a_ring_and_a_chain(kind: BusKind) {
         .collect();
     let dir = scratch(kind, "dead");
     let out = dir.join("rec.json");
-    let child = start_recording(&bus, "3", &out);
-    tokio::time::sleep(Duration::from_millis(700)).await;
+    let child = start_recording(&bus, "3", &out).await;
     let caller = bus.connect().await;
     let me = caller.unique_name().expect("a name").to_string();
     let stuck = tokio::spawn(async move {
@@ -401,9 +403,8 @@ async fn a_scrubbed_capture_holds_no_secret_no_host_and_no_user() {
         ])
         .arg(&rec)
         .stdout(Stdio::null())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+        .recording()
+        .await;
     let caller = bus.connect().await;
     caller
         .call_method(

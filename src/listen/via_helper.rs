@@ -77,7 +77,10 @@ pub(crate) fn read_frames(
                 read.fault = Some(format!("reading the helper: {e}"));
                 break;
             }
-            Ok(Some(Frame::Hello(h))) => read.hello = Some(h),
+            Ok(Some(Frame::Hello(h))) => {
+                crate::listen::listening_for_tests();
+                read.hello = Some(h);
+            }
             Ok(Some(Frame::Owners(o))) => {
                 owners(&o);
                 read.owners = Some(o);

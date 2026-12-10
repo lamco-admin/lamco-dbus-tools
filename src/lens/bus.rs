@@ -50,6 +50,56 @@ pub(crate) struct ConnectionRow {
     pub record: usize,
 }
 
+/// Where the bus's program came from, as its package manager says.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum Packaged {
+    /// A package owns it: A distribution's build, which may carry fixes its
+    /// upstream version predates.
+    Owned {
+        manager: String,
+        name: String,
+        version: String,
+    },
+    /// The package managers here were asked and none owns it: Built from
+    /// upstream's sources, or copied in.
+    Unowned,
+    /// Not read: An older capture, or no package manager this build knows.
+    NotRead,
+}
+
+impl Packaged {
+    /// Where the program came from, in words for a report, when it was read.
+    pub(crate) fn said(&self) -> Option<String> {
+        match self {
+            Self::Owned {
+                manager,
+                name,
+                version,
+            } => Some(format!("Its package: {name} {version} ({manager}).")),
+            Self::Unowned => {
+                Some("No package owns its program: An upstream build, or one copied in.".to_owned())
+            }
+            Self::NotRead => None,
+        }
+    }
+
+    fn of(record: Option<&Native>) -> Self {
+        let text = |r: &Native, k: &str| r.get(k).and_then(Native::as_str).map(str::to_owned);
+        match record {
+            Some(r) => match (text(r, "manager"), text(r, "package"), text(r, "version")) {
+                (Some(manager), Some(name), Some(version)) => Self::Owned {
+                    manager,
+                    name,
+                    version,
+                },
+                _ if r.get("asked").is_some() => Self::Unowned,
+                _ => Self::NotRead,
+            },
+            None => Self::NotRead,
+        }
+    }
+}
+
 #[derive(Debug, Clone)]
 pub(crate) struct BusFacts {
     /// Why the bus was not examined, when it wasn't.
@@ -60,6 +110,7 @@ pub(crate) struct BusFacts {
     pub version: Option<String>,
     /// How the program and its version were found, in words for a report.
     pub basis: &'static str,
+    pub packaged: Packaged,
     pub features: Vec<String>,
     /// `answered`, or the bus's error name.
     pub stats: Option<String>,
@@ -291,6 +342,7 @@ pub(crate) fn read(capture: &Capture) -> BusFacts {
         implementation,
         version: of("bus-identity", "driver_version").and_then(version_of),
         basis: basis_of(of("bus-identity", "driver_version")),
+        packaged: Packaged::of(of("bus-identity", "driver_package")),
         features: text_list(of("bus-identity", "features").and_then(value)),
         stats: of("bus-identity", "stats").map(|a| {
             if value(a).is_some() {

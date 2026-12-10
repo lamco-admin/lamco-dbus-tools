@@ -26,13 +26,17 @@ env:
   # The Rust release every job builds, tests and lints with. It's pinned
   # because the lints are errors here (clippy's pedantic group is denied, and
   # every warning with -D warnings) and each clippy release adds lints. The
-  # code is held to two releases while it's written, 1.93.0 and 1.100.0, and
+  # code is held to two releases while it's written, 1.93.0 and 1.100.1, and
   # the newer one raises lints the older doesn't, so the newer one is the pin.
   # Raising it is a change like any other: Fix what the new clippy and rustfmt
   # find in the same commit. The oldest release that builds the code is
   # `rust-version` in Cargo.toml.
-  RUSTUP_TOOLCHAIN: "1.100.0"
+  RUSTUP_TOOLCHAIN: "1.100.1"
 
+# The development repository runs on the organization's own runner, since its
+# free minutes ran out (2026-12-04). The publish pipeline rewrites these
+# runs-on lines to GitHub's runners in the public repository's copy: A public
+# repository's pull requests must never run on a machine of ours.
 defaults:
   run:
     shell: bash
@@ -46,6 +50,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Find rustup
+        run: |
+          # GitHub's runners have rustup on the path; a runner of our own may
+          # have it only under ~/.cargo/bin, or not at all.
+          if ! command -v rustup >/dev/null; then
+            if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+              curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            fi
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
       - name: Install Rust
         run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt
       - name: cargo fmt
@@ -81,7 +95,7 @@ jobs:
           # dbus-daemon and dbus-broker for the private buses; clang and
           # libbpf's headers compile the kernel part's in-kernel programs.
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends dbus-daemon dbus-broker dbus-user-session clang libbpf-dev
+          sudo apt-get install -y --no-install-recommends dbus-daemon dbus-bin dbus-broker dbus-user-session libglib2.0-bin clang libbpf-dev
           dbus-daemon --version | head -1
           dbus-broker --version | head -1
       - name: Start the user's service manager and bus
@@ -92,6 +106,38 @@ jobs:
           # lingering starts them. Without them Ubuntu 24.04's dbus-broker 35
           # launcher exits at once, and no service can be started on
           # dbus-broker.
+          #
+          # A runner in a container has no systemd to start them. There the
+          # tests run in a session bus of their own, which keeps the launcher
+          # up, and the tests that have dbus-broker start a service say NOT
+          # RUN with the reason. GitHub's runners run them all.
+          if [ "$(cat /proc/1/comm)" != systemd ]; then
+            echo "::notice::No systemd here: The tests that have dbus-broker start a service won't run."
+            echo "LAMCO_DBUS_TOOLS_ALLOW_MISSING=dbus-broker-activation,journal" >> "$GITHUB_ENV"
+            # dbus-broker's launcher opens the journal's socket as it starts
+            # and exits without it. With no journal here, a socket that takes
+            # what's written and keeps nothing stands in for it; the tests
+            # that read the journal say NOT RUN.
+            #
+            # The runner's container outlives a job, and the stand-in doesn't:
+            # The socket file of an earlier job's stand-in is left with nothing
+            # behind it, which refuses the launcher and keeps a new stand-in
+            # from binding. It's removed first, and the new one is written to
+            # before the tests start.
+            sudo mkdir -p /run/systemd/journal
+            sudo rm -f /run/systemd/journal/socket
+            sudo nohup python3 -c 'import os, socket; s = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM); s.bind("/run/systemd/journal/socket"); os.chmod("/run/systemd/journal/socket", 0o666); exec("while True: s.recv(65536)")' >/dev/null 2>&1 &
+            for _ in $(seq 50); do [ -S /run/systemd/journal/socket ] && break; sleep 0.1; done
+            python3 -c 'import socket; s = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM); s.connect("/run/systemd/journal/socket"); s.send(b"MESSAGE=stand-in\n")' \
+              || { echo "::error::the journal's stand-in takes nothing"; exit 1; }
+            # dbuskeep keeps its socket in the user's runtime directory,
+            # which nothing makes without a login session.
+            runtime="$RUNNER_TEMP/runtime"
+            mkdir -p -m 700 "$runtime"
+            echo "XDG_RUNTIME_DIR=$runtime" >> "$GITHUB_ENV"
+            echo "TEST_WRAPPER=dbus-run-session --" >> "$GITHUB_ENV"
+            exit 0
+          fi
           sudo loginctl enable-linger "$USER"
           runtime="/run/user/$(id -u)"
           for _ in $(seq 100); do [ -S "$runtime/bus" ] && break; sleep 0.1; done
@@ -99,18 +145,36 @@ jobs:
           echo "XDG_RUNTIME_DIR=$runtime" >> "$GITHUB_ENV"
           echo "DBUS_SESSION_BUS_ADDRESS=unix:path=$runtime/bus" >> "$GITHUB_ENV"
           XDG_RUNTIME_DIR="$runtime" systemctl --user is-system-running || true
+      - name: Find rustup
+        run: |
+          # GitHub's runners have rustup on the path; a runner of our own may
+          # have it only under ~/.cargo/bin, or not at all.
+          if ! command -v rustup >/dev/null; then
+            if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+              curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            fi
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
       - name: Install Rust
         run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: ${{ matrix.name }}
+          # The cache's cleanup deletes what it didn't install from
+          # ~/.cargo/bin, rustup included, and a runner of our own keeps it.
+          cache-bin: false
       - name: Test
         run: |
           # A test the runner can't run says NOT RUN and passes, so the lines
           # are shown: The kernel part's own tests need CAP_BPF, which a
           # runner hasn't.
           export LAMCO_DSI_TOOLS_DIR="$GITHUB_WORKSPACE/lamco-dsi-tools"
-          cargo test --locked ${{ matrix.set }} -- --nocapture 2>&1 | tee test.log
+          # A bus's socket path is limited to about a hundred bytes, and
+          # dbus-daemon refused the paths a runner's deep work directory
+          # gave ("Socket name too long"); its temporary directory is shorter.
+          export LAMCO_DBUS_TOOLS_TEST_DIR="$RUNNER_TEMP/b"
+          mkdir -p "$LAMCO_DBUS_TOOLS_TEST_DIR"
+          $TEST_WRAPPER cargo test --locked ${{ matrix.set }} -- --nocapture 2>&1 | tee test.log
           grep -h -o -E 'NOT RUN: .*' test.log | sort -u | while read -r line; do echo "::notice::$line"; done
       - name: Clippy, warnings as errors
         run: cargo clippy --locked ${{ matrix.set }} --all-targets -- -D warnings
@@ -138,6 +202,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends clang libbpf-dev
+      - name: Find rustup
+        run: |
+          # GitHub's runners have rustup on the path; a runner of our own may
+          # have it only under ~/.cargo/bin, or not at all.
+          if ! command -v rustup >/dev/null; then
+            if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+              curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            fi
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
       - name: Install Rust and the target
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
@@ -145,6 +219,9 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: ${{ matrix.target }}
+          # The cache's cleanup deletes what it didn't install from
+          # ~/.cargo/bin, rustup included, and a runner of our own keeps it.
+          cache-bin: false
       - name: Build with the kernel part
         run: cargo build --locked --release --features kernel --target "${{ matrix.target }}"
       - name: Each program is statically linked

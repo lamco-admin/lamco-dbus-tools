@@ -1,6 +1,6 @@
 # The `dbusdo` chain
 
-Describes version 0.4.1. The source of truth is `src/chain.rs`, and `dbusdo help` prints the
+Describes version 0.4.2. The source of truth is `src/chain.rs`, and `dbusdo help` prints the
 same from the registry.
 
 `dbusdo` takes its flags first and then a chain: Commands that run in order, left to right, in one run.
@@ -27,7 +27,7 @@ These act on a bus, and each is recorded as an act (`captures.md`, `driver-acts`
 
 | Command | Arguments | What it does |
 |---|---|---|
-| `call` | `[--repeat <n>] [--interval <seconds>] [--timeout <seconds>] [--no-auto-start] [--max-p99 <ms>] <destination> <path> <interface.member> [<signature> <values>...]` | Calls a method, once or repeated, and gives its answer or the distribution at the caller. Fails on an error or no answer, and with `--max-p99` when the 99th percentile at the caller is over that many milliseconds |
+| `call` | `[--repeat <n>] [--interval <seconds>] [--timeout <seconds>] [--no-auto-start] [--max-p99 <ms>] <destination> <path> <interface.member> [<signature> <values>...]` | Calls a method, once or repeated, and gives its answer or the distribution at the caller. The answer is a method return or an error carrying the call's serial, from the bus or unique name called where that's the destination; anything else carrying the serial is counted and left. Fails on an error or no answer, and with `--max-p99` when the 99th percentile at the caller is over that many milliseconds |
 | `emit` | `<destination or -> <path> <interface.member> [<signature> <values>...]` | Sends a signal to one connection, or with `-` to everyone listening |
 | `set` | `<destination> <path> <interface.property> <signature> <value>` | Sets a property through `Properties.Set` |
 | `own` | `[--replace] <name> <seconds>` | Takes a name without queueing, holds it, and gives it up. Fails when it wasn't taken |

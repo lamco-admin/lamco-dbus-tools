@@ -1,6 +1,6 @@
 # Policy and exposure
 
-*Describes version 0.4.1, with counts from Debian 13 and Fedora 45 and measurements of 2026-11-28
+*Describes version 0.4.2, with counts from Debian 13 and Fedora 45 and measurements of 2026-11-28
 to 30. The commands are in `docs/how-to/audit-a-machine.md`, `ask-may-this-send-that.md` and
 `keep-a-baseline.md`; the evaluator in `docs/reference/policy-evaluation.md`.*
 

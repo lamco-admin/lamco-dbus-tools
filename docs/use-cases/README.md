@@ -22,6 +22,7 @@ applications and policy files in them are made up for the page, so a run can be 
 | `a-command-slow-the-first-time/` | `timedatectl` takes six times as long the first time: The service started on demand, recorded on the system bus as an ordinary user through the helper, and found after the fact through the system's `dbuskeep` | Debian 13, dbus-daemon, system bus | 4, 5, 9, 13 |
 | `a-desktop-service-slow-to-appear/` | A session service takes 2.6 s to answer its first call: `ACT-002`, the service's own line, and the unit the bus named, which isn't named after the bus name | Debian 13, GNOME, dbus-daemon | 4, 12, 13 |
 | `a-program-kept-off-a-bus/` | Programs started in one slice kept off a bus at `connect` by the kernel part, the refusal recorded beside the messages | Debian 13, the kernel part | 11 |
+| `a-forged-answer-to-a-call/` | A service sending its caller a signal, a method call and another connection's return, each posing as the answer: What dbus-daemon 1.16.6 and 1.16.4 and dbus-broker 37 deliver, what libdbus 1.16.4 and 1.16.6 take, and `CALL-006` in each recording | Debian 13, private buses | 2, 3, 6 |
 | `every-finding/` | Each finding made to happen on purpose, from something small and known, with what the toolkit said: 32 of the catalog's 57 | Debian 13, private dbus-daemon buses, crafted files | 2 to 14 |
 
 Each stage from 3 to 12 has its use case.

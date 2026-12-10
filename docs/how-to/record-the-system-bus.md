@@ -1,6 +1,6 @@
 # Record the system bus as an ordinary user
 
-*Describes version 0.4.1.*
+*Describes version 0.4.2.*
 
 The system bus lets only a privileged connection listen. Install the helper once, as root, and give the
 right to the users who need it:
@@ -25,8 +25,9 @@ does this on Debian 13, start to finish, and takes it all away again.
 
 ## On a dbus-daemon older than 1.16.4
 
-Debian 13 ships dbus 1.16.2, which has a flaw by which an unprivileged user could crash the system bus
-while a privileged monitor is attached. `record`, and the helper itself, refuse to attach one there:
+dbus-daemon before 1.16.4 has a flaw by which an unprivileged user could crash the system bus while a
+privileged monitor is attached. `record`, and the helper itself, refuse to attach one there, as on Debian
+13 before its update to 1.16.6:
 
 ```
 This system bus is dbus-daemon 1.16.2. Before 1.16.4 an unprivileged user could crash a system bus while a

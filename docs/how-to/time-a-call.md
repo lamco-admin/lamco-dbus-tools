@@ -1,6 +1,6 @@
 # Time a call, repeat it for a distribution, see both ends, and split it at every socket
 
-*Describes version 0.4.1, with the agreement rule and the kernel part's split.*
+*Describes version 0.4.2, with the agreement rule and the kernel part's split.*
 
 Needs `dbusdo`, a bus this user can connect to, and the service. Layer 4 or 5: A call is a real call, and
 it can start a service that wasn't running.

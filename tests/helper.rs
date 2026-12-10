@@ -6,7 +6,7 @@
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use crate::harness::{BusKind, PrivateBus};
+use crate::harness::{BusKind, PrivateBus, Recorder};
 
 fn monitor_of(capture: &serde_json::Value) -> serde_json::Value {
     let r = capture["records"]
@@ -43,9 +43,8 @@ async fn records_through_the_helper(kind: BusKind) {
             "2",
         ])
         .stdout(Stdio::piped())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(700)).await;
+        .recording()
+        .await;
     let caller = bus.connect().await;
     for i in 0..5 {
         caller
@@ -147,9 +146,8 @@ async fn a_stopped_recorder_is_detached_by_the_helper(kind: BusKind) {
         .arg(&out)
         .stdout(Stdio::null())
         .stderr(Stdio::piped())
-        .spawn()
-        .expect("dbussee runs");
-    tokio::time::sleep(Duration::from_millis(800)).await;
+        .recording()
+        .await;
     let _ = Command::new("kill")
         .arg("-STOP")
         .arg(recorder.id().to_string())
