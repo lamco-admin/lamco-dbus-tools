@@ -4,6 +4,89 @@ All notable changes to lamco-dbus-tools are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A version names the toolkit as a whole: The
 programs `dbussee`, `dbusdo`, `dbustell`, `dbuskeep` and `dbussee-monitor` are released together.
 
+## [0.4.3] - 2026-12-16
+
+### Fixed
+
+- **A recording of a bus was created readable by every user of the machine.** The capture `--out` writes,
+  the stream of `--stream`, the pcapng of `--pcap` and `dbustell export`, `dbusdo --out`, `dbustell import
+  --out` and the captures of `dbussee audit` and `dbussee sandbox` were created with the process's umask,
+  which is 022 on most accounts, so they got mode 0644. With `--bodies decoded` or `raw` a recording of the
+  system bus, which the helper's group exists to keep to that group, held message contents that any local
+  user could read. These files are now created with mode 0600. The mode is given when the file is created,
+  so the umask can only take bits from it, and a file that exists already keeps its mode. `dbustell scrub
+  --out` and `bundle` keep the ordinary mode on purpose, since what they write is made to be attached to a
+  report. A recording an earlier release wrote keeps the mode it was created with. The capture format's code
+  is mirrored again from lamco-dsi-tools for this.
+
+- **`dbustell import` panicked on a pcapng file with a short Simple Packet Block.** A block of that kind
+  under 16 bytes long made the reader slice backwards, so the program exited 101 with a Rust panic and no
+  JSON error. It now says the block is too short and exits 1 like any other file it can't read.
+- **`dbustell scrub` and `bundle` left the reply values and error text of `dbusdo` captures.** Only the
+  bodies of `bus-messages` records were removed, so the reply of a call and the bus's error text, which
+  usually repeats an argument, stayed in a file meant to be attached to a report. They are now removed from
+  every `driver-acts` record, and the bodies of `relay-messages` records go as well.
+- **The services read a request line without a limit.** Any local user could connect to `dbuskeep kernel`,
+  whose socket is open to all and which answers `status` to anyone, and send bytes with no end of line
+  until the service's memory ran out, or open connections without end, one thread each. A request is now
+  read only up to 64 KiB and 10 seconds, a service takes at most 64 connections at once and 16 from one
+  user other than root, and the system units set `MemoryMax` and `TasksMax`. `dbuskeep run` has the same
+  limits. The kernel part itself needs `CAP_BPF` and is covered by the shared reading code's tests, not by
+  a run.
+- **The helper's known-flaw guard let a replaced dbus-daemon through.** After a package upgrade the system
+  bus normally keeps running the old program, whose `/proc` link ends in `(deleted)`. The helper couldn't run
+  that name, took the missing version as no flaw, and attached a privileged monitor to a daemon that might
+  be older than 1.16.4. It now refuses when the version of a dbus-daemon can't be read, and says to restart
+  the bus; `--accept-known-flaw` still goes on. `dbussee record` and `dbuskeep run` on the system bus refuse
+  a dbus-daemon whose version they couldn't read the same way. The helper's own run as root is covered by
+  its tests of the decision and of a fake `/proc`, not by a setuid run.
+- **An untrusted bus could make `dbussee` and `dbuskeep` run a program of its choosing.** The bus's own
+  answer to `GetConnectionCredentials` names the process behind it, and the tool ran that process's program
+  with `--version` as the user who started it, which could be root. The program is now run only when `/proc`
+  says the process belongs to that user or to root and the program is `dbus-daemon`, `dbus-broker` or
+  `dbus-broker-launch`; otherwise the version is recorded as not read, with the reason. The machine's own
+  system bus is read as before even though its daemon runs as an account of its own (`messagebus` or `dbus`):
+  The address must be the default one, and the directory that holds its socket must belong to root and be
+  closed to everyone else, which no other user can arrange. Reading another user's bus as root no longer
+  reports its version, and a bus program of another name isn't run.
+- **`dbusdo replay` exited 0 when it replayed nothing, and said nothing under `--quiet`.** A recording made
+  with the default `--bodies length` keeps no call's arguments, so every call was left out and the command
+  reported "0 calls sent again" and succeeded; a replay used as a regression check passed without sending
+  anything. It now exits 1 when no call was sent, whether the recording was left out for its bodies, went to
+  unique names, or `--service` matched none, and it says what it left out on standard error under `--quiet`.
+- **A huge number panicked instead of giving a usage error.** `dbusdo pause 1e300`, `call --timeout 1e300`,
+  `own n 1e300`, `load 1e-320 1`, `play rec.dbusdo 1e-30` and a script or recording line starting with a huge
+  `@` offset exited 101 with a Rust panic, which isn't a documented exit code, and wrote no JSON error under
+  `--json`. A length is now 0 or more and at most a year, a speed is from 0.000001 to 1000000, and a `load`
+  rate is at least one a year; anything else is a usage error. `dbussee stats --every` and `record --stats`
+  hold to the same year.
+- **A signature with a character that isn't ASCII panicked `dbusdo`.** A type was cut at a byte offset that
+  could fall inside a multi-byte character, so `dbusdo call ... 'a{é}'` exited 101. It's now refused as not a
+  signature. A fuzz target for the reader of scripts, recordings and chains, `chain`, found it within a
+  minute.
+- **`dbuskeep run --socket PATH` changed the mode of the path's parent directory and deleted what was at
+  PATH.** The service applied the mode of its own directory to the parent of any path given, so as root
+  `--socket /tmp/x.sock` set `/tmp` to 0755 and dropped its sticky bit, and as a user a shared directory
+  became 0700, and a file at the path was removed whether or not it was a socket. The mode is now set only on
+  a directory the service made or its own, a directory another user owns is refused, and an existing path is
+  replaced only when it's a socket of the same user that nobody answers on. `dbuskeep kernel --socket` has
+  the same rules.
+- **The README said `dbussee` "calls only the bus itself".** It also reads the system's files and runs a few
+  read-only programs: The bus's own with `--version`, the package manager, `systemctl`, `systemd-analyze`,
+  `journalctl` and `flatpak`. The README now says so, as the command reference already did.
+- **Version and status statements didn't match the tree.** `fuzz/Cargo.lock` held 0.4.2, so `cargo check
+  --locked` of the fuzz crate failed. CI read the reference captures of lamco-dsi-tools v0.4.0 while the
+  format code is mirrored from v0.5.0, so five newer captures were never read; it now reads the tag from
+  `docs/reference/mirrored-sources.md`. The README and the documentation index said 0.4.2, the README's
+  record of reading the reference captures named 0.4.0, and the project notes said no command that acts on a
+  bus existed and that the crate wasn't published.
+- **No dependency policy, and `chrono` was flagged unmaintained.** `deny.toml` now holds the licenses the
+  toolkit's dependencies use, the registry they come from and the advisory check, and `cargo deny check`
+  passes with no exception. The only advisory was RUSTSEC-2026-0543, chrono's. The toolkit used chrono for
+  nothing but writing a capture's `timestamp` and reading it back, so it's replaced by a small module that
+  does both, compared with chrono's output on thousands of instants and edge cases, and the dependency is
+  gone along with the crates only it needed.
+
 ## [0.4.2] - 2026-12-10
 
 The toolkit finds the trick of CVE-2026-143951 and CVE-2026-143952, a message posing as the answer to a call,
@@ -141,7 +224,7 @@ run, on which system and when.
   parts: Tutorials, how-to guides, reference and explanation, with seventeen use cases run for real and the
   measurements behind every figure.
 
-[Unreleased]: https://github.com/lamco-admin/lamco-dbus-tools/compare/v0.4.2...HEAD
+[0.4.3]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.3
 [0.4.2]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.2
 [0.4.1]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.1
 [0.4.0]: https://github.com/lamco-admin/lamco-dbus-tools/releases/tag/v0.4.0

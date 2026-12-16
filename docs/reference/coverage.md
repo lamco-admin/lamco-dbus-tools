@@ -190,10 +190,10 @@ Exempt from the use case column, each with why:
 | Finding | Reference | Shown by |
 |---|---|---|
 | `ACT-001` | `reference/findings.md` | `measurements/stage-12/README.md` |
-| `ACT-002` | `reference/findings.md` | `use-cases/README.md`, `use-cases/a-desktop-service-slow-to-appear/README.md`, `use-cases/a-desktop-service-slow-to-appear/findings.txt` and 5 more |
-| `ACT-003` | `reference/findings.md` | `measurements/release-0.4.0/README.md`, `measurements/release-0.4.0/signed-debian-13-arm64-dbus-daemon.txt`, `measurements/release-0.4.2/debian-13-arm64-dbus-daemon.txt` and 2 more |
+| `ACT-002` | `reference/findings.md` | `use-cases/README.md`, `use-cases/a-desktop-service-slow-to-appear/README.md`, `use-cases/a-desktop-service-slow-to-appear/findings.txt` and 6 more |
+| `ACT-003` | `reference/findings.md` | `measurements/release-0.4.0/README.md`, `measurements/release-0.4.0/signed-debian-13-arm64-dbus-daemon.txt`, `measurements/release-0.4.2/debian-13-arm64-dbus-daemon.txt` and 3 more |
 | `ACT-004` | `reference/findings.md` | `measurements/stage-12/README.md` |
-| `ACT-005` | `reference/findings.md` | `use-cases/README.md`, `use-cases/a-service-started-too-early/README.md`, `use-cases/a-service-started-too-early/findings.txt` and 1 more |
+| `ACT-005` | `reference/findings.md` | `use-cases/README.md`, `use-cases/a-service-started-too-early/README.md`, `use-cases/a-service-started-too-early/findings.txt` and 3 more |
 | `ACT-006` | `reference/findings.md` | `measurements/stage-12/README.md` |
 | `AUD-001` | `reference/findings.md` | `measurements/stage-8/README.md`, `measurements/stage-8/fedora45/audit-system.txt` |
 | `AUD-002` | `reference/findings.md` | `measurements/stage-8/README.md`, `measurements/stage-8/fedora45/audit-session.txt`, `measurements/stage-8/fedora45/audit-system.txt` |
@@ -204,15 +204,15 @@ Exempt from the use case column, each with why:
 | `AUD-007` | `reference/findings.md` | `use-cases/every-finding/README.md` |
 | `BUS-001` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` and 2 more |
 | `BUS-002` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` |
-| `BUS-003` | `reference/findings.md`, `reference/service.md` | `use-cases/a-command-slow-the-first-time/README.md`, `use-cases/a-command-slow-the-first-time/run.txt`, `use-cases/a-desktop-service-slow-to-appear/README.md` and 20 more |
+| `BUS-003` | `reference/findings.md`, `reference/service.md` | `use-cases/a-command-slow-the-first-time/README.md`, `use-cases/a-command-slow-the-first-time/run.txt`, `use-cases/a-desktop-service-slow-to-appear/README.md` and 21 more |
 | `BUS-004` | `reference/findings.md`, `reference/match-rules.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` and 7 more |
 | `BUS-005` | `reference/findings.md` | `use-cases/a-forged-answer-to-a-call/README.md`, `use-cases/a-forged-answer-to-a-call/run.txt`, `measurements/distribution-packages/README.md` |
-| `BUS-006` | `reference/findings.md` | `use-cases/a-forged-answer-to-a-call/README.md`, `measurements/distribution-packages/README.md`, `measurements/distribution-packages/run.txt` and 3 more |
-| `CALL-001` | `reference/findings.md` | `use-cases/a-window-that-stalls/README.md`, `use-cases/a-window-that-stalls/findings.txt`, `measurements/release-0.4.0/README.md` and 6 more |
+| `BUS-006` | `reference/findings.md` | `use-cases/a-forged-answer-to-a-call/README.md`, `measurements/distribution-packages/README.md`, `measurements/distribution-packages/run.txt` and 9 more |
+| `CALL-001` | `reference/findings.md` | `use-cases/a-window-that-stalls/README.md`, `use-cases/a-window-that-stalls/findings.txt`, `measurements/release-0.4.0/README.md` and 8 more |
 | `CALL-002` | `reference/findings.md` | `use-cases/a-window-that-stalls/README.md`, `use-cases/a-window-that-stalls/findings.txt` |
 | `CALL-003` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` |
-| `CALL-004` | `reference/findings.md` | `use-cases/access-denied-on-the-system-bus/README.md`, `use-cases/access-denied-on-the-system-bus/findings.txt`, `measurements/release-0.4.2/debian-13-arm64-dbus-daemon.txt` and 2 more |
-| `CALL-005` | `reference/findings.md` | `use-cases/a-desktop-service-slow-to-appear/README.md`, `use-cases/a-desktop-service-slow-to-appear/findings.txt`, `use-cases/a-desktop-service-slow-to-appear/run.txt` and 6 more |
+| `CALL-004` | `reference/findings.md` | `use-cases/access-denied-on-the-system-bus/README.md`, `use-cases/access-denied-on-the-system-bus/findings.txt`, `measurements/release-0.4.2/debian-13-arm64-dbus-daemon.txt` and 3 more |
+| `CALL-005` | `reference/findings.md` | `use-cases/a-desktop-service-slow-to-appear/README.md`, `use-cases/a-desktop-service-slow-to-appear/findings.txt`, `use-cases/a-desktop-service-slow-to-appear/run.txt` and 7 more |
 | `CALL-006` | `reference/findings.md` | `use-cases/README.md`, `use-cases/a-forged-answer-to-a-call/README.md`, `use-cases/a-forged-answer-to-a-call/run.txt` |
 | `DRIFT-001` | `reference/drift-rules.md`, `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` |
 | `DRIFT-002` | `reference/drift-rules.md`, `reference/findings.md` | `use-cases/every-finding/README.md`, `measurements/stage-10/README.md` |
@@ -233,7 +233,7 @@ Exempt from the use case column, each with why:
 | `NAME-001` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` |
 | `NAME-002` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` |
 | `NAME-003` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` |
-| `NAME-004` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` and 1 more |
+| `NAME-004` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` and 2 more |
 | `NAME-005` | `reference/findings.md` | `use-cases/every-finding/README.md`, `use-cases/every-finding/run.sh`, `use-cases/every-finding/run.txt` |
 | `POL-001` | `reference/findings.md` | `measurements/stage-8/README.md` |
 | `POL-002` | `reference/findings.md` | `use-cases/a-package-that-opened-the-system-bus/README.md`, `use-cases/a-package-that-opened-the-system-bus/run.txt`, `use-cases/every-finding/README.md` and 2 more |

@@ -386,6 +386,7 @@ fn import(
     let sink = CaptureSink {
         json: flags.json,
         out: out.cloned(),
+        shareable: false,
     };
     match sink.emit(&capture) {
         Ok(printed) => {
@@ -943,9 +944,13 @@ fn scrub(flags: &Flags, path: &std::path::Path, out: Option<&PathBuf>) -> ExitCo
         Err(code) => return code,
     };
     let done = crate::scrub::scrub(&mut capture);
+    // A scrubbed copy is made to be attached to a report, so it keeps the
+    // ordinary mode where a recording of a bus is created readable by its
+    // owner only.
     let sink = CaptureSink {
         json: flags.json,
         out: out.cloned(),
+        shareable: true,
     };
     match sink.emit(&capture) {
         Ok(printed) => {

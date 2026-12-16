@@ -91,7 +91,9 @@ ARGUMENTS:
   --accept-known-flaw     Listen to a system bus whose dbus-daemon is older
                           than 1.16.4, as for dbussee record.
   --socket <path>         Answer at this socket, in place of the one named by
-                          the bus's id.
+                          the bus's id. The directory must be yours: Its mode
+                          is left alone, and an existing file there is
+                          replaced only when it's a socket nobody answers on.
 
 EXAMPLES:
   dbuskeep run
@@ -180,7 +182,11 @@ ARGUMENTS:
                               be given more than once. Needs bpf among the
                               kernel's active security modules.
   --socket <path>             Answer at this socket, in place of
-                              /run/lamco-dbus-tools/keep/kernel.sock.
+                              /run/lamco-dbus-tools/keep/kernel.sock. The
+                              directory must be the running user's: Its mode
+                              is left alone, and an existing file there is
+                              replaced only when it's a socket nobody answers
+                              on.
 
 EXAMPLES:
   dbuskeep kernel

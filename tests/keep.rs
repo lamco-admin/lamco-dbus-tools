@@ -218,3 +218,119 @@ async fn status_on_dbus_daemon() {
 async fn status_on_dbus_broker() {
     status_says_what_it_holds(BusKind::Broker).await;
 }
+
+/// A `dbuskeep run` answering at a socket of its own, and the line it printed.
+fn keeper_at(bus: &PrivateBus, name: &str) -> (std::process::Child, std::path::PathBuf) {
+    use std::io::BufRead;
+    let socket = bus.dir().join(name);
+    let mut child = Command::new(env!("CARGO_BIN_EXE_dbuskeep"))
+        .args([
+            "--address",
+            &bus.address,
+            "run",
+            "--window",
+            "30",
+            "--socket",
+        ])
+        .arg(&socket)
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .expect("dbuskeep runs");
+    let mut line = String::new();
+    std::io::BufReader::new(child.stdout.take().expect("its output"))
+        .read_line(&mut line)
+        .expect("dbuskeep says where it answers");
+    assert!(
+        line.contains("answering at"),
+        "dbuskeep didn't start: {line}"
+    );
+    (child, socket)
+}
+
+/// What the service says on a connection: The first line, or why there's none.
+fn first_line(stream: &std::os::unix::net::UnixStream) -> String {
+    use std::io::BufRead;
+    stream
+        .set_read_timeout(Some(Duration::from_secs(8)))
+        .expect("a time limit");
+    let mut said = String::new();
+    match std::io::BufReader::new(stream).read_line(&mut said) {
+        Ok(_) => said,
+        Err(e) => format!("nothing came: {e}"),
+    }
+}
+
+/// A reader that sends bytes and never an end of line is refused at a limit,
+/// not read until memory runs out, and the service answers the next reader.
+fn a_line_with_no_end_is_refused(kind: BusKind) {
+    use std::io::Write;
+    let Ok(bus) = PrivateBus::start(kind, "keepline") else {
+        return;
+    };
+    let (keeper, socket) = keeper_at(&bus, "line.sock");
+    let stream = std::os::unix::net::UnixStream::connect(&socket).expect("connected");
+    let chunk = vec![b'x'; 64 * 1024];
+    let mut sent = 0;
+    // The service stops reading and closes at its limit, so a write that
+    // fails after that is the expected end, not a fault.
+    for _ in 0..16 {
+        if (&stream).write_all(&chunk).is_err() {
+            break;
+        }
+        sent += chunk.len();
+    }
+    let said = first_line(&stream);
+    assert!(
+        said.contains("refused") && said.contains("longer than"),
+        "after {sent} bytes: {said}"
+    );
+    // The next reader is answered as before.
+    let next = std::os::unix::net::UnixStream::connect(&socket).expect("connected");
+    (&next).write_all(b"{\"ask\":\"status\"}\n").expect("asked");
+    let status = first_line(&next);
+    assert!(status.contains("\"ok\":true"), "{status}");
+    crate::harness::stop_keeper(keeper);
+    println!("RAN: an endless request line refused on {}", kind.name());
+}
+
+#[test]
+fn endless_line_on_dbus_daemon() {
+    a_line_with_no_end_is_refused(BusKind::Daemon);
+}
+
+#[test]
+fn endless_line_on_dbus_broker() {
+    a_line_with_no_end_is_refused(BusKind::Broker);
+}
+
+/// One user can't take every connection: A seventeenth open connection of the
+/// same user is refused with its reason, and a thread isn't started for it.
+fn connections_are_capped(kind: BusKind) {
+    let Ok(bus) = PrivateBus::start(kind, "keepcap") else {
+        return;
+    };
+    let (keeper, socket) = keeper_at(&bus, "cap.sock");
+    let held: Vec<_> = (0..16)
+        .map(|_| std::os::unix::net::UnixStream::connect(&socket).expect("connected"))
+        .collect();
+    let extra = std::os::unix::net::UnixStream::connect(&socket).expect("connected");
+    let said = first_line(&extra);
+    assert!(
+        said.contains("refused") && said.contains("connections open"),
+        "{said}"
+    );
+    drop(held);
+    crate::harness::stop_keeper(keeper);
+    println!("RAN: connections capped on {}", kind.name());
+}
+
+#[test]
+fn connection_cap_on_dbus_daemon() {
+    connections_are_capped(BusKind::Daemon);
+}
+
+#[test]
+fn connection_cap_on_dbus_broker() {
+    connections_are_capped(BusKind::Broker);
+}

@@ -23,7 +23,7 @@ dbuskeep run [--bus <session|system> | --address <address>] [--window <seconds>]
 - `--window <seconds>`: How much to keep. Default: 300.
 - `--held-cap <MiB>`: The most of it to hold, the oldest let go first past it. Default: 64.
 - `--accept-known-flaw`: Listen to a system bus whose dbus-daemon is older than 1.16.4, as for dbussee record.
-- `--socket <path>`: Answer at this socket, in place of the one named by the bus's id.
+- `--socket <path>`: Answer at this socket, in place of the one named by the bus's id. The directory must be yours: Its mode is left alone, and an existing file there is replaced only when it's a socket nobody answers on.
 
 Needs: A bus this user may monitor: The session bus as its user, the system bus as root.
 
@@ -69,7 +69,7 @@ dbuskeep kernel [--window <seconds>] [--max-events <n>] [--refuse <cgroup>=<sock
 - `--window <seconds>`: How much to keep. Default: 600.
 - `--max-events <n>`: The most events to hold, the oldest let go first past it. Default: 2000000.
 - `--refuse <cgroup>=<socket>`: Refuse connections to the bus at <socket> from the cgroup <cgroup>, its path under /sys/fs/cgroup, and every cgroup under it. May be given more than once. Needs bpf among the kernel's active security modules.
-- `--socket <path>`: Answer at this socket, in place of /run/lamco-dbus-tools/keep/kernel.sock.
+- `--socket <path>`: Answer at this socket, in place of /run/lamco-dbus-tools/keep/kernel.sock. The directory must be the running user's: Its mode is left alone, and an existing file there is replaced only when it's a socket nobody answers on.
 
 Needs: A build with the kernel feature, a kernel that describes its own types (/sys/kernel/btf/vmlinux), and CAP_BPF with CAP_PERFMON: Root, or a service given exactly those two, as the system unit does. On x86_64 from kernel 5.5, on 64-bit ARM from 6.0.
 

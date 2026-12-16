@@ -1,6 +1,6 @@
 # The helper, `dbussee-monitor`
 
-*Describes version 0.4.2. The source of truth is `src/dbussee_monitor.rs`, `src/privilege.rs` and
+*Describes version 0.4.3. The source of truth is `src/dbussee_monitor.rs`, `src/privilege.rs` and
 `src/transport/helper.rs`.*
 
 The helper becomes the monitor in the recorder's place, reads and guards in a process of its own, and passes
@@ -80,7 +80,9 @@ Started setuid, the helper settles its privilege before anything else, while it 
 - **Only the system bus's own socket,** `/run/dbus/system_bus_socket`, never an address from the
   environment.
 - **The known flaw.** It reads the system dbus-daemon's version, running the bus's own program as nobody,
-  and refuses one older than 1.16.4 unless given `--accept-known-flaw`, as `record` does.
+  and refuses one older than 1.16.4 unless given `--accept-known-flaw`, as `record` does. It refuses too
+  when the version can't be read: A daemon whose program was replaced since it started has a link in
+  `/proc` ending in ` (deleted)`, and the file now at that path is not the running program. Restart the bus.
 
 The recorder, for the system bus, takes the installed helper before one beside it.
 

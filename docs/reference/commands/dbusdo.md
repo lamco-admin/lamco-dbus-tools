@@ -100,7 +100,7 @@ Needs: A bus, and the services the calls went to.
 
 Layer: drive. Maturity: beta. Changes the bus or the machine. May raise a permission dialog.
 
-Each method call to a well-known name is built again from its recorded header and body and sent with a new serial on this connection, and its answer is found by that serial. Calls to the bus itself are left out, and so are calls to a unique name, which belonged to a connection that has gone. Each sending is an act: The recorded call it repeats, how that call ended then, and how it ends now. Fails when any call ends differently or gets no answer. The calls are sent as this user, whoever sent them in the recording, so a call that changes something changes it again.
+Each method call to a well-known name is built again from its recorded header and body and sent with a new serial on this connection, and its answer is found by that serial. Calls to the bus itself are left out, and so are calls to a unique name, which belonged to a connection that has gone. Each sending is an act: The recorded call it repeats, how that call ended then, and how it ends now. Fails when any call ends differently or gets no answer, and when no call was sent at all; what was left out is said on standard error under --quiet. The calls are sent as this user, whoever sent them in the recording, so a call that changes something changes it again.
 
 ```console
 $ dbusdo --out again.json replay --service org.freedesktop.Notifications rec.json

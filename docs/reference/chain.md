@@ -1,6 +1,6 @@
 # The `dbusdo` chain
 
-Describes version 0.4.2. The source of truth is `src/chain.rs`, and `dbusdo help` prints the
+Describes version 0.4.3. The source of truth is `src/chain.rs`, and `dbusdo help` prints the
 same from the registry.
 
 `dbusdo` takes its flags first and then a chain: Commands that run in order, left to right, in one run.
@@ -37,6 +37,11 @@ These act on a bus, and each is recorded as an act (`captures.md`, `driver-acts`
 | `relay` | `[--bodies <length,hash,decoded,raw>] [--] <program> [<arguments>...]` | Runs one program behind a recording relay. Takes the rest of the chain, so it's the last link |
 | `sandbox probe` | `[--app <id> \| --instance <id>] [--no-names] [--stand-in <names>]... [--proxy <path>] [--] [<proxy options>...]` | Asks the host's xdg-dbus-proxy what a grant allows, in front of a private bus of stand-ins, holds every decision to the evaluator, and probes the proxy for its three known flaws. Takes the rest of the chain |
 | `policy probe` | `[--base open\|system] [--implementation daemon\|broker\|both] [--probe <probe>]... [--probes <file>] <policy file>` | Gives a policy file to each real daemon on a private bus, sends call and own probes, and holds every answer to the evaluator |
+
+A length of time, in seconds or milliseconds, is 0 or more and at most a year (31557600 seconds); a longer
+one, or a number that isn't one, is a usage error with exit 2 and never waits. A speed, for `play` and
+`replay --speed`, is from 0.000001 to 1000000 times the recording's own pace. A `load` rate is at least one
+a year and at most 1000000 a second.
 
 Arguments are given by their signature as `busctl call` takes them: `s hello`, `u 7`, `as 2 a b`,
 `a{sv} 1 key s value`, `v i 3`, `(si) x 1`. A method's interface and member are one word, split at its

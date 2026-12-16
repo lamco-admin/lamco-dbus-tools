@@ -466,6 +466,14 @@ pub(crate) fn known_flaw(facts: &BusFacts) -> Option<String> {
         .filter(|v| version_numbers(v).as_slice() < DAEMON_FIXED)
 }
 
+/// Whether the bus is a dbus-daemon whose version couldn't be read. That is
+/// not a bus without the flaw of BUS-003: A daemon not restarted since an
+/// upgrade runs the old program, whose file is gone, so no version of it can
+/// be read, and that is the case the guard is for.
+pub(crate) fn daemon_version_unread(facts: &BusFacts) -> bool {
+    facts.implementation == Implementation::Daemon && facts.version.is_none()
+}
+
 fn texts(v: Option<&Native>) -> Vec<String> {
     v.and_then(Native::as_list)
         .unwrap_or_default()

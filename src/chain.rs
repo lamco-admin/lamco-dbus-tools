@@ -186,19 +186,47 @@ fn join_words<'a>(words: impl IntoIterator<Item = &'a str>) -> String {
     line
 }
 
+/// A number of seconds, 0 or more and no more than a year.
 fn seconds(word: &str, what: &str) -> Result<f64, String> {
     word.parse::<f64>()
         .ok()
-        .filter(|s| s.is_finite() && *s >= 0.0)
-        .ok_or_else(|| format!("`{what} {word}`: The length is a number of seconds, 0 or more"))
+        .filter(|s| crate::span::from_seconds(*s).is_some())
+        .ok_or_else(|| {
+            format!(
+                "`{what} {word}`: The length is a number of seconds, 0 or more and at most a year ({})",
+                crate::span::MAX_SECONDS
+            )
+        })
+}
+
+/// [`seconds`] as the `Duration` it names.
+fn duration(word: &str, what: &str) -> Result<Duration, String> {
+    let s = seconds(word, what)?;
+    crate::span::from_seconds(s).ok_or_else(|| format!("`{what} {word}`: That length is too long"))
+}
+
+/// A speed to play a recording at, as a multiple of its own pace.
+fn speed(word: &str, what: &str) -> Result<f64, String> {
+    word.parse::<f64>()
+        .ok()
+        .filter(|s| (crate::span::MIN_SPEED..=crate::span::MAX_SPEED).contains(s))
+        .ok_or_else(|| {
+            format!(
+                "`{what} {word}`: The speed is a number from {} to {}",
+                crate::span::MIN_SPEED,
+                crate::span::MAX_SPEED
+            )
+        })
 }
 
 fn milliseconds(word: &str, what: &str) -> Result<f64, String> {
     word.parse::<f64>()
         .ok()
-        .filter(|s| s.is_finite() && *s > 0.0)
+        .filter(|s| s.is_finite() && *s > 0.0 && *s / 1000.0 <= crate::span::MAX_SECONDS)
         .ok_or_else(|| {
-            format!("`{what} {word}`: The limit is a number of milliseconds, more than 0")
+            format!(
+                "`{what} {word}`: The limit is a number of milliseconds, more than 0 and at most a year"
+            )
         })
 }
 
@@ -280,18 +308,19 @@ fn read_call<'a>(
             }
             "--interval" => {
                 let n = need(rest, taken, "call", "seconds after --interval")?;
-                ask.interval = Duration::from_secs_f64(seconds(n, "--interval")?);
+                ask.interval = duration(n, "--interval")?;
             }
             "--timeout" => {
                 let n = need(rest, taken, "call", "seconds after --timeout")?;
-                ask.timeout = Duration::from_secs_f64(seconds(n, "--timeout")?);
+                ask.timeout = duration(n, "--timeout")?;
             }
             "--no-auto-start" => ask.no_auto_start = true,
             "--max-p99" => {
                 let n = need(rest, taken, "call", "milliseconds after --max-p99")?;
-                ask.max_p99 = Some(Duration::from_secs_f64(
-                    milliseconds(n, "--max-p99")? / 1000.0,
-                ));
+                ask.max_p99 = Some(
+                    crate::span::from_seconds(milliseconds(n, "--max-p99")? / 1000.0)
+                        .ok_or("`--max-p99` is too long")?,
+                );
             }
             other if other.starts_with("--") => {
                 return Err(format!("`call` doesn't take `{other}`"));
@@ -376,10 +405,10 @@ fn read_own<'a>(
             other => break other.to_owned(),
         }
     };
-    let hold = Duration::from_secs_f64(seconds(
+    let hold = duration(
         need(rest, taken, "own", "how many seconds to hold it")?,
         "own",
-    )?);
+    )?;
     Ok(Verb::Own {
         name,
         hold,
@@ -400,10 +429,7 @@ fn read_replay<'a>(
         match need(rest, taken, "replay", "a capture")? {
             "--speed" => {
                 let n = need(rest, taken, "replay", "a speed after --speed")?;
-                ask.speed = Some(seconds(n, "--speed")?).filter(|s| *s > 0.0);
-                if ask.speed.is_none() {
-                    return Err("`--speed` takes a number above 0".to_owned());
-                }
+                ask.speed = Some(speed(n, "--speed")?);
             }
             "--service" => {
                 ask.service =
@@ -436,16 +462,21 @@ fn read_load<'a>(
             other if other.starts_with("--") => {
                 return Err(format!("`load` doesn't take `{other}`"));
             }
-            other => break seconds(other, "load's rate")?,
+            other => {
+                break other
+                    .parse::<f64>()
+                    .ok()
+                    .filter(|r| r.is_finite())
+                    .ok_or_else(|| format!("`load {other}`: The rate is a number a second"))?;
+            }
         }
     };
-    if rate <= 0.0 || rate > 1_000_000.0 {
-        return Err("`load` takes a rate above 0 and up to 1000000 a second".to_owned());
+    if !(1.0 / crate::span::MAX_SECONDS..=1_000_000.0).contains(&rate) {
+        return Err(
+            "`load` takes a rate of at least one a year and up to 1000000 a second".to_owned(),
+        );
     }
-    let length = Duration::from_secs_f64(seconds(
-        need(rest, taken, "load", "how many seconds")?,
-        "load",
-    )?);
+    let length = duration(need(rest, taken, "load", "how many seconds")?, "load")?;
     Ok(Verb::Load { rate, length, size })
 }
 
@@ -686,7 +717,7 @@ fn read_verb<'a>(
         "pause" => {
             let length = need("a number of seconds")?;
             (
-                Verb::Pause(Duration::from_secs_f64(seconds(length, "pause")?)),
+                Verb::Pause(duration(length, "pause")?),
                 vec!["pause", length],
             )
         }
@@ -750,9 +781,11 @@ pub(crate) fn parse(words: &[String]) -> Result<Vec<Step>, String> {
                 if let Verb::Play(_, speed) = &mut verb
                     && let Some(factor) = rest.peek().and_then(|next| next.parse::<f64>().ok())
                 {
-                    if !(factor.is_finite() && factor > 0.0) {
+                    if !(crate::span::MIN_SPEED..=crate::span::MAX_SPEED).contains(&factor) {
                         return Err(format!(
-                            "`play ... {factor}`: The speed is a number above 0"
+                            "`play ... {factor}`: The speed is a number from {} to {}",
+                            crate::span::MIN_SPEED,
+                            crate::span::MAX_SPEED
                         ));
                     }
                     *speed = factor;
@@ -825,9 +858,9 @@ pub(crate) fn read_file(text: &str) -> Result<Vec<FileLine>, String> {
         let mut words = split_line(trimmed).map_err(|e| format!("line {number}: {e}"))?;
         let at = match words.first().and_then(|w| w.strip_prefix('@')) {
             Some(offset) => {
-                let at = seconds(offset, "@").map_err(|e| format!("line {number}: {e}"))?;
+                let at = duration(offset, "@").map_err(|e| format!("line {number}: {e}"))?;
                 words.remove(0);
-                Some(Duration::from_secs_f64(at))
+                Some(at)
             }
             None => None,
         };
@@ -946,6 +979,34 @@ mod tests {
     }
 
     #[test]
+    fn a_length_that_a_duration_can_t_hold_is_a_usage_error_everywhere_one_is_read() {
+        for line in [
+            "pause 1e300",
+            "pause 99999999999999999999",
+            "pause inf",
+            "pause nan",
+            "call --timeout 1e300 a /b c.d.E",
+            "call --interval 1e300 --repeat 2 a /b c.d.E",
+            "call --max-p99 1e300 a /b c.d.E",
+            "own n 1e300",
+            "load 10 1e300",
+            "load 1e-320 1",
+            "replay --speed 1e-30 rec.json",
+            "play a.dbusdo 1e-30",
+            "play a.dbusdo 1e300",
+        ] {
+            let outcome = std::panic::catch_unwind(|| parse(&words(line)));
+            let parsed = outcome.unwrap_or_else(|_| panic!("`{line}` panicked"));
+            assert!(parsed.is_err(), "`{line}` should be refused");
+        }
+        let at = read_file("@6666666666666666666666666666666666666666666666666 pause 0\n");
+        assert!(at.is_err(), "an @ offset of that size is refused");
+        // A year is still a length, and the slowest sensible rate a rate.
+        assert!(parse(&words("pause 31557600")).is_ok());
+        assert!(parse(&words("load 0.0000004 1")).is_ok());
+    }
+
+    #[test]
     fn help_takes_the_rest_of_the_chain_as_its_topic() {
         let steps = parse(&words("pause 0 help retry")).unwrap();
         assert_eq!(steps[1].verb, Verb::Help(vec!["retry".to_owned()]));
@@ -977,7 +1038,7 @@ mod tests {
             ("retry 2", "none follows"),
             ("run", "path of a script"),
             ("convert a.dbusdo", "an output file"),
-            ("play a.dbusdo 0", "above 0"),
+            ("play a.dbusdo 0", "number from 0.000001"),
         ] {
             let error = parse(&words(line)).unwrap_err();
             assert!(error.contains(part), "`{line}` gave `{error}`");

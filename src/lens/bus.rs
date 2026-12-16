@@ -246,6 +246,9 @@ fn implementation_of(process: Option<&Native>, credentials: Option<&Native>) -> 
         p.get("exe")
             .and_then(Native::as_str)
             .and_then(|exe| exe.rsplit('/').next())
+            // The kernel marks the link of a program replaced since the
+            // process started, as an upgrade does, with this suffix.
+            .map(|name| name.strip_suffix(" (deleted)").unwrap_or(name))
             .or_else(|| p.get("comm").and_then(Native::as_str))
     });
     match (program, process.and_then(|p| p.get("comm"))) {
@@ -403,5 +406,33 @@ mod tests {
         assert_eq!(version_of(&out("")), None);
         assert!(version_numbers("1.16.2") < version_numbers("1.16.4"));
         assert!(version_numbers("1.16.10") > version_numbers("1.16.4"));
+    }
+
+    #[test]
+    fn a_daemon_whose_program_was_replaced_is_still_a_daemon_and_its_version_is_unread() {
+        let process = Native::Map(vec![
+            ("pid".to_owned(), Native::U32(1)),
+            ("comm".to_owned(), Native::Str("dbus-daemon".to_owned())),
+            (
+                "exe".to_owned(),
+                Native::Str("/usr/bin/dbus-daemon (deleted)".to_owned()),
+            ),
+        ]);
+        assert_eq!(
+            implementation_of(Some(&process), None),
+            Implementation::Daemon
+        );
+        let mut facts = read(&crate::listen::header(
+            "test",
+            crate::timing::Stamp::instrument_now("started"),
+        ));
+        facts.implementation = Implementation::Daemon;
+        facts.version = None;
+        assert!(crate::lens::findings::daemon_version_unread(&facts));
+        facts.version = Some("1.16.6".to_owned());
+        assert!(!crate::lens::findings::daemon_version_unread(&facts));
+        facts.implementation = Implementation::Broker;
+        facts.version = None;
+        assert!(!crate::lens::findings::daemon_version_unread(&facts));
     }
 }

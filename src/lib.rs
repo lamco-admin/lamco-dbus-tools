@@ -86,8 +86,10 @@ mod scrub;
 mod see;
 #[cfg(test)]
 mod sibling_captures;
+mod span;
 mod tell;
 mod transport;
+mod wall_time;
 
 pub mod dbusdo;
 pub mod dbuskeep;

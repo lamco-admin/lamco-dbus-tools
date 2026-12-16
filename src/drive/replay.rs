@@ -139,7 +139,9 @@ pub(crate) fn replay(ctx: &mut Ctx, ask: &ReplayAsk, quiet: bool) -> Result<(), 
     let (mut same, mut differ, mut unanswered) = (0, 0, 0);
     for c in &calls {
         if let Some(speed) = ask.speed {
-            let due = Duration::from_nanos(c.at_ns.saturating_sub(first)).div_f64(speed);
+            let due =
+                crate::span::at_speed(Duration::from_nanos(c.at_ns.saturating_sub(first)), speed)
+                    .ok_or_else(|| format!("The speed {speed} is outside what a replay runs at"))?;
             std::thread::sleep(due.saturating_sub(began.elapsed()));
         }
         let msg = message_of(c)?;
@@ -189,16 +191,19 @@ pub(crate) fn replay(ctx: &mut Ctx, ask: &ReplayAsk, quiet: bool) -> Result<(), 
             "{} calls sent again: {same} ended as they did, {differ} differently, {unanswered} had no answer.",
             calls.len()
         );
-        if no_body > 0 {
-            println!(
-                "{no_body} left out: Their bodies weren't kept as bytes. Record with --bodies raw to send every call again."
-            );
+    }
+    // What was left out is said where it's seen even under -q: Standard error
+    // is where a script looks, and it's the reason a replay did less than
+    // asked.
+    for line in left_out(no_body, unique) {
+        if quiet {
+            eprintln!("{line}");
+        } else {
+            println!("{line}");
         }
-        if unique > 0 {
-            println!(
-                "{unique} left out: They went to a unique name of the recording's, which no longer exists."
-            );
-        }
+    }
+    if calls.is_empty() {
+        return Err(nothing_replayed(ask.service.as_deref(), no_body, unique));
     }
     if differ + unanswered > 0 {
         Err(format!(
@@ -208,6 +213,36 @@ pub(crate) fn replay(ctx: &mut Ctx, ask: &ReplayAsk, quiet: bool) -> Result<(), 
     } else {
         Ok(())
     }
+}
+
+/// The calls of a recording that were not sent again, and why.
+fn left_out(no_body: usize, unique: usize) -> Vec<String> {
+    let mut lines = Vec::new();
+    if no_body > 0 {
+        lines.push(format!(
+            "{no_body} left out: Their bodies weren't kept as bytes. Record with --bodies raw to send every call again."
+        ));
+    }
+    if unique > 0 {
+        lines.push(format!(
+            "{unique} left out: They went to a unique name of the recording's, which no longer exists."
+        ));
+    }
+    lines
+}
+
+/// Why a replay that sent nothing is a failure: A replay used as a check
+/// that passes without sending a call checks nothing.
+fn nothing_replayed(service: Option<&str>, no_body: usize, unique: usize) -> String {
+    let why = match (service, no_body + unique) {
+        (Some(name), 0) => format!("the recording holds no call to {name}"),
+        (None, 0) => "the recording holds no call to a service by name".to_owned(),
+        (_, left_out) => format!(
+            "the recording's {left_out} call{} couldn't be sent again",
+            if left_out == 1 { "" } else { "s" }
+        ),
+    };
+    format!("no call was sent again: {why}")
 }
 
 /// Signals at `rate` a second for `length`, each with a body of `size`
@@ -220,7 +255,8 @@ pub(crate) fn load(
     quiet: bool,
 ) -> Result<(), String> {
     let blob = vec![0x5a_u8; size];
-    let gap = Duration::from_secs_f64(1.0 / rate);
+    let gap = crate::span::from_seconds(1.0 / rate)
+        .ok_or_else(|| format!("A rate of {rate} a second is too slow to send at"))?;
     let began_ns = timing::monotonic_now_ns();
     let start = Instant::now();
     let (mut sent, mut late) = (0_u64, 0_u64);
@@ -282,4 +318,30 @@ pub(crate) fn load(
         );
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_replay_that_sent_nothing_says_why() {
+        let by_body = nothing_replayed(None, 3, 0);
+        assert!(
+            by_body.contains("3 calls couldn't be sent again"),
+            "{by_body}"
+        );
+        assert!(nothing_replayed(None, 1, 0).contains("1 call couldn't"));
+        assert!(nothing_replayed(Some("com.example.X"), 0, 0).contains("no call to com.example.X"));
+        assert!(nothing_replayed(None, 0, 0).contains("no call to a service by name"));
+    }
+
+    #[test]
+    fn what_was_left_out_is_counted_by_reason() {
+        assert_eq!(left_out(0, 0).len(), 0);
+        let both = left_out(2, 1);
+        assert_eq!(both.len(), 2);
+        assert!(both[0].starts_with("2 left out: Their bodies"));
+        assert!(both[1].starts_with("1 left out: They went to a unique name"));
+    }
 }

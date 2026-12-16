@@ -1,6 +1,6 @@
 # How to find who owns a name
 
-Describes version 0.4.2.
+Describes version 0.4.3.
 
 ## What's needed
 

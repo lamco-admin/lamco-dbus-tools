@@ -101,15 +101,61 @@ pub(crate) fn daemon_version(program: &std::path::Path) -> Option<String> {
     first.split_whitespace().last().map(str::to_owned)
 }
 
+/// What was found of the program behind the system bus.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) enum DaemonVersion {
+    /// The process behind the bus isn't a dbus-daemon, so the flaw of the
+    /// dbus-daemon before 1.16.4 isn't in question.
+    NotADaemon,
+    Version(String),
+    /// It is a dbus-daemon and its version couldn't be read, with the reason.
+    /// This is not "no flaw": Where the program was replaced by an upgrade
+    /// since the daemon started, the file on disk is the new version and the
+    /// running one is the old, which is the case the guard is for.
+    Unreadable(String),
+}
+
 /// The version of the program behind the system bus, when it's a
 /// dbus-daemon, from the process the bus names for itself.
-pub(crate) fn system_daemon_version(bus_pid: u32) -> Option<String> {
-    let comm = std::fs::read_to_string(format!("/proc/{bus_pid}/comm")).ok()?;
+pub(crate) fn system_daemon_version(bus_pid: u32) -> DaemonVersion {
+    daemon_version_under(std::path::Path::new("/proc"), bus_pid, daemon_version)
+}
+
+/// [`system_daemon_version`] with the process directory and the way a version
+/// is read as parameters, for a test to give them.
+fn daemon_version_under(
+    proc: &std::path::Path,
+    bus_pid: u32,
+    read_version: impl Fn(&std::path::Path) -> Option<String>,
+) -> DaemonVersion {
+    let Ok(comm) = std::fs::read_to_string(proc.join(bus_pid.to_string()).join("comm")) else {
+        return DaemonVersion::NotADaemon;
+    };
     if comm.trim() != "dbus-daemon" {
-        return None;
+        return DaemonVersion::NotADaemon;
     }
-    let exe = std::fs::read_link(format!("/proc/{bus_pid}/exe")).ok()?;
-    daemon_version(&exe)
+    let exe = match std::fs::read_link(proc.join(bus_pid.to_string()).join("exe")) {
+        Ok(exe) => exe,
+        Err(e) => {
+            return DaemonVersion::Unreadable(format!(
+                "the link to its program can't be read: {e}"
+            ));
+        }
+    };
+    // The kernel appends this to the link of a program whose file has been
+    // replaced or removed, as a package upgrade does. Running that name would
+    // fail, and running the file now at the old path would report the new
+    // version for the old process.
+    if exe.to_string_lossy().ends_with(" (deleted)") {
+        return DaemonVersion::Unreadable(format!(
+            "its program {} was replaced after it started",
+            exe.display()
+        ));
+    }
+    match read_version(&exe) {
+        Some(version) => DaemonVersion::Version(version),
+        None => DaemonVersion::Unreadable(format!("{} printed no version", exe.display())),
+    }
 }
 
 /// The version has the flaw fixed in 1.16.4.
@@ -151,5 +197,75 @@ mod tests {
         assert!(!has_known_flaw("1.16.4"));
         assert!(!has_known_flaw("1.17.0"));
         assert!(!has_known_flaw("not a version"));
+    }
+
+    /// A process directory as `/proc` lays it out: `PID/comm` and the
+    /// symlink `PID/exe`.
+    fn fake_proc(name: &str, comm: &str, exe: Option<&str>) -> std::path::PathBuf {
+        let root =
+            std::env::temp_dir().join(format!("lamco-dbus-proc-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("4242")).expect("a directory");
+        std::fs::write(root.join("4242/comm"), format!("{comm}\n")).expect("comm");
+        if let Some(exe) = exe {
+            std::os::unix::fs::symlink(exe, root.join("4242/exe")).expect("exe link");
+        }
+        root
+    }
+
+    #[test]
+    fn a_daemon_whose_program_was_replaced_is_unreadable_and_not_clear() {
+        let root = fake_proc(
+            "deleted",
+            "dbus-daemon",
+            Some("/usr/bin/dbus-daemon (deleted)"),
+        );
+        // The reader must not be asked: It would run whatever is at that
+        // path now, and give the new version.
+        let found = daemon_version_under(&root, 4242, |_| panic!("the program must not be run"));
+        assert!(
+            matches!(&found, DaemonVersion::Unreadable(why) if why.contains("replaced")),
+            "{found:?}"
+        );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_daemon_whose_version_is_not_printed_is_unreadable() {
+        let root = fake_proc("silent", "dbus-daemon", Some("/usr/bin/dbus-daemon"));
+        let found = daemon_version_under(&root, 4242, |_| None);
+        assert!(matches!(found, DaemonVersion::Unreadable(_)), "{found:?}");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_daemon_with_no_readable_link_is_unreadable() {
+        let root = fake_proc("nolink", "dbus-daemon", None);
+        let found = daemon_version_under(&root, 4242, |_| Some("1.16.6".to_owned()));
+        assert!(matches!(found, DaemonVersion::Unreadable(_)), "{found:?}");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_readable_daemon_gives_its_version_and_another_bus_is_not_a_daemon() {
+        let root = fake_proc("fine", "dbus-daemon", Some("/usr/bin/dbus-daemon"));
+        assert_eq!(
+            daemon_version_under(&root, 4242, |p| {
+                assert_eq!(p, std::path::Path::new("/usr/bin/dbus-daemon"));
+                Some("1.14.10".to_owned())
+            }),
+            DaemonVersion::Version("1.14.10".to_owned())
+        );
+        let _ = std::fs::remove_dir_all(&root);
+        let broker = fake_proc(
+            "broker",
+            "dbus-broker",
+            Some("/usr/bin/dbus-broker (deleted)"),
+        );
+        assert_eq!(
+            daemon_version_under(&broker, 4242, |_| None),
+            DaemonVersion::NotADaemon
+        );
+        let _ = std::fs::remove_dir_all(&broker);
     }
 }

@@ -4,6 +4,7 @@
 mod activation;
 mod analyzer;
 mod ask_the_bus;
+mod capture_file_mode;
 mod drift;
 mod driver;
 mod filter;
@@ -18,4 +19,5 @@ mod private_bus;
 mod record;
 mod reports;
 mod sandbox;
+mod statements;
 mod watch_and_pending;

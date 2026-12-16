@@ -1,6 +1,6 @@
 # Doing no harm
 
-*Describes version 0.4.2. Measured from 2026-11-27 to 12-01 on private buses and the fleet; each section names
+*Describes version 0.4.3. Measured from 2026-11-27 to 12-01 on private buses and the fleet; each section names
 its measurement, and `docs/measurements/stage-2/README.md` has the first runs and how to repeat them.*
 
 A tool that watches a bus is a participant on it. These are the ways it can disturb what it watches, what
@@ -147,8 +147,11 @@ which tells two bodies apart and says nothing of either. `--bodies decoded` keep
 `--bodies raw` the bytes, and the help says both can hold secrets, as can a pcapng file written with
 `--pcap`, which holds every byte. The one exception is the bus's own owner changes, which are always
 decoded: They hold only names, and without them a reader can't follow who owned a name when a call was
-made. For a bug report, `dbustell scrub` writes a capture without bodies, the host's name or users' names,
-and `dbustell bundle` writes it with every report of it, each from the scrubbed capture.
+made. Every file that holds what crossed a bus is created readable by its owner only (mode 0600), whatever
+the umask is, so on a machine with several users the others can't read it. For a bug report, `dbustell
+scrub` writes a capture without bodies, the host's name or users' names, and `dbustell bundle` writes it
+with every report of it, each from the scrubbed capture. Those two keep the ordinary mode, since what they
+write is made to be passed on.
 
 ## The tool is visible
 

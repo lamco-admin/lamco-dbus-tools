@@ -1,6 +1,6 @@
 # How to build lamco-dbus-tools
 
-Describes version 0.4.2.
+Describes version 0.4.3.
 
 ## What's needed
 
@@ -88,7 +88,7 @@ runner). `sudo loginctl enable-linger $USER` starts both for your user, as the C
 then summarized as `dbustell health` does), `pcap` (a pcap or pcapng file, imported every way of keeping
 bodies), `wire` (one message's header), `helper_frames` (the helper's output), `introspection` (an interface
 description), `keyfile` (a sandbox's key file), `policy` (a bus policy file, read as each implementation reads
-it) and `polkit_actions` (a polkit action file). They need cargo-fuzz and a nightly toolchain:
+it),  `polkit_actions` (a polkit action file) and `chain` (a `dbusdo` script or recording, and a chain). They need cargo-fuzz and a nightly toolchain:
 
 ```
 cargo install cargo-fuzz

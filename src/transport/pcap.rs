@@ -43,7 +43,7 @@ impl PcapWriter {
     /// Creates the file with its section and interface. `comment` says what
     /// the stamps are.
     pub(crate) fn create(path: &Path, application: &str, comment: &str) -> std::io::Result<Self> {
-        let mut file = BufWriter::new(File::create(path)?);
+        let mut file = BufWriter::new(crate::capture::create_private(path)?);
         let mut shb = Vec::new();
         shb.extend(0x1A2B_3C4D_u32.to_le_bytes());
         shb.extend(1_u16.to_le_bytes());
@@ -299,7 +299,11 @@ fn read_pcapng(bytes: &[u8]) -> Result<Read, String> {
             3 => {
                 let orig = c.u32(body)?;
                 let link = links.first().map_or(0, |l| l.0);
-                let data = &bytes[body + 4..at + total - 4];
+                // A block shorter than 16 bytes has no room for the packet length and
+                // the trailing length, so its data range would run backwards.
+                let data = bytes
+                    .get(body + 4..at + total - 4)
+                    .ok_or("a simple packet block is too short to hold a packet")?;
                 let len = data.len().min(usize_of(orig));
                 if link == LINKTYPE_DBUS {
                     packets.push(Packet {
@@ -373,6 +377,48 @@ mod tests {
         assert_eq!(read.packets[0].wall_ns, Some(1_700_000_000_123_456_789));
         assert_eq!(read.packets[1].bytes, b"lsecond!x");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A section header, one interface of link type 231 and a simple packet
+    /// block whose length is `block_len` with nothing in it. The kind of file
+    /// the fuzz target found by itself.
+    fn short_simple_packet_file(block_len: u32) -> Vec<u8> {
+        let mut f = Vec::new();
+        f.extend_from_slice(&0x0A0D_0D0A_u32.to_le_bytes());
+        f.extend_from_slice(&28_u32.to_le_bytes());
+        f.extend_from_slice(&0x1A2B_3C4D_u32.to_le_bytes());
+        f.extend_from_slice(&[1, 0, 0, 0]);
+        f.extend_from_slice(&u64::MAX.to_le_bytes());
+        f.extend_from_slice(&28_u32.to_le_bytes());
+        f.extend_from_slice(&1_u32.to_le_bytes());
+        f.extend_from_slice(&20_u32.to_le_bytes());
+        f.extend_from_slice(&231_u16.to_le_bytes());
+        f.extend_from_slice(&[0, 0]);
+        f.extend_from_slice(&0_u32.to_le_bytes());
+        f.extend_from_slice(&20_u32.to_le_bytes());
+        f.extend_from_slice(&3_u32.to_le_bytes());
+        f.extend_from_slice(&block_len.to_le_bytes());
+        f.resize(f.len() + block_len as usize - 12, 0);
+        f.extend_from_slice(&block_len.to_le_bytes());
+        f
+    }
+
+    #[test]
+    fn a_short_simple_packet_block_is_an_error_and_not_a_panic() {
+        for block_len in [12, 13, 14, 15] {
+            let file = short_simple_packet_file(block_len);
+            let outcome = std::panic::catch_unwind(|| read(&file));
+            let result = outcome.expect("reading a short block must not panic");
+            assert!(result.is_err(), "length {block_len} should be refused");
+        }
+    }
+
+    #[test]
+    fn a_simple_packet_block_with_no_packet_bytes_reads_as_empty() {
+        let file = short_simple_packet_file(16);
+        let read = read(&file).expect("a block of exactly 16 bytes holds an empty packet");
+        assert_eq!(read.packets.len(), 1);
+        assert_eq!(read.packets[0].bytes, b"");
     }
 
     #[test]

@@ -13,6 +13,7 @@
 //! system bus already: Another user's bus, or the system bus, needs
 //! authorization, as systemd's monitor decides it.
 
+pub(crate) mod request;
 pub(crate) mod server;
 
 use std::path::PathBuf;
@@ -137,7 +138,7 @@ pub(crate) fn may_ask(uid: u32, pid: u32, own_uid: u32) -> Result<(), String> {
 }
 
 /// A process's real user from its `/proc` status.
-fn process_uid(status: &str) -> Option<u32> {
+pub(crate) fn process_uid(status: &str) -> Option<u32> {
     status
         .lines()
         .find_map(|line| line.strip_prefix("Uid:"))

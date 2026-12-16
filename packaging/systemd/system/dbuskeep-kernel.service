@@ -40,6 +40,13 @@ RestrictRealtime=yes
 RestrictSUIDSGID=yes
 LockPersonality=yes
 MemoryDenyWriteExecute=yes
+# The socket is open to every local user, which can ask it for its status. At
+# most 64 connections are taken at once (16 for a user other than root) and a
+# request is read only up to 64 KiB, but a ceiling here keeps the service from
+# taking the machine's memory if a limit in the code is ever wrong. Raise
+# MemoryMax with `systemctl edit` for a larger --max-events.
+MemoryMax=1G
+TasksMax=256
 SystemCallArchitectures=native
 RestrictAddressFamilies=AF_UNIX
 CapabilityBoundingSet=CAP_BPF CAP_PERFMON

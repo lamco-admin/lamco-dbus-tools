@@ -260,7 +260,9 @@ fn run_file(
     for line in &lines {
         let place = format!("{} line {}", path.display(), line.number);
         if let (Some(speed), Some(at)) = (speed, line.at) {
-            let due = at.div_f64(speed);
+            let due = crate::span::at_speed(at, speed).ok_or_else(|| {
+                format!("{place}: The speed {speed} is outside what a recording plays at")
+            })?;
             let wait = due.saturating_sub(began.elapsed());
             std::thread::sleep(budget.left().map_or(wait, |left| left.min(wait)));
         }
@@ -450,7 +452,7 @@ fn write_acts(path: &Path, ctx: &Ctx) -> anyhow::Result<()> {
         schema_version: CAPTURE_SCHEMA_VERSION.to_owned(),
         tool: "dbusdo".to_owned(),
         tool_version: env!("CARGO_PKG_VERSION").to_owned(),
-        timestamp: Some(chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Nanos, false)),
+        timestamp: Some(crate::wall_time::now_rfc3339()),
         host: std::fs::read_to_string("/proc/sys/kernel/hostname").ok().map(|h| h.trim().to_owned()),
         clock: crate::timing::ClockIdentity::read(),
         window: crate::timing::MeasuredDuration::between(ctx.started.clone(), crate::timing::Stamp::instrument_now("ended")),
@@ -473,7 +475,7 @@ fn write_acts(path: &Path, ctx: &Ctx) -> anyhow::Result<()> {
         records: ctx.records.clone(),
         stream: None,
     };
-    let file = std::fs::File::create(path)?;
+    let file = crate::capture::create_private(path)?;
     let mut w = std::io::BufWriter::new(file);
     serde_json::to_writer_pretty(&mut w, &capture)?;
     std::io::Write::write_all(&mut w, b"\n")?;

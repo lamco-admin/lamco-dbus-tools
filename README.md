@@ -6,7 +6,7 @@ which bus implementation, what a sandboxed application may reach, and what chang
 service. They record without harming the bus, read what they recorded with no bus at all, and drive a bus
 with every act they make recorded and timed.
 
-This is version 0.4.2, licensed MIT OR Apache-2.0. It's been built and run on Debian 13, Fedora 45 and Ubuntu
+This is version 0.4.3, licensed MIT OR Apache-2.0. It's been built and run on Debian 13, Fedora 45 and Ubuntu
 24.04, on dbus-daemon and dbus-broker, on x86_64 and 64-bit ARM. [What has been run](#what-has-been-run-and-where)
 is listed below, with [what hasn't](#what-hasnt-been-run).
 
@@ -102,7 +102,7 @@ every output:
 
 | Program | What it does | Can it change anything? |
 |---|---|---|
-| `dbussee` | Watches and reads a bus: Who's on it, its traffic, its policy, its sandboxes, a service's interfaces | No. It calls only the bus itself, with the flag that forbids starting a service |
+| `dbussee` | Watches and reads a bus: Who's on it, its traffic, its policy, its sandboxes, a service's interfaces | No. It doesn't change a bus: It asks the bus, with the flag that forbids starting a service, reads the system's files, and runs a few read-only programs (the bus's own with `--version`, the package manager, `systemctl`, `journalctl`) |
 | `dbusdo` | Drives a bus: Calls, signals, properties, names, replays, load, a program behind a recording relay; every act recorded with its timing | Yes: Its calls are real calls, made as you |
 | `dbustell` | Reads what `dbussee` and `dbusdo` wrote: Timing, waits, names, errors, signals, findings, comparisons, audits | No. It needs no bus at all |
 | `dbuskeep` | An optional service that keeps the last minutes of a bus with one monitor, so a fault can be taken after it happened | It watches; it changes nothing on the bus |
@@ -144,6 +144,10 @@ $ dbusdo call --repeat 50 org.freedesktop.DBus /org/freedesktop/DBus org.freedes
 capture written to first.json
 109 messages recorded. Stopped: the duration ran out.
 ```
+
+The file is created readable by its owner only (mode 0600), as is every file `dbussee`, `dbusdo` and
+`dbustell` write that holds what crossed a bus. A scrubbed copy is not: It keeps the ordinary mode, since it's
+made to be attached to a report. [SECURITY.md](SECURITY.md) has the detail.
 
 Then read it, with no bus needed:
 
@@ -193,7 +197,7 @@ Asked for anything else, a program says it doesn't know the command and exits 2.
 
 | Command | Does |
 |---|---|
-| `dbussee bus` | Asks the bus (session, system, accessibility, or any by address) for its id, features, interfaces, statistics, the names it can start and its own credentials, reads the process those name in `/proc`, and runs that program with `--version`. Says which program is the bus and how it knows |
+| `dbussee bus` | Asks the bus (session, system, accessibility, or any by address) for its id, features, interfaces, statistics, the names it can start and its own credentials, reads the process those name in `/proc`, and runs that program with `--version` when it's the same user's or root's and a bus program. Says which program is the bus and how it knows |
 | `dbussee names` | Lists every well-known name with its owner and the connections queued for it, and every connection with the bus's credentials for it and its process's short name and control group |
 | `dbussee observe` | Both, as one capture |
 | `dbussee check` | Observe, then the health summary |
@@ -293,6 +297,7 @@ measurement pages it links to hold the scripts and the outputs. Nothing is liste
 | The driving tutorial | Fedora 45 with GNOME Shell 51.1 as the notification daemon: Every step as written | 2026-11-29 |
 | The release process's tarballs, x86_64 and aarch64 | Fedora 44 with GNOME (dbus-broker 37, SELinux enforcing), Ubuntu 26.04 with GNOME (dbus-daemon 1.16.2), and Debian 13 with GNOME on 64-bit ARM, emulated (dbus-daemon 1.16.2): Each program, `check` on both buses, a recording read back, the system bus through the installed helper, and the kernel part from the tarball's unit splitting 100 of 100 calls. The first run found the kernel part refused by Fedora 44's verifier when built by the release container's clang 14; fixed the same day. Then the signed release tarballs, on Fedora 44 and emulated Debian 13 on 64-bit ARM, every step passing. [The runs](docs/measurements/release-0.4.0/README.md) | 2026-12-04 |
 | The 0.4.2 release candidate's tarballs, x86_64 and aarch64 | Fedora 44 with GNOME (dbus-broker 37), Debian 13 with GNOME on 64-bit ARM, emulated (dbus-daemon 1.16.2), and Ubuntu 26.04 with GNOME (dbus-daemon 1.16.2): Each program, `check` on both buses naming the package behind the bus, a recording read back, the system bus through the installed helper, and the kernel part splitting 100 of 100 calls, every step passing, on a first build and again on the one that ships. [The runs](docs/measurements/release-0.4.2/README.md) | 2026-12-10 |
+| The 0.4.3 release candidate's tarballs, x86_64 and aarch64 | Fedora 44 with GNOME (dbus-broker 37), Debian 13 with GNOME on 64-bit ARM, emulated (dbus-daemon 1.16.2), Ubuntu 26.04 with GNOME (dbus-daemon 1.16.2) and Debian 13 on a development machine (dbus-daemon 1.16.6): Each program, `check` on both buses, a recording read back, the system bus through the installed helper, and the kernel part splitting 100 of 100 calls on the three machines that have it, every step passing. The first run found that an ordinary user's `check` of the system bus had lost its version; after the fix a second, shorter run on three of the machines named it again. [The runs](docs/measurements/release-0.4.3/README.md) | 2026-12-16 |
 | The use cases | Each from its own run, named on its page, with the script and every output: [docs/use-cases/](docs/use-cases/) | 2026-11-30 to 2026-12-02 |
 
 ### The kernel part
@@ -312,7 +317,7 @@ measurement pages it links to hold the scripts and the outputs. Nothing is liste
 |---|---|---|
 | Every step of `scripts/gate` | Debian 13, x86_64, with dbus-daemon 1.16.2 and an unpacked dbus-broker 37 | 2026-12-04 |
 | The static programs | Debian 13 for 64-bit ARM, under emulation | 2026-11-28 |
-| Reading the reference captures of lamco-dsi-tools 0.4.0, the release the capture format is mirrored from | 59 captures, 7,190 records, each read and written again | 2026-12-04 |
+| Reading the reference captures of lamco-dsi-tools 0.6.0, the release the capture format is mirrored from | 64 captures, 7,299 records, each read and written again | 2026-12-16 |
 | `dsitell health` of lamco-dsi-tools reading a capture of this toolkit | It read 109 records and said none of its own subjects was examined | 2026-11-28 |
 | The recorder's guard, streams, the ring, `watch`, `pending`, and the standard files both ways | dbus-daemon 1.16.2 and dbus-broker 37: The slowed writer detached with the sender done in about 1.2 s and an unrelated service unharmed, a wait chain of three found, 16 messages rebuilt with every value the same, and busctl's and dbus-monitor's files read whole | 2026-11-28 |
 | What the recorder costs, and what a stopped one does | Both implementations. [The measurement](docs/measurements/stage-2/README.md) | 2026-11-28 |

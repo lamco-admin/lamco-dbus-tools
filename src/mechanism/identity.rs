@@ -44,6 +44,82 @@ fn version_output(program: &str) -> Native {
     }
 }
 
+/// The programs of the buses this toolkit knows. Another is never run on a
+/// bus's word.
+const BUS_PROGRAMS: [&str; 3] = ["dbus-daemon", "dbus-broker", "dbus-broker-launch"];
+
+/// Why the program of the process `pid` isn't run for its `--version`, or
+/// none when it may be.
+///
+/// The pid is what the bus says of itself, and a bus another user runs can
+/// name any process. Running the program of that process, as the user
+/// running this tool and perhaps as root, would let that bus pick a program
+/// to run. So it is run only when `/proc`, which the bus can't write, says
+/// the process belongs to the user running the tool or to root, and the
+/// program is one of the buses'. The machine's own system bus is the one
+/// exception to the user: Its daemon runs as an account of its own
+/// (`messagebus`, `dbus`), and nobody else can serve its socket.
+fn why_not_run(pid: u32, program: &str, system_bus: bool) -> Option<String> {
+    let status = std::fs::read_to_string(format!("/proc/{pid}/status")).unwrap_or_default();
+    refusal_to_run(
+        crate::keep::process_uid(&status),
+        rustix::process::getuid().as_raw(),
+        program,
+        system_bus,
+    )
+}
+
+/// Whether the system bus this process reaches is the machine's own: The
+/// address isn't one an environment variable moved, and the directory that
+/// holds the socket belongs to root and can't be written by anyone else, so
+/// no other user can have put a bus of their own at that path.
+fn reaches_the_machines_system_bus() -> bool {
+    use std::os::unix::fs::MetadataExt;
+    if let Ok(address) = std::env::var("DBUS_SYSTEM_BUS_ADDRESS")
+        && address != "unix:path=/run/dbus/system_bus_socket"
+        && address != "unix:path=/var/run/dbus/system_bus_socket"
+    {
+        return false;
+    }
+    std::fs::metadata("/run/dbus")
+        .is_ok_and(|dir| dir.is_dir() && dir.uid() == 0 && dir.mode() & 0o022 == 0)
+}
+
+/// [`why_not_run`] once the process's user has been read. `system_bus` says
+/// the bus is the machine's own, whose daemon's account is trusted.
+fn refusal_to_run(
+    process_uid: Option<u32>,
+    my_uid: u32,
+    program: &str,
+    system_bus: bool,
+) -> Option<String> {
+    match process_uid {
+        Some(uid) if uid == my_uid || uid == 0 => {}
+        Some(_) if system_bus => {}
+        Some(uid) => {
+            return Some(format!(
+                "the process the bus names for itself belongs to user {uid}, who is neither the user running this \
+                 nor root, and a bus's own word isn't enough to run a program"
+            ));
+        }
+        None => {
+            return Some(
+                "the user of the process the bus names for itself couldn't be read, and a bus's own word isn't enough \
+                 to run a program"
+                    .to_owned(),
+            );
+        }
+    }
+    let name = program.rsplit('/').next().unwrap_or(program);
+    let name = name.strip_suffix(" (deleted)").unwrap_or(name);
+    (!BUS_PROGRAMS.contains(&name)).then(|| {
+        format!(
+            "{name} isn't the program of a bus this toolkit knows (dbus-daemon, dbus-broker), and a bus's own word \
+             isn't enough to run another"
+        )
+    })
+}
+
 /// What a command printed, when it ran and succeeded.
 fn printed(program: &str, args: &[&str]) -> Option<String> {
     let out = std::process::Command::new(program)
@@ -193,6 +269,8 @@ pub(crate) async fn observe(bus: &Bus) -> Vec<Record> {
         .and_then(|p| u32::try_from(p).ok());
     records.push(d.record("driver_credentials", answer(credentials)));
     if let Some(pid) = pid {
+        let system_bus = matches!(bus.target, crate::transport::bus::Target::System)
+            && reaches_the_machines_system_bus();
         let exe = proc::exe(pid);
         let cmdline = proc::cmdline(pid);
         // The link to the running program is closed to other users, as the
@@ -222,7 +300,10 @@ pub(crate) async fn observe(bus: &Bus) -> Vec<Record> {
                     "neither the program nor the command line of the bus could be read",
                 )
             },
-            version_output,
+            |program| match why_not_run(pid, program, system_bus) {
+                None => version_output(program),
+                Some(why) => Native::not_read(format!("not run: {why}")),
+            },
         );
         if let Native::Map(fields) = &mut version {
             fields.push(("program_from".to_owned(), Native::Str(source.to_owned())));
@@ -243,4 +324,73 @@ pub(crate) async fn observe(bus: &Bus) -> Vec<Record> {
         }
     }
     records
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_bus_run_by_the_same_user_or_root_has_its_program_run() {
+        assert_eq!(
+            refusal_to_run(Some(1000), 1000, "/usr/bin/dbus-daemon", false),
+            None
+        );
+        assert_eq!(
+            refusal_to_run(Some(0), 1000, "/usr/bin/dbus-daemon", false),
+            None
+        );
+        assert_eq!(
+            refusal_to_run(Some(0), 0, "/opt/x/dbus-broker-launch", false),
+            None
+        );
+    }
+
+    #[test]
+    fn another_user_s_process_is_not_run_whatever_it_is_called() {
+        let said =
+            refusal_to_run(Some(1001), 1000, "/usr/bin/dbus-daemon", false).expect("refused");
+        assert!(said.contains("user 1001"), "{said}");
+        // A hostile bus can name a process of its own user, with any program.
+        assert!(refusal_to_run(Some(1001), 0, "/home/x/evil", false).is_some());
+        assert!(refusal_to_run(None, 1000, "/usr/bin/dbus-daemon", false).is_some());
+    }
+
+    #[test]
+    fn a_program_that_isn_t_a_bus_s_is_not_run_even_for_the_same_user() {
+        let said = refusal_to_run(Some(1000), 1000, "/usr/bin/rm", false).expect("refused");
+        assert!(said.contains("rm isn't the program of a bus"), "{said}");
+        assert!(refusal_to_run(Some(0), 0, "/tmp/dbus-daemon-evil", false).is_some());
+    }
+
+    #[test]
+    fn the_machine_s_system_bus_runs_as_an_account_of_its_own_and_its_program_is_run() {
+        // `messagebus` and `dbus` are neither the user running the tool nor root.
+        assert_eq!(
+            refusal_to_run(Some(100), 1000, "/usr/bin/dbus-daemon", true),
+            None
+        );
+        assert_eq!(
+            refusal_to_run(Some(81), 1000, "/usr/bin/dbus-broker-launch", true),
+            None
+        );
+        // The same process on a bus that isn't the machine's own is refused.
+        assert!(refusal_to_run(Some(100), 1000, "/usr/bin/dbus-daemon", false).is_some());
+    }
+
+    #[test]
+    fn the_machine_s_system_bus_doesn_t_make_any_program_or_unknown_user_trusted() {
+        assert!(refusal_to_run(Some(100), 1000, "/usr/bin/rm", true).is_some());
+        assert!(refusal_to_run(Some(100), 1000, "/tmp/dbus-daemon-evil", true).is_some());
+        assert!(refusal_to_run(None, 1000, "/usr/bin/dbus-daemon", true).is_some());
+    }
+
+    #[test]
+    fn a_pid_of_another_user_s_process_is_refused_from_proc() {
+        // Pid 1 is root's, so the refusal here comes from the program's name,
+        // and a pid with no process gives no user to trust.
+        assert!(why_not_run(1, "/usr/bin/rm", false).is_some());
+        assert!(why_not_run(u32::MAX, "/usr/bin/dbus-daemon", false).is_some());
+        assert!(why_not_run(u32::MAX, "/usr/bin/dbus-daemon", true).is_some());
+    }
 }

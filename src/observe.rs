@@ -94,7 +94,7 @@ pub(crate) async fn take(tool: &str, target: Target, wanted: Wanted) -> Capture 
         schema_version: CAPTURE_SCHEMA_VERSION.to_owned(),
         tool: tool.to_owned(),
         tool_version: env!("CARGO_PKG_VERSION").to_owned(),
-        timestamp: Some(chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Nanos, false)),
+        timestamp: Some(crate::wall_time::now_rfc3339()),
         host: std::fs::read_to_string("/proc/sys/kernel/hostname")
             .ok()
             .map(|h| h.trim().to_owned()),

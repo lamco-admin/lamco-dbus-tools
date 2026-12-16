@@ -34,6 +34,24 @@ pub fn pcap(data: &[u8]) {
     }
 }
 
+/// A script or a recording of `dbusdo`, read as `run` and `play` read it, and
+/// each line parsed; and the text as one chain, as the command line is. A
+/// number too large for a length once panicked here (the `@` offset of a
+/// recording line).
+pub fn chain(data: &[u8]) {
+    let Ok(text) = std::str::from_utf8(data) else {
+        return;
+    };
+    if let Ok(lines) = crate::chain::read_file(text) {
+        for line in &lines {
+            let _ = crate::chain::parse(&line.words);
+        }
+    }
+    if let Ok(words) = crate::chain::split_line(text) {
+        let _ = crate::chain::parse(&words);
+    }
+}
+
 /// One D-Bus message's header, as the recorder reads each message.
 pub fn wire(data: &[u8]) {
     let _ = crate::transport::wire::parse(data);

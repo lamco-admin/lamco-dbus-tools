@@ -38,6 +38,12 @@ RestrictRealtime=yes
 RestrictSUIDSGID=yes
 LockPersonality=yes
 MemoryDenyWriteExecute=yes
+# At most 64 connections are taken at once (16 for a user other than root), but
+# a ceiling here keeps the history and the readers' queues from taking the
+# machine's memory if a limit in the code is ever wrong. Raise MemoryMax with
+# `systemctl edit` for a larger --held-cap.
+MemoryMax=1G
+TasksMax=256
 SystemCallArchitectures=native
 RestrictAddressFamilies=AF_UNIX
 CapabilityBoundingSet=

@@ -8,7 +8,7 @@
 //! wait.
 
 use std::collections::{BTreeMap, VecDeque};
-use std::io::{BufRead, Write};
+use std::io::Write;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use crate::fault::Fault;
-use crate::keep::{Answer, Request, may_ask, own_dir, socket_name};
+use crate::keep::{Answer, Request, may_ask, own_dir, request, socket_name};
 use crate::listen::rule::{Reading, Rule, Seen};
 use crate::mechanism::messages::{self, Bodies};
 use crate::record::Native;
@@ -372,6 +372,17 @@ fn answer(stream: &mut UnixStream, a: &Answer) -> std::io::Result<()> {
     stream.write_all(&line)
 }
 
+/// Says why a connection isn't taken, and nothing more.
+fn refuse(stream: &mut UnixStream, why: String) {
+    let _ = answer(
+        stream,
+        &Answer {
+            refused: Some(why),
+            ..Answer::default()
+        },
+    );
+}
+
 /// One reader, from its first line to its last.
 fn serve(mut stream: UnixStream, state: &Mutex<State>, info: &Info) {
     let creds = rustix::net::sockopt::socket_peercred(&stream);
@@ -393,14 +404,19 @@ fn serve(mut stream: UnixStream, state: &Mutex<State>, info: &Info) {
         );
         return;
     }
-    let Ok(read_side) = stream.try_clone() else {
-        return;
+    let (line, lines) = match request::read_request(&stream) {
+        Ok(read) => read,
+        Err(why) => {
+            let _ = answer(
+                &mut stream,
+                &Answer {
+                    refused: Some(why),
+                    ..Answer::default()
+                },
+            );
+            return;
+        }
     };
-    let mut lines = std::io::BufReader::new(read_side);
-    let mut line = String::new();
-    if lines.read_line(&mut line).is_err() {
-        return;
-    }
     let request: Request = match serde_json::from_str(line.trim()) {
         Ok(r) => r,
         Err(e) => {
@@ -656,25 +672,63 @@ fn live(
 /// Binds the socket in a directory only its owner may enter, for a user's
 /// service, or one everyone may, for the system service, which checks each
 /// reader itself.
+///
+/// `--socket` can name any path, so what's changed there is kept to what the
+/// service made. The mode of a directory is set only when the service created
+/// it or it's the service's own (`own_dir`), never on a directory the user
+/// named that was already there, since that could be `/tmp` or a shared one.
+/// A directory some other user owns is refused, since that user could
+/// replace the socket. An existing path is removed only when it's a socket of
+/// this user's that nobody answers on, and never a file of any other kind.
 pub(crate) fn bind(path: &Path) -> Result<UnixListener, Fault> {
-    use std::os::unix::fs::PermissionsExt;
+    use std::os::unix::fs::{FileTypeExt, MetadataExt, PermissionsExt};
     let dir = path
         .parent()
         .ok_or_else(|| Fault::failed("the socket has no directory"))?;
+    let me = rustix::process::geteuid();
+    let system = me.is_root();
+    let created = !dir.exists();
     std::fs::create_dir_all(dir)
         .map_err(|e| Fault::failed(format!("making {}: {e}", dir.display())))?;
-    let system = rustix::process::geteuid().is_root();
-    let _ = std::fs::set_permissions(
-        dir,
-        std::fs::Permissions::from_mode(if system { 0o755 } else { 0o700 }),
-    );
-    if UnixStream::connect(path).is_ok() {
+    if created || own_dir().as_deref() == Some(dir) {
+        let _ = std::fs::set_permissions(
+            dir,
+            std::fs::Permissions::from_mode(if system { 0o755 } else { 0o700 }),
+        );
+    }
+    let owner = std::fs::metadata(dir)
+        .map_err(|e| Fault::failed(format!("looking at {}: {e}", dir.display())))?
+        .uid();
+    if owner != me.as_raw() {
         return Err(Fault::refused(format!(
-            "another service already answers at {}",
-            path.display()
+            "{} belongs to user {owner}, who could replace the socket in it; give a directory of your own",
+            dir.display()
         )));
     }
-    let _ = std::fs::remove_file(path);
+    if let Ok(found) = std::fs::symlink_metadata(path) {
+        if !found.file_type().is_socket() {
+            return Err(Fault::refused(format!(
+                "{} exists and isn't a socket, so it isn't replaced",
+                path.display()
+            )));
+        }
+        if found.uid() != me.as_raw() {
+            return Err(Fault::refused(format!(
+                "{} is a socket of user {}, so it isn't replaced",
+                path.display(),
+                found.uid()
+            )));
+        }
+        if UnixStream::connect(path).is_ok() {
+            return Err(Fault::refused(format!(
+                "another service already answers at {}",
+                path.display()
+            )));
+        }
+        std::fs::remove_file(path).map_err(|e| {
+            Fault::failed(format!("removing the old socket {}: {e}", path.display()))
+        })?;
+    }
     let listener = UnixListener::bind(path)
         .map_err(|e| Fault::failed(format!("binding {}: {e}", path.display())))?;
     let _ = std::fs::set_permissions(
@@ -745,6 +799,13 @@ async fn look(settings: &Settings) -> Result<Looked, Fault> {
                 "this system bus is dbus-daemon {version}, with the monitoring flaw fixed in 1.16.4 (finding BUS-003). \
                  Give --accept-known-flaw to go on"
             )));
+        }
+        if crate::lens::findings::daemon_version_unread(&facts) {
+            return Err(Fault::refused(
+                "this system bus is a dbus-daemon whose version couldn't be read, and before 1.16.4 it has a monitoring \
+                 flaw (finding BUS-003). A daemon not restarted since an upgrade runs the old program. Restart the \
+                 bus, or give --accept-known-flaw to go on",
+            ));
         }
     }
     Ok((snapshot, bus_id, cmdline, reading))
@@ -826,10 +887,12 @@ pub(crate) async fn run(settings: Settings) -> Result<(), Fault> {
                 reading,
             });
             std::thread::spawn(move || {
-                for stream in listener.incoming().flatten() {
-                    let (state, info) = (Arc::clone(&state), Arc::clone(&info));
-                    std::thread::spawn(move || serve(stream, &state, &info));
-                }
+                request::accept_within(
+                    &listener,
+                    (request::MAX_CONNECTIONS, request::MAX_PER_USER),
+                    refuse,
+                    move |stream| serve(stream, &state, &info),
+                );
             });
             println!(
                 "dbuskeep: keeping {} of bus {bus_id} ({}), answering at {}",
@@ -855,4 +918,107 @@ pub(crate) async fn run(settings: Settings) -> Result<(), Fault> {
     let _ = keeper.join();
     let _ = std::fs::remove_file(&path);
     ended.map(|_| ())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    fn scratch(name: &str) -> std::path::PathBuf {
+        let dir =
+            std::env::temp_dir().join(format!("lamco-dbus-bind-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("a directory");
+        dir
+    }
+
+    fn mode(path: &Path) -> u32 {
+        std::fs::metadata(path)
+            .expect("metadata")
+            .permissions()
+            .mode()
+            & 0o7777
+    }
+
+    #[test]
+    fn a_socket_in_a_directory_that_was_there_leaves_its_mode_alone() {
+        let dir = scratch("mode");
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o1755)).expect("mode");
+        let listener = bind(&dir.join("k.sock")).expect("bound");
+        assert_eq!(
+            mode(&dir),
+            0o1755,
+            "a shared directory keeps its mode and its sticky bit"
+        );
+        drop(listener);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_directory_the_service_makes_is_made_private() {
+        let dir = scratch("made");
+        let inner = dir.join("new");
+        let listener = bind(&inner.join("k.sock")).expect("bound");
+        let want = if rustix::process::geteuid().is_root() {
+            0o755
+        } else {
+            0o700
+        };
+        assert_eq!(mode(&inner), want);
+        drop(listener);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_file_at_the_path_is_not_deleted() {
+        let dir = scratch("file");
+        let path = dir.join("k.sock");
+        std::fs::write(&path, "precious").expect("a file");
+        let refused = bind(&path).expect_err("refused");
+        assert!(
+            refused.message.contains("isn't a socket"),
+            "{}",
+            refused.message
+        );
+        assert_eq!(
+            std::fs::read_to_string(&path).expect("still there"),
+            "precious"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_stale_socket_is_replaced_and_a_live_one_is_not() {
+        let dir = scratch("stale");
+        let path = dir.join("k.sock");
+        let live = bind(&path).expect("bound");
+        let refused = bind(&path).expect_err("another answers");
+        assert!(
+            refused.message.contains("already answers"),
+            "{}",
+            refused.message
+        );
+        // The listener's socket file stays when it's dropped: Stale now.
+        drop(live);
+        assert!(path.exists());
+        drop(bind(&path).expect("a stale socket is replaced"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_directory_of_another_user_is_refused_and_not_changed() {
+        if rustix::process::geteuid().is_root() {
+            return;
+        }
+        // /usr belongs to root, and a user can't change it either way.
+        let before = mode(Path::new("/usr"));
+        let refused = bind(Path::new("/usr/lamco-dbus-tools-test.sock")).expect_err("refused");
+        assert!(
+            refused.message.contains("belongs to user 0"),
+            "{}",
+            refused.message
+        );
+        assert_eq!(mode(Path::new("/usr")), before);
+    }
 }

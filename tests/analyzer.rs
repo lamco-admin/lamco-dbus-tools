@@ -6,6 +6,11 @@ use std::time::Duration;
 
 use crate::harness::{BusKind, PrivateBus, Recorder};
 
+/// What a recorded call to the 150 ms method must measure at least. Ten
+/// milliseconds under its sleep, because the recorder and the service see the
+/// call and the reply at slightly different instants.
+const SLOW_FLOOR_NS: u64 = 140_000_000;
+
 fn scratch(kind: BusKind, what: &str) -> std::path::PathBuf {
     let dir = std::env::temp_dir().join(format!(
         "lamco-dbus-{what}-{}-{}",
@@ -159,8 +164,12 @@ async fn a_slow_method_shows_in_the_99th_percentile(kind: BusKind) {
     let (slow, say) = (row("Slow"), row("Say"));
     assert_eq!(slow["calls"], 4);
     assert_eq!(say["calls"], 96);
+    // The service sleeps 150 ms, but the recorder and the service see the call and
+    // the reply at slightly different instants. On a loaded runner the measured
+    // time read 149 ms once, so the check leaves 10 ms of slack. It still tells
+    // a slow method from a fast one, which answers in a few milliseconds.
     assert!(
-        slow["distribution"]["min_ns"].as_u64().expect("a figure") >= 150_000_000,
+        slow["distribution"]["min_ns"].as_u64().expect("a figure") >= SLOW_FLOOR_NS,
         "{slow}"
     );
     assert!(
@@ -192,7 +201,7 @@ async fn a_slow_method_shows_in_the_99th_percentile(kind: BusKind) {
         "{echo}"
     );
     assert!(
-        echo["distribution"]["p99_ns"].as_u64().expect("p99") >= 150_000_000,
+        echo["distribution"]["p99_ns"].as_u64().expect("p99") >= SLOW_FLOOR_NS,
         "{echo}"
     );
     assert!(

@@ -324,7 +324,7 @@ Needs: A capture. No bus, no session, no privilege.
 
 Maturity: beta.
 
-Removes every message body, decoded, raw or hashed, and every stored byte string; the bus's own owner changes are kept, since they hold only names. Removes the host name and replaces it, every user name in a home directory's path, and anything shaped like an email address, wherever they appear. The machine's and boot's ids become a hash, so two scrubbed captures of one machine still compare as one. What it can't find is a person's name written anywhere else, such as in a well-known name or an object path: Read a scrubbed capture before sending it.
+Removes every message body, decoded, raw or hashed, and every stored byte string; the bus's own owner changes are kept, since they hold only names. Removes also the reply values and error text that a `dbusdo` call got back. Removes the host name and replaces it, every user name in a home directory's path, and anything shaped like an email address, wherever they appear. The machine's and boot's ids become a hash, so two scrubbed captures of one machine still compare as one. What it can't find is a person's name written anywhere else, such as in a well-known name or an object path: Read a scrubbed capture before sending it.
 
 ```console
 $ dbustell scrub rec.json --out rec-clean.json

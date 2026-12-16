@@ -10,7 +10,7 @@
 //! have its events.
 
 use std::collections::VecDeque;
-use std::io::{BufRead, Write};
+use std::io::Write;
 use std::os::unix::fs::{FileTypeExt, MetadataExt};
 use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
@@ -19,6 +19,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use crate::fault::Fault;
+use crate::keep::request;
 use crate::keep::{may_ask, own_dir};
 use crate::kernel::hooks::Hooks;
 use crate::kernel::{Ask, Event, EventKind, Reply, SOCKET_NAME};
@@ -188,16 +189,13 @@ fn serve(mut stream: UnixStream, kept: &Mutex<Kept>, settings: &Settings) {
             return;
         }
     };
-    let Ok(read_side) = stream.try_clone() else {
-        return;
+    let line = match request::read_request(&stream) {
+        Ok((line, _)) => line,
+        Err(why) => {
+            refused(&mut stream, why);
+            return;
+        }
     };
-    let mut line = String::new();
-    if std::io::BufReader::new(read_side)
-        .read_line(&mut line)
-        .is_err()
-    {
-        return;
-    }
     let ask: Ask = match serde_json::from_str(line.trim()) {
         Ok(a) => a,
         Err(e) => {
@@ -443,10 +441,12 @@ pub(crate) async fn run(settings: Settings) -> Result<(), Fault> {
     {
         let (kept, settings) = (Arc::clone(&kept), settings.clone());
         std::thread::spawn(move || {
-            for stream in listener.incoming().flatten() {
-                let (kept, settings) = (Arc::clone(&kept), settings.clone());
-                std::thread::spawn(move || serve(stream, &kept, &settings));
-            }
+            request::accept_within(
+                &listener,
+                (request::MAX_CONNECTIONS, request::MAX_PER_USER),
+                refused,
+                move |stream| serve(stream, &kept, &settings),
+            );
         });
     }
     println!(

@@ -60,8 +60,20 @@ scripts/gate
 
 It checks the format, runs clippy with and without the kernel feature, runs the tests twice (the second
 time with `dbuskeep` beside every bus the tests start), builds the static programs, and holds every command
-line the documentation quotes to the programs it built. The CI workflow (`.github/workflows/ci.yml`) runs
-the same checks on GitHub's runners.
+line the documentation quotes to the programs it built. It also checks that the six mirrored files match
+their table, that every command, flag, finding and mechanism has its pages, and that no stored output names
+the machine it was made on.
+
+The CI workflow (`.github/workflows/ci.yml`) runs the same checks on GitHub's runners, with four
+differences. It doesn't run `scripts/doc-scrub --check`, which compares the documentation with the identity
+of the machine it runs on and so means nothing on a runner; run it on your own machine. It builds the
+aarch64 programs but can't run them. Where a runner has no systemd, the tests that need dbus-broker to start
+a service say `NOT RUN`, as the next paragraphs describe. And it adds three checks the gate doesn't: A build
+with the oldest Rust the package declares, `cargo deny check` against `deny.toml` (licenses, sources and
+advisories, with an advisory shown as a warning there so a new one can't fail a change that touched
+nothing), and a minute of each fuzz target
+(`cargo +nightly fuzz run <target> -- -max_total_time=60`, from an empty corpus). A fuzz crash is a real
+finding and leaves its input under `fuzz/artifacts/`.
 
 Clippy's pedantic group is denied, and a newer clippy raises lints an older one doesn't. CI lints with the
 Rust version named at the top of its workflow file, so that's the version to match.

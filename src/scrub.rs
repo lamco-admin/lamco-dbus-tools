@@ -114,6 +114,49 @@ fn owner_change(payload: &Native) -> bool {
         && payload.get("member").and_then(Native::as_str) == Some("NameOwnerChanged")
 }
 
+/// Takes the body out of a record that holds a message: `bus-messages`, and
+/// the `relay-messages` the relay read back, which carry the same fields.
+/// What decides is whether the record has a body, not which mechanism wrote it.
+fn message_bodies(fields: &mut Vec<(String, Native)>, done: &mut Scrubbed) {
+    let keep = owner_change(&Native::Map(fields.clone()));
+    let before = fields.len();
+    fields.retain(|(k, _)| keep || !matches!(k.as_str(), "body" | "body_raw" | "body_sha256"));
+    if fields.len() < before {
+        done.bodies_removed += 1;
+        fields.push(("body".to_owned(), Native::not_read("scrubbed")));
+    }
+}
+
+/// Takes out of a record `dbusdo` wrote what came back from the bus or the
+/// service called: The values of a reply, and the text of an error, which
+/// usually repeats an argument. The names and the figures stay, since the
+/// lenses read them.
+fn act_values(member: &str, fields: &mut [(String, Native)], done: &mut Scrubbed) {
+    for (key, v) in fields {
+        match key.as_str() {
+            // A call's or a set's reply holds the service's values; the reply of
+            // the other acts is one of a few words, except a start's error text.
+            "reply" if matches!(member, "call" | "set") || matches!(v, Native::Map(_)) => {
+                if !matches!(v, Native::Null) && v.why_not_read().is_none() {
+                    *v = Native::not_read("scrubbed");
+                    done.bodies_removed += 1;
+                }
+            }
+            "error" => {
+                if let Native::Map(error) = v {
+                    for (k, text) in error {
+                        if k == "message" && text.why_not_read().is_none() {
+                            *text = Native::not_read("scrubbed");
+                            done.bodies_removed += 1;
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
 pub(crate) fn scrub(capture: &mut Capture) -> Scrubbed {
     let mut done = Scrubbed::default();
     let users: Vec<String> = users(capture).into_iter().collect();
@@ -128,17 +171,11 @@ pub(crate) fn scrub(capture: &mut Capture) -> Scrubbed {
     capture.clock.machine_id = capture.clock.machine_id.as_deref().map(hashed);
     capture.clock.boot_id = capture.clock.boot_id.as_deref().map(hashed);
     for record in &mut capture.records {
-        if record.mechanism_id == "bus-messages"
-            && let Native::Map(fields) = &mut record.payload
-        {
-            let keep = owner_change(&Native::Map(fields.clone()));
-            let before = fields.len();
-            fields.retain(|(k, _)| {
-                keep || !matches!(k.as_str(), "body" | "body_raw" | "body_sha256")
-            });
-            if fields.len() < before {
-                done.bodies_removed += 1;
-                fields.push(("body".to_owned(), Native::not_read("scrubbed")));
+        if let Native::Map(fields) = &mut record.payload {
+            if record.mechanism_id == "driver-acts" {
+                act_values(&record.member, fields, &mut done);
+            } else {
+                message_bodies(fields, &mut done);
             }
         }
         value(&mut record.payload, &tokens, &mut done);
@@ -164,6 +201,117 @@ mod tests {
         );
         assert_eq!(emails("a @ b and x@y", &mut d), "a @ b and x@y");
         assert_eq!(d.emails, 1);
+    }
+
+    fn act(member: &str, fields: Vec<(&str, Native)>) -> crate::record::Record {
+        crate::record::Record::observed_at(
+            ("driver-acts", "driver.acts"),
+            member,
+            crate::record::Kind::Event,
+            Native::Map(fields.into_iter().map(|(k, v)| (k.to_owned(), v)).collect()),
+            1,
+        )
+    }
+
+    #[test]
+    fn the_reply_and_the_error_text_of_a_dbusdo_capture_are_removed() {
+        let mut capture =
+            crate::listen::header("dbusdo", crate::timing::Stamp::instrument_now("started"));
+        capture.records.push(act(
+            "call",
+            vec![
+                ("member", Native::Str("GetNameOwner".to_owned())),
+                ("outcome", Native::Str("error".to_owned())),
+                (
+                    "error",
+                    Native::Map(vec![
+                        (
+                            "name".to_owned(),
+                            Native::Str("org.freedesktop.DBus.Error.NameHasNoOwner".to_owned()),
+                        ),
+                        (
+                            "message".to_owned(),
+                            Native::Str("no owner of secret-token-XYZ-hunter2".to_owned()),
+                        ),
+                    ]),
+                ),
+                ("reply", Native::Null),
+            ],
+        ));
+        capture.records.push(act(
+            "call",
+            vec![
+                ("outcome", Native::Str("reply".to_owned())),
+                ("error", Native::Null),
+                (
+                    "reply",
+                    Native::List(vec![Native::Str("reply-value-4711".to_owned())]),
+                ),
+            ],
+        ));
+        capture.records.push(act(
+            "start",
+            vec![(
+                "reply",
+                Native::Map(vec![(
+                    "error".to_owned(),
+                    Native::Str("start failed for secret-unit-name".to_owned()),
+                )]),
+            )],
+        ));
+        let done = scrub(&mut capture);
+        let text = serde_json::to_string(&capture).expect("serializes");
+        for left in ["hunter2", "reply-value-4711", "secret-unit-name"] {
+            assert!(!text.contains(left), "{left} is still in {text}");
+        }
+        assert_eq!(done.bodies_removed, 3);
+        // What the lenses read is kept.
+        assert!(text.contains("org.freedesktop.DBus.Error.NameHasNoOwner"));
+        assert!(text.contains("GetNameOwner"));
+    }
+
+    #[test]
+    fn a_reply_that_is_only_a_word_stays() {
+        let mut capture =
+            crate::listen::header("dbusdo", crate::timing::Stamp::instrument_now("started"));
+        capture.records.push(act(
+            "own",
+            vec![("reply", Native::Str("primary_owner".to_owned()))],
+        ));
+        let done = scrub(&mut capture);
+        assert_eq!(done.bodies_removed, 0);
+        assert!(
+            serde_json::to_string(&capture)
+                .expect("json")
+                .contains("primary_owner")
+        );
+    }
+
+    #[test]
+    fn the_body_of_a_relayed_message_is_removed() {
+        let mut capture =
+            crate::listen::header("dbusdo", crate::timing::Stamp::instrument_now("started"));
+        capture.records.push(crate::record::Record::observed_at(
+            ("relay-messages", "relay.messages"),
+            "message",
+            crate::record::Kind::Event,
+            Native::Map(vec![
+                ("member".to_owned(), Native::Str("Say".to_owned())),
+                (
+                    "body".to_owned(),
+                    Native::List(vec![Native::Str("relayed-secret-99".to_owned())]),
+                ),
+                (
+                    "body_raw".to_owned(),
+                    Native::Bytes(b"relayed-secret-99".to_vec()),
+                ),
+            ]),
+            1,
+        ));
+        let done = scrub(&mut capture);
+        let text = serde_json::to_string(&capture).expect("json");
+        assert!(!text.contains("relayed-secret-99"), "{text}");
+        assert_eq!(done.bodies_removed, 1);
     }
 
     #[test]

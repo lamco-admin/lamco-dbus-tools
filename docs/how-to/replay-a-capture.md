@@ -1,6 +1,6 @@
 # Replay a capture's calls, and load a bus
 
-*Describes version 0.4.2.*
+*Describes version 0.4.3.*
 
 ## Send a recording's calls again
 

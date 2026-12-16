@@ -365,8 +365,9 @@ NOTES:
   are calls to a unique name, which belonged to a connection that has gone.
   Each sending is an act: The recorded call it repeats, how that call ended
   then, and how it ends now. Fails when any call ends differently or gets no
-  answer. The calls are sent as this user, whoever sent them in the recording,
-  so a call that changes something changes it again.
+  answer, and when no call was sent at all; what was left out is said on
+  standard error under --quiet. The calls are sent as this user, whoever sent
+  them in the recording, so a call that changes something changes it again.
 
 NEEDS:
   A bus, and the services the calls went to.

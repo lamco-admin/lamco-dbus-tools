@@ -52,7 +52,7 @@ pub(crate) fn write(
         schema_version: CAPTURE_SCHEMA_VERSION.to_owned(),
         tool: "dbussee".to_owned(),
         tool_version: env!("CARGO_PKG_VERSION").to_owned(),
-        timestamp: Some(chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Nanos, false)),
+        timestamp: Some(crate::wall_time::now_rfc3339()),
         host: std::fs::read_to_string("/proc/sys/kernel/hostname").ok().map(|h| h.trim().to_owned()),
         clock: crate::timing::ClockIdentity::read(),
         window: crate::timing::MeasuredDuration::between(started.clone(), crate::timing::Stamp::instrument_now("ended")),
@@ -76,7 +76,7 @@ pub(crate) fn write(
         records: vec![record],
         stream: None,
     };
-    let file = std::fs::File::create(path)?;
+    let file = crate::capture::create_private(path)?;
     let mut w = std::io::BufWriter::new(file);
     serde_json::to_writer_pretty(&mut w, &capture)?;
     std::io::Write::write_all(&mut w, b"\n")?;

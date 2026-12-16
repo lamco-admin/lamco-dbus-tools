@@ -131,7 +131,7 @@ pub(crate) fn import_bytes(bytes: &[u8], path: &Path, bodies: Bodies) -> Result<
         schema_version: CAPTURE_SCHEMA_VERSION.to_owned(),
         tool: "dbustell".to_owned(),
         tool_version: env!("CARGO_PKG_VERSION").to_owned(),
-        timestamp: Some(chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Nanos, false)),
+        timestamp: Some(crate::wall_time::now_rfc3339()),
         host: None,
         // The file's stamps are its writer's wall clock, on a machine the
         // file doesn't name: This machine's identity would tell a lens they
@@ -226,8 +226,7 @@ fn header_of(payload: &Native) -> Option<Header> {
 /// Its timestamp, on the wall clock, and its window's end, on the
 /// instrument's. One offset for the whole capture.
 fn wall_offset(capture: &Capture) -> Option<i128> {
-    let end = chrono::DateTime::parse_from_rfc3339(capture.timestamp.as_deref()?).ok()?;
-    let end_ns = i128::from(end.timestamp_nanos_opt()?);
+    let end_ns = i128::from(crate::wall_time::unix_ns_of(capture.timestamp.as_deref()?)?);
     (capture.window.end.clock == ClockSource::InstrumentArrival)
         .then(|| end_ns - i128::from(capture.window.end.value_ns))
 }

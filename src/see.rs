@@ -15,6 +15,7 @@ use crate::lens::bus::BusFacts;
 use crate::lens::health;
 use crate::observe::{self, Wanted};
 use crate::program::{EXIT_FAILED, EXIT_OK, Flags, run_help, usage_error};
+use crate::span;
 use crate::transport::bus::Target;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
@@ -360,6 +361,15 @@ fn record(line: &See, args: &RecordArgs) -> anyhow::Result<ExitCode> {
             ),
         ));
     }
+    if args
+        .stats
+        .is_some_and(|s| s > 0.0 && span::from_seconds(s).is_none())
+    {
+        return Ok(usage_error(
+            &line.flags,
+            "--stats takes a number of seconds, at most a year.",
+        ));
+    }
     let cap = args.max_messages.unwrap_or_else(|| form.default_cap());
     let ask = listen::Ask {
         max_messages: cap,
@@ -367,10 +377,7 @@ fn record(line: &See, args: &RecordArgs) -> anyhow::Result<ExitCode> {
         pcap: args.pcap.clone(),
         host: !args.no_host,
         kernel: args.kernel,
-        stats_every: args
-            .stats
-            .filter(|s| *s > 0.0)
-            .map(std::time::Duration::from_secs_f64),
+        stats_every: args.stats.filter(|s| *s > 0.0).and_then(span::from_seconds),
         ..ask_of(line, &args.listen, rules, args.duration, form)
     };
     let outcome = listen::record(Program::See.bin(), &ask)?;
@@ -527,10 +534,16 @@ fn pending(line: &See, args: &PendingArgs) -> anyhow::Result<ExitCode> {
 /// Runs `stats`, and gives its exit code.
 fn stats(line: &See, count: u32, every: f64, top: usize) -> anyhow::Result<ExitCode> {
     use crate::lens::{ownership, queues, traffic};
-    if count == 0 || every.is_nan() || every <= 0.0 {
+    let Some(every) = span::from_seconds(every).filter(|e| !e.is_zero()) else {
         return Ok(usage_error(
             &line.flags,
-            "stats needs --count 1 or more and --every more than 0.",
+            "stats needs --count 1 or more and --every more than 0 and at most a year.",
+        ));
+    };
+    if count == 0 {
+        return Ok(usage_error(
+            &line.flags,
+            "stats needs --count 1 or more and --every more than 0 and at most a year.",
         ));
     }
     let target = target_of(line);
@@ -550,7 +563,7 @@ fn stats(line: &See, count: u32, every: f64, top: usize) -> anyhow::Result<ExitC
         let mut polls = Vec::new();
         for i in 0..count {
             if i > 0 {
-                tokio::time::sleep(std::time::Duration::from_secs_f64(every)).await;
+                tokio::time::sleep(every).await;
             }
             polls.push(crate::mechanism::counters::poll(&bus).await);
         }
@@ -861,7 +874,7 @@ impl DocumentSink {
     fn emit(&self, capture: &Capture) -> anyhow::Result<bool> {
         use std::io::Write as _;
         if let Some(path) = &self.out {
-            let file = std::fs::File::create(path)
+            let file = crate::capture::create_private(path)
                 .map_err(|e| anyhow::anyhow!("writing the capture to '{}': {e}", path.display()))?;
             let mut writer = std::io::BufWriter::new(file);
             serde_json::to_writer_pretty(&mut writer, capture)?;
@@ -1016,6 +1029,7 @@ fn look(line: &See, action: &Action) -> anyhow::Result<bool> {
     let sink = CaptureSink {
         json: line.flags.json,
         out: line.out.clone(),
+        shareable: false,
     };
     let printed = if matches!(action, Action::Check) {
         sink.emit(&capture.with_summary(&summary))?

@@ -936,3 +936,194 @@ async fn posing_on_dbus_daemon() {
 async fn posing_on_dbus_broker() {
     posing_recorded(BusKind::Broker).await;
 }
+
+/// What a call's answer and its error said can't stay in a capture meant to be
+/// attached to a report: `dbustell scrub` removes both from a `dbusdo` capture.
+async fn a_dbusdo_capture_scrubs_clean(kind: BusKind) {
+    let Ok(bus) = PrivateBus::start(kind, "actscrub") else {
+        return;
+    };
+    let _echo = bus.echo_service().await;
+    let out = bus.dir().join("act.json");
+    let clean = bus.dir().join("act.clean.json");
+    let ran = dbusdo(
+        &bus,
+        &out,
+        &[
+            "call",
+            "com.example.Echo",
+            "/echo",
+            "com.example.Echo.Say",
+            "s",
+            "reply-secret-4711",
+            "soft",
+            "call",
+            "org.freedesktop.DBus",
+            "/org/freedesktop/DBus",
+            "org.freedesktop.DBus.GetNameOwner",
+            "s",
+            "error-secret-hunter2",
+        ],
+    );
+    assert!(
+        ran.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ran.stderr)
+    );
+    let raw = std::fs::read_to_string(&out).expect("written");
+    // dbus-daemon repeats the argument in the error text of GetNameOwner, so the
+    // raw capture holds the error secret. dbus-broker's error text doesn't repeat
+    // it, so there the reply secret is the only one to scrub, and the check after
+    // the scrub still covers both.
+    let mut present = vec!["reply-secret-4711"];
+    if kind == BusKind::Daemon {
+        present.push("error-secret-hunter2");
+    }
+    for secret in present {
+        assert!(raw.contains(secret), "the capture holds {secret} first");
+    }
+    let scrubbed = Command::new(env!("CARGO_BIN_EXE_dbustell"))
+        .args(["scrub"])
+        .arg(&out)
+        .arg("--out")
+        .arg(&clean)
+        .output()
+        .expect("dbustell runs");
+    assert!(
+        scrubbed.status.success(),
+        "{}",
+        String::from_utf8_lossy(&scrubbed.stderr)
+    );
+    let text = std::fs::read_to_string(&clean).expect("written");
+    for secret in ["reply-secret-4711", "error-secret-hunter2"] {
+        assert!(!text.contains(secret), "{secret} is still in {text}");
+    }
+    println!("RAN: scrub of a dbusdo capture on {}", kind.name());
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn scrubbed_acts_on_dbus_daemon() {
+    a_dbusdo_capture_scrubs_clean(BusKind::Daemon).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn scrubbed_acts_on_dbus_broker() {
+    a_dbusdo_capture_scrubs_clean(BusKind::Broker).await;
+}
+
+/// A recording made without `--bodies raw` can't be sent again. A replay that
+/// sent nothing fails, and says what it left out whether or not it's quiet.
+async fn a_replay_that_sent_nothing_fails(kind: BusKind) {
+    let Ok(bus) = PrivateBus::start(kind, "replaynone") else {
+        return;
+    };
+    let _echo = bus.echo_service().await;
+    let rec = bus.dir().join("rec.json");
+    let recorder = record_beside(&bus, &rec, "3", &[]).await;
+    let first = bus.dir().join("first.json");
+    let ran = dbusdo(
+        &bus,
+        &first,
+        &[
+            "call",
+            "com.example.Echo",
+            "/echo",
+            "com.example.Echo.Say",
+            "s",
+            "hello",
+        ],
+    );
+    assert!(
+        ran.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ran.stderr)
+    );
+    ended(recorder).await;
+    for quiet in [false, true] {
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_dbusdo"));
+        cmd.args(["--address", &bus.address]);
+        if quiet {
+            cmd.arg("--quiet");
+        }
+        let out = cmd.arg("replay").arg(&rec).output().expect("dbusdo runs");
+        let (said, err) = (
+            String::from_utf8_lossy(&out.stdout),
+            String::from_utf8_lossy(&out.stderr),
+        );
+        assert_eq!(out.status.code(), Some(1), "quiet {quiet}: {said}{err}");
+        assert!(
+            err.contains("no call was sent again"),
+            "quiet {quiet}: {err}"
+        );
+        let left_out = if quiet { &err } else { &said };
+        assert!(
+            left_out.contains("left out: Their bodies"),
+            "what was left out is said, on standard error under -q; quiet {quiet}: {said}{err}"
+        );
+        if quiet {
+            assert!(said.is_empty(), "quiet prints nothing to stdout: {said}");
+        }
+    }
+    println!("RAN: a replay that sent nothing fails on {}", kind.name());
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn replay_nothing_on_dbus_daemon() {
+    a_replay_that_sent_nothing_fails(BusKind::Daemon).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn replay_nothing_on_dbus_broker() {
+    a_replay_that_sent_nothing_fails(BusKind::Broker).await;
+}
+
+/// A number too big for a length is a usage error with exit 2, with and
+/// without `--json`, and never a Rust panic with exit 101.
+#[test]
+fn a_huge_number_is_a_usage_error_and_not_a_panic() {
+    let dir = crate::harness::scratch_root().join(format!("hugenumber-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("a directory");
+    let script = dir.join("big.dbusdo");
+    std::fs::write(
+        &script,
+        "@66666666666666666666666666666666666666666666666666666 pause 0\n",
+    )
+    .expect("written");
+    let cases: Vec<Vec<&str>> = vec![
+        vec!["pause", "1e300"],
+        vec!["call", "--timeout", "1e300", "a", "/b", "c.d.E"],
+        vec![
+            "call",
+            "--interval",
+            "1e300",
+            "--repeat",
+            "2",
+            "a",
+            "/b",
+            "c.d.E",
+        ],
+        vec!["own", "n", "1e300"],
+        vec!["load", "1e-320", "1"],
+        vec!["load", "1", "1e300"],
+        vec!["play", script.to_str().expect("a path"), "1e-30"],
+        vec!["run", script.to_str().expect("a path")],
+    ];
+    for json in [false, true] {
+        for case in &cases {
+            let mut cmd = Command::new(env!("CARGO_BIN_EXE_dbusdo"));
+            cmd.args(["--address", "unix:path=/nonexistent/bus"]);
+            if json {
+                cmd.arg("--json");
+            }
+            let out = cmd.args(case).output().expect("dbusdo runs");
+            let err = String::from_utf8_lossy(&out.stderr);
+            assert!(!err.contains("panicked"), "{case:?} json {json}: {err}");
+            assert!(
+                matches!(out.status.code(), Some(1 | 2)),
+                "{case:?} json {json}: exit {:?}: {err}",
+                out.status.code()
+            );
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}

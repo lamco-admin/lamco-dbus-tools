@@ -941,6 +941,15 @@ fn known_flaw_refusal(ask: &Ask, capture: &Capture) -> Option<String> {
         return None;
     }
     let (facts, _) = crate::lens::health::of(capture);
+    if crate::lens::findings::daemon_version_unread(&facts) {
+        return Some(
+            "This system bus is a dbus-daemon whose version couldn't be read. Before 1.16.4 an unprivileged user could \
+             crash a system bus while a privileged monitor was attached to it (finding BUS-003), and a daemon not \
+             restarted since an upgrade runs the old program, so record doesn't attach one without knowing the \
+             version. Restart the bus, or give --accept-known-flaw to go on."
+                .to_owned(),
+        );
+    }
     let version = crate::lens::findings::known_flaw(&facts)?;
     Some(format!(
         "This system bus is dbus-daemon {version}. Before 1.16.4 an unprivileged user could crash a system bus while a \
@@ -1026,8 +1035,7 @@ fn finished(
     stream: Option<Streamed>,
     refused: Option<String>,
 ) -> Outcome {
-    capture.timestamp =
-        Some(chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Nanos, false));
+    capture.timestamp = Some(crate::wall_time::now_rfc3339());
     capture.window = MeasuredDuration::between(start.clone(), Stamp::instrument_now("ended"));
     capture.instrument = Some(InstrumentCost {
         process_cpu_ns: timing::process_cpu_ns(),

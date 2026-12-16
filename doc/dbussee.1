@@ -1,5 +1,5 @@
 .\" Generated from the help registry. Do not edit: Change the registry and regenerate.
-.TH DBUSSEE 1 "" "lamco\-dbus\-tools 0.4.2" "lamco\-dbus\-tools"
+.TH DBUSSEE 1 "" "lamco\-dbus\-tools 0.4.3" "lamco\-dbus\-tools"
 .SH NAME
 dbussee \- Watches a D\-Bus bus and reads what describes it. It can't start or change anything.
 .SH SYNOPSIS
@@ -153,7 +153,7 @@ Layer: ask the bus.
 .PP
 Maturity: beta.
 .PP
-Asks the bus for its id, the features and interfaces it lists, its statistics, the names it can start, and its own credentials. Then reads, in /proc, the process those credentials name, and runs that program with \-\-version. dbus\-broker answers with the process of its launcher, dbus\-broker\-launch. Which program is the bus is worked out from those records, and the text says so. A bus that won't answer a question is recorded with its error name: dbus\-broker answers statistics in its own form, and a bus can refuse them. Every message sent carries the flag that forbids starting a service, and every one goes to the bus itself. Exits 1 when there is no bus.
+Asks the bus for its id, the features and interfaces it lists, its statistics, the names it can start, and its own credentials. Then reads, in /proc, the process those credentials name, and runs that program with \-\-version, only when the process belongs to the user running this or to root, or the bus is the machine's own system bus, whose daemon runs as an account of its own, and the program is dbus\-daemon, dbus\-broker or dbus\-broker\-launch: A bus's word for itself doesn't choose a program to run, and the version is otherwise recorded as not read. dbus\-broker answers with the process of its launcher, dbus\-broker\-launch. Which program is the bus is worked out from those records, and the text says so. A bus that won't answer a question is recorded with its error name: dbus\-broker answers statistics in its own form, and a bus can refuse them. Every message sent carries the flag that forbids starting a service, and every one goes to the bus itself. Exits 1 when there is no bus.
 .PP
 Examples:
 .nf

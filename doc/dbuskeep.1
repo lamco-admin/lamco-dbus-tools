@@ -1,5 +1,5 @@
 .\" Generated from the help registry. Do not edit: Change the registry and regenerate.
-.TH DBUSKEEP 1 "" "lamco\-dbus\-tools 0.4.2" "lamco\-dbus\-tools"
+.TH DBUSKEEP 1 "" "lamco\-dbus\-tools 0.4.3" "lamco\-dbus\-tools"
 .SH NAME
 dbuskeep \- The optional service that keeps a rolling record. No other program requires it.
 .SH SYNOPSIS
@@ -55,7 +55,7 @@ The most of it to hold, the oldest let go first past it. Default: 64.
 Listen to a system bus whose dbus\-daemon is older than 1.16.4, as for dbussee record.
 .TP
 \fI\-\-socket <path>\fR
-Answer at this socket, in place of the one named by the bus's id.
+Answer at this socket, in place of the one named by the bus's id. The directory must be yours: Its mode is left alone, and an existing file there is replaced only when it's a socket nobody answers on.
 .PP
 Needs: A bus this user may monitor: The session bus as its user, the system bus as root.
 .PP
@@ -109,7 +109,7 @@ The most events to hold, the oldest let go first past it. Default: 2000000.
 Refuse connections to the bus at <socket> from the cgroup <cgroup>, its path under /sys/fs/cgroup, and every cgroup under it. May be given more than once. Needs bpf among the kernel's active security modules.
 .TP
 \fI\-\-socket <path>\fR
-Answer at this socket, in place of /run/lamco\-dbus\-tools/keep/kernel.sock.
+Answer at this socket, in place of /run/lamco\-dbus\-tools/keep/kernel.sock. The directory must be the running user's: Its mode is left alone, and an existing file there is replaced only when it's a socket nobody answers on.
 .PP
 Needs: A build with the kernel feature, a kernel that describes its own types (/sys/kernel/btf/vmlinux), and CAP_BPF with CAP_PERFMON: Root, or a service given exactly those two, as the system unit does. On x86_64 from kernel 5.5, on 64\-bit ARM from 6.0.
 .PP

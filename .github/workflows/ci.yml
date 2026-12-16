@@ -1,8 +1,18 @@
 name: CI
 
 # The checks a change has to pass, as CONTRIBUTING.md lists them: The format,
-# the tests and lints without the kernel part and with it, and the static
-# build for two architectures with it, as the release tarballs are built.
+# the mirror, documentation coverage, the tests (twice, the second time with
+# dbuskeep beside every bus) and lints without the kernel part and with it,
+# the build with the oldest Rust the package declares, the dependency policy
+# (deny.toml), a time-boxed run of
+# every fuzz target, and the static build for two architectures with it, as
+# the release tarballs are built, with the documentation's command lines held
+# to the x86_64 one.
+#
+# Two checks of scripts/gate aren't here, and CONTRIBUTING.md says so:
+# scripts/doc-scrub compares the documentation with the identity of the
+# machine it runs on, which means nothing on a runner, and the tests of the
+# kernel part need CAP_BPF, which a runner hasn't.
 #
 # The tests start private buses of their own, dbus-daemon and dbus-broker, and
 # touch no bus of the machine's. Nothing here needs a secret or a desktop, so
@@ -65,6 +75,124 @@ jobs:
       - name: cargo fmt
         run: cargo fmt --check
 
+  repository:
+    name: Mirror and documentation coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The mirrored sources match their table
+        run: scripts/mirror-capture-format --check
+      - name: Every command, flag, finding and mechanism has its pages
+        run: scripts/doc-coverage --check
+
+  deny:
+    name: Dependency policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find rustup
+        run: |
+          if ! command -v rustup >/dev/null; then
+            if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+              curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            fi
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - name: Install cargo-deny
+        run: |
+          # The release's own static build, held to the checksum of the file
+          # it was pinned with, so a changed download fails and isn't run.
+          version=0.22.3
+          archive="cargo-deny-$version-x86_64-unknown-linux-musl"
+          curl -sSfL -o "$RUNNER_TEMP/deny.tar.gz" "https://github.com/EmbarkStudios/cargo-deny/releases/download/$version/$archive.tar.gz"
+          echo "f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c  $RUNNER_TEMP/deny.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/deny.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/$archive" >> "$GITHUB_PATH"
+      - name: Licenses, duplicate versions and sources
+        run: cargo deny --locked check licenses bans sources
+      - name: Advisories
+        # The advisory database changes without a change here, so an advisory
+        # published tomorrow would fail a change that touched nothing. It's
+        # shown as a warning on the run, and `cargo deny check` fails on it
+        # for whoever runs the whole policy.
+        run: cargo deny --locked check advisories || echo "::warning::cargo deny found an advisory; run cargo deny check advisories"
+
+  msrv:
+    name: Builds with the declared Rust (1.89)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find rustup
+        run: |
+          if ! command -v rustup >/dev/null; then
+            if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+              curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            fi
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Install the oldest Rust the package says it builds with
+        run: |
+          # Read from Cargo.toml, so the job and the declaration can't differ.
+          msrv=$(grep -m1 '^rust-version' Cargo.toml | cut -d'"' -f2)
+          echo "rust-version is $msrv"
+          rustup toolchain install "$msrv" --profile minimal
+          echo "MSRV=$msrv" >> "$GITHUB_ENV"
+      - name: cargo check
+        run: cargo "+$MSRV" check --locked
+
+  fuzz:
+    name: Fuzz each reader for a minute
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find rustup
+        run: |
+          if ! command -v rustup >/dev/null; then
+            if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+              curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            fi
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Install nightly Rust and cargo-fuzz
+        run: |
+          # The sanitizers cargo-fuzz uses are nightly's. Unlike the other jobs
+          # this one isn't pinned to RUSTUP_TOOLCHAIN.
+          rustup toolchain install nightly --profile minimal
+          command -v cargo-fuzz >/dev/null || cargo install --locked --version 0.13.1 cargo-fuzz
+      - name: Each target, a minute from an empty corpus
+        run: |
+          # A crash is a real finding, not a flake: The inputs are the fuzzer's
+          # own, and a crash is reproducible from the file it leaves. What can
+          # fail without one is the infrastructure, so each run has a memory
+          # limit and the job a time limit. Each target starts empty, as the
+          # project keeps no corpus.
+          failed=0
+          for source in fuzz/fuzz_targets/*.rs; do
+            target=$(basename "$source" .rs)
+            echo "::group::$target"
+            if ! cargo +nightly fuzz run "$target" -- -max_total_time=60 -rss_limit_mb=2048; then
+              echo "::error::the $target fuzz target crashed or didn't run"
+              ls -l fuzz/artifacts/"$target" 2>/dev/null || true
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $failed
+
   test:
     name: Test and lint (${{ matrix.name }})
     runs-on: ubuntu-24.04
@@ -81,13 +209,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Which release of lamco-dsi-tools the capture format is mirrored from
+        id: mirrored
+        # The tag is read from the table that scripts/mirror-capture-format
+        # keeps, so the reference captures this job reads can't fall behind
+        # the code that reads them, as they did when the tag was written here.
+        run: |
+          tag=$(grep -o -E 'release tag `v[0-9]+\.[0-9]+\.[0-9]+`' docs/reference/mirrored-sources.md | grep -o -E 'v[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          [ -n "$tag" ] || { echo "::error::docs/reference/mirrored-sources.md names no release tag"; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: lamco-dsi-tools at the release the capture format is mirrored from
         # A test reads its reference captures, which this toolkit's reader
         # must read as that toolkit's own does.
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: lamco-admin/lamco-dsi-tools
-          ref: v0.4.0
+          ref: ${{ steps.mirrored.outputs.tag }}
           path: lamco-dsi-tools
           persist-credentials: false
       - name: Install the buses the tests start, and what the kernel part builds with
@@ -176,6 +313,17 @@ jobs:
           mkdir -p "$LAMCO_DBUS_TOOLS_TEST_DIR"
           $TEST_WRAPPER cargo test --locked ${{ matrix.set }} -- --nocapture 2>&1 | tee test.log
           grep -h -o -E 'NOT RUN: .*' test.log | sort -u | while read -r line; do echo "::notice::$line"; done
+      - name: Test again, with dbuskeep beside every bus
+        # Every program that finds a service reads through it, which is the
+        # criterion that everything works the same with the service and
+        # without it. The kernel part's own tests don't change with it.
+        if: matrix.name == 'default'
+        run: |
+          export LAMCO_DSI_TOOLS_DIR="$GITHUB_WORKSPACE/lamco-dsi-tools"
+          export LAMCO_DBUS_TOOLS_TEST_DIR="$RUNNER_TEMP/b"
+          mkdir -p "$LAMCO_DBUS_TOOLS_TEST_DIR"
+          LAMCO_DBUS_TOOLS_TEST_KEEP=1 $TEST_WRAPPER cargo test --locked -- --nocapture 2>&1 | tee test-keep.log
+          grep -h -o -E 'NOT RUN: .*' test-keep.log | sort -u | while read -r line; do echo "::notice::$line"; done
       - name: Clippy, warnings as errors
         run: cargo clippy --locked ${{ matrix.set }} --all-targets -- -D warnings
 
@@ -242,3 +390,6 @@ jobs:
           for program in dbussee dbusdo dbustell dbuskeep dbussee-monitor; do
             "target/${{ matrix.target }}/release/$program" --version
           done
+      - name: Every command line the documentation quotes matches the build
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: LAMCO_DBUS_TOOLS_BIN="target/${{ matrix.target }}/release" scripts/doc-commands

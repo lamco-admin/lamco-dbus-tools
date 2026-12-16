@@ -446,7 +446,8 @@ const SCRUB: Doc = Doc {
     needs_privilege: false,
     side_effects: false,
     notes: "Removes every message body, decoded, raw or hashed, and every stored byte string; the bus's own owner \
-            changes are kept, since they hold only names. Removes the host name and replaces it, every user name in \
+            changes are kept, since they hold only names. Removes also the reply values and error text that a \
+            `dbusdo` call got back. Removes the host name and replaces it, every user name in \
             a home directory's path, and anything shaped like an email address, wherever they appear. The machine's \
             and boot's ids become a hash, so two scrubbed captures of one machine still compare as one. What it \
             can't find is a person's name written anywhere else, such as in a well-known name or an object path: \
@@ -876,8 +877,11 @@ const SEE: &[Doc] = &[
         side_effects: false,
         notes: "Asks the bus for its id, the features and interfaces it lists, its statistics, the names it \
                 can start, and its own credentials. Then reads, in /proc, the process those credentials name, \
-                and runs that program with --version. dbus-broker answers with the process of its launcher, \
-                dbus-broker-launch. Which program is the bus is worked out from those records, and the text \
+                and runs that program with --version, only when the process belongs to the user running this or to root, \
+                or the bus is the machine's own system bus, whose daemon runs as an account of its own, \
+                and the program is dbus-daemon, dbus-broker or dbus-broker-launch: A bus's word for itself doesn't \
+                choose a program to run, and the version is otherwise recorded as not read. dbus-broker answers with \
+                the process of its launcher, dbus-broker-launch. Which program is the bus is worked out from those records, and the text \
                 says so. A bus that won't answer a question is recorded with its error name: dbus-broker \
                 answers statistics in its own form, and a bus can refuse them. Every message sent carries the \
                 flag that forbids starting a service, and every one goes to the bus itself. Exits 1 when there \
@@ -1190,7 +1194,7 @@ const KEEP: &[Doc] = &[
             ),
             (
                 "--socket <path>",
-                "Answer at this socket, in place of the one named by the bus's id.",
+                "Answer at this socket, in place of the one named by the bus's id. The directory must be yours: Its mode is left alone, and an existing file there is replaced only when it's a socket nobody answers on.",
             ),
         ],
         examples: &["dbuskeep run", "dbuskeep run --window 900"],
@@ -1251,7 +1255,7 @@ const KEEP: &[Doc] = &[
             ),
             (
                 "--socket <path>",
-                "Answer at this socket, in place of /run/lamco-dbus-tools/keep/kernel.sock.",
+                "Answer at this socket, in place of /run/lamco-dbus-tools/keep/kernel.sock. The directory must be the running user's: Its mode is left alone, and an existing file there is replaced only when it's a socket nobody answers on.",
             ),
         ],
         examples: &[
@@ -1518,7 +1522,8 @@ const DO: &[Doc] = &[
                 serial on this connection, and its answer is found by that serial. Calls to the bus itself are left out, \
                 and so are calls to a unique name, which belonged to a connection that has gone. Each sending is an act: \
                 The recorded call it repeats, how that call ended then, and how it ends now. Fails when any call ends \
-                differently or gets no answer. The calls are sent as this user, whoever sent them in the recording, so a \
+                differently or gets no answer, and when no call was sent at all; what was left out is said on standard \
+                error under --quiet. The calls are sent as this user, whoever sent them in the recording, so a \
                 call that changes something changes it again.",
         layer: Some("drive"),
         maturity: Some(Maturity::Beta),

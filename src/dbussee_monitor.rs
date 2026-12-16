@@ -274,19 +274,37 @@ async fn refused_for_known_flaw(bus: &Bus) -> bool {
         .ok()
         .and_then(|c| c.get("ProcessID").and_then(crate::record::Native::as_u64))
         .and_then(|p| u32::try_from(p).ok());
-    let Some(version) = pid
-        .and_then(privilege::system_daemon_version)
-        .filter(|v| privilege::has_known_flaw(v))
-    else {
-        return false;
-    };
-    eprintln!(
-        "dbussee-monitor: This system bus is dbus-daemon {version}. Before 1.16.4 an unprivileged user could \
-         crash a system bus while a privileged monitor was attached to it (finding BUS-003), so the helper \
-         doesn't attach one. A distribution may have patched the flaw without changing the version. Give \
-         --accept-known-flaw to go on."
-    );
-    true
+    match known_flaw_refusal(pid.map(privilege::system_daemon_version)) {
+        Some(why) => {
+            eprintln!("dbussee-monitor: {why}");
+            true
+        }
+        None => false,
+    }
+}
+
+/// What the helper says when it won't attach to this daemon, or none when it
+/// may. A version it couldn't read refuses like a flawed one: The daemon of
+/// a bus not restarted since an upgrade is the old program, and the version
+/// on disk isn't its own.
+fn known_flaw_refusal(found: Option<privilege::DaemonVersion>) -> Option<String> {
+    match found? {
+        privilege::DaemonVersion::Version(version) if privilege::has_known_flaw(&version) => {
+            Some(format!(
+                "This system bus is dbus-daemon {version}. Before 1.16.4 an unprivileged user could crash a system \
+                 bus while a privileged monitor was attached to it (finding BUS-003), so the helper doesn't attach \
+                 one. A distribution may have patched the flaw without changing the version. Give \
+                 --accept-known-flaw to go on."
+            ))
+        }
+        privilege::DaemonVersion::Unreadable(why) => Some(format!(
+            "This system bus is a dbus-daemon whose version can't be read: {why}. Before 1.16.4 an unprivileged user \
+             could crash a system bus while a privileged monitor was attached to it (finding BUS-003), and a \
+             daemon keeps running the old program after an upgrade until it is restarted, so the helper doesn't \
+             attach one without knowing the version. Restart the bus, or give --accept-known-flaw to go on."
+        )),
+        privilege::DaemonVersion::Version(_) | privilege::DaemonVersion::NotADaemon => None,
+    }
 }
 
 pub(crate) async fn run(
@@ -389,4 +407,30 @@ pub(crate) async fn run(
     });
     let _ = done_rx.recv_timeout(Duration::from_secs(2));
     ExitCode::from(code)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::privilege::DaemonVersion;
+
+    #[test]
+    fn a_daemon_whose_version_can_t_be_read_is_refused_and_so_is_an_old_one() {
+        let unread =
+            DaemonVersion::Unreadable("its program was replaced after it started".to_owned());
+        let said = known_flaw_refusal(Some(unread)).expect("refused");
+        assert!(
+            said.contains("can't be read") && said.contains("Restart the bus"),
+            "{said}"
+        );
+        let old = known_flaw_refusal(Some(DaemonVersion::Version("1.14.10".to_owned())));
+        assert!(old.is_some_and(|s| s.contains("1.14.10")));
+    }
+
+    #[test]
+    fn a_fixed_daemon_another_bus_and_an_unknown_process_are_not_refused() {
+        assert!(known_flaw_refusal(Some(DaemonVersion::Version("1.16.6".to_owned()))).is_none());
+        assert!(known_flaw_refusal(Some(DaemonVersion::NotADaemon)).is_none());
+        assert!(known_flaw_refusal(None).is_none());
+    }
 }

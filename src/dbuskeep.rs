@@ -45,7 +45,7 @@ enum Action {
         /// Listen to a system bus whose dbus-daemon has the monitoring flaw fixed in 1.16.4
         #[arg(long)]
         accept_known_flaw: bool,
-        /// Answer at this socket, in place of the one named by the bus's id
+        /// Answer at this socket, in place of the one named by the bus's id, in a directory you own; an existing file there is replaced only when it's a socket nobody answers on
         #[arg(long, value_name = "PATH")]
         socket: Option<std::path::PathBuf>,
     },
@@ -60,7 +60,7 @@ enum Action {
         /// Refuse connections from a cgroup and those under it to a bus socket
         #[arg(long, value_name = "CGROUP=SOCKET")]
         refuse: Vec<String>,
-        /// Answer at this socket, in place of the system's
+        /// Answer at this socket, in place of the system's, in a directory you own; an existing file there is replaced only when it's a socket nobody answers on
         #[arg(long, value_name = "PATH")]
         socket: Option<std::path::PathBuf>,
     },

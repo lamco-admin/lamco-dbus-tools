@@ -28,6 +28,13 @@ fn type_end(sig: &[u8], i: usize) -> Result<usize, String> {
 
 /// The complete types of a signature, each as text.
 pub(crate) fn types(signature: &str) -> Result<Vec<&str>, String> {
+    // Types are cut at byte offsets, which a multi-byte character would
+    // land inside. No signature has one.
+    if !signature.is_ascii() {
+        return Err(format!(
+            "`{signature}` isn't a signature: It has a character that isn't ASCII"
+        ));
+    }
     let bytes = signature.as_bytes();
     let mut out = Vec::new();
     let mut i = 0;
@@ -203,6 +210,21 @@ mod tests {
 
     fn w(s: &str) -> Vec<String> {
         s.split(' ').map(str::to_owned).collect()
+    }
+
+    #[test]
+    fn a_signature_with_a_character_that_isn_t_ascii_is_refused_and_not_cut_inside_it() {
+        // The input the chain fuzz target found: A type's end fell inside a
+        // three-byte character and the slice panicked.
+        for signature in ["a{\u{aaaa}}", "\u{aaaa}", "s\u{e9}", "(i\u{20ac})"] {
+            let outcome = std::panic::catch_unwind(|| types(signature));
+            let refused = outcome.unwrap_or_else(|_| panic!("`{signature}` panicked"));
+            assert!(
+                refused.is_err_and(|e| e.contains("isn't ASCII")),
+                "`{signature}`"
+            );
+        }
+        assert_eq!(types("a{sv}i").expect("a signature"), ["a{sv}", "i"]);
     }
 
     #[test]
